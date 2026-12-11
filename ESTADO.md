@@ -7,6 +7,7 @@
 ## Hecho
 - Web estática (HTML, CSS y `script.js`) en español e inglés, con secciones Sobre mí, Data Projects, Apps y Recursos.
 - 2026-12-11: Biblia Scroll añadida la primera en Apps, con vista previa hecha con las capturas de la ficha y enlace a la App Store.
+- 2026-12-11: arreglados los iconos de toda la web (la huella de seguridad de Font Awesome no coincidía y el navegador bloqueaba el archivo).
 
 ## En curso
 - Nada.
