@@ -1,0 +1,21 @@
+# Estado de Personal Web
+
+**Tipo:** personal (web pública, repo público por decisión de Mauricio del 2026-11-29)
+**Fase:** en marcha, con mantenimiento
+**Última actualización:** 2026-12-11
+
+## Hecho
+- Web estática (HTML, CSS y `script.js`) en español e inglés, con secciones Sobre mí, Data Projects, Apps y Recursos.
+- 2026-12-11: Biblia Scroll añadida la primera en Apps, con vista previa hecha con las capturas de la ficha y enlace a la App Store.
+
+## En curso
+- Nada.
+
+## Pendiente
+- Adaptar el repo a la estructura de la oficina (`CLAUDE.md`, `docs/`).
+
+## Siguiente paso
+Nada urgente. Al publicar otra app, añadir su tarjeta en el array `APPS` de `script.js` y subir la versión `?v=` de `script.js` en los HTML.
+
+## Riesgos o bloqueos
+- El repo es público: nunca subir nada privado.

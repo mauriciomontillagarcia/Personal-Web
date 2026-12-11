@@ -93,6 +93,7 @@ const TRANSLATIONS = {
     // Card links
     'card.demo':   'Live demo',
     'card.github': 'GitHub',
+    'card.appStore': 'View on the App Store',
 
     // Blog
     'blog.readTime': 'min read',
@@ -177,6 +178,7 @@ const TRANSLATIONS = {
     // Card links
     'card.demo':   'Demo en vivo',
     'card.github': 'GitHub',
+    'card.appStore': 'Ver en la App Store',
 
     // Blog
     'blog.readTime': 'min de lectura',
@@ -413,6 +415,25 @@ function renderProjects() {
 
 const APPS = [
   {
+    id: 'biblia-scroll',
+    icon: '📖',
+    title: {
+      en: 'Biblia Scroll',
+      es: 'Biblia Scroll',
+    },
+    description: {
+      en: 'iPhone app to read the Bible one verse at a time, in large, clear type. Verse of the day, daily devotional and an in-depth study of each verse. Available on the App Store.',
+      es: 'App de iPhone para leer la Biblia un versículo a la vez, con letra grande y clara. Versículo del día, devocional diario y estudio completo de cada versículo. Disponible en la App Store.',
+    },
+    tags: ['React Native', 'Expo', 'iOS'],
+    previewImg: 'assets/apps/bibliascroll-preview.png',
+    links: {
+      demo:     'https://apps.apple.com/es/app/biblia-scroll/id6843505743',
+      appStore: 'https://apps.apple.com/es/app/biblia-scroll/id6843505743',
+      github:   null,
+    },
+  },
+  {
     id: 'city-match',
     icon: '🗺️',
     title: {
@@ -483,6 +504,12 @@ function renderApps() {
       <h3 class="card__title">${app.title[currentLang]}</h3>
       <p class="card__description">${app.description[currentLang]}</p>
       <div class="card__links">
+        ${app.links.appStore ? `
+          <a class="card__link" href="${app.links.appStore}" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-app-store-ios" aria-hidden="true"></i>
+            ${t('card.appStore')}
+          </a>
+        ` : ''}
         ${app.links.github ? `
           <a class="card__link" href="${app.links.github}" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-github" aria-hidden="true"></i>
