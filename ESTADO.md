@@ -2,12 +2,13 @@
 
 **Tipo:** personal (web pública, repo público por decisión de Mauricio del 2026-11-29)
 **Fase:** en marcha, con mantenimiento
-**Última actualización:** 2026-12-11
+**Última actualización:** 2026-12-18
 
 ## Hecho
 - Web estática (HTML, CSS y `script.js`) en español e inglés, con secciones Sobre mí, Data Projects, Apps y Recursos.
 - 2026-12-11: Biblia Scroll añadida la primera en Apps, con vista previa hecha con las capturas de la ficha y enlace a la App Store.
 - 2026-12-11: arreglados los iconos de toda la web (la huella de seguridad de Font Awesome no coincidía y el navegador bloqueaba el archivo).
+- 2026-12-18: Keepvow añadida la primera en Apps, por delante de Biblia Scroll, con vista previa y enlace a la App Store.
 
 ## En curso
 - Nada.
