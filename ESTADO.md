@@ -9,6 +9,7 @@
 - 2026-12-11: Biblia Scroll añadida la primera en Apps, con vista previa hecha con las capturas de la ficha y enlace a la App Store.
 - 2026-12-11: arreglados los iconos de toda la web (la huella de seguridad de Font Awesome no coincidía y el navegador bloqueaba el archivo).
 - 2026-12-18: Keepvow añadida la primera en Apps, por delante de Biblia Scroll, con vista previa y enlace a la App Store.
+- 2026-12-18: en la portada, «Ver mis apps» pasa a ser el botón destacado (primero y en negro) y «Ver mis proyectos» queda después, con borde.
 
 ## En curso
 - Nada.
