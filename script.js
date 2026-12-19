@@ -426,7 +426,7 @@ const APPS = [
       es: 'App de iPhone para objetivos anuales sin vuelta atrás: escribes tu objetivo, lo firmas y desde ese momento no se puede editar ni borrar. Con hitos, avisos e historial de lo que has alcanzado. Disponible en la App Store.',
     },
     tags: ['SwiftUI', 'SwiftData', 'iOS'],
-    previewImg: 'assets/apps/keepvow-preview.png',
+    previewImg: 'assets/apps/keepvow-preview.png?v=2',
     links: {
       demo:     'https://apps.apple.com/es/app/keepvow-promete-y-cumple/id6847758245',
       appStore: 'https://apps.apple.com/es/app/keepvow-promete-y-cumple/id6847758245',
@@ -445,7 +445,7 @@ const APPS = [
       es: 'App de iPhone para leer la Biblia un versículo a la vez, con letra grande y clara. Versículo del día, devocional diario y estudio completo de cada versículo. Disponible en la App Store.',
     },
     tags: ['React Native', 'Expo', 'iOS'],
-    previewImg: 'assets/apps/bibliascroll-preview.png',
+    previewImg: 'assets/apps/bibliascroll-preview.png?v=2',
     links: {
       demo:     'https://apps.apple.com/es/app/biblia-scroll/id6843505743',
       appStore: 'https://apps.apple.com/es/app/biblia-scroll/id6843505743',
