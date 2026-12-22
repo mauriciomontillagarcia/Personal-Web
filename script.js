@@ -21,6 +21,8 @@
 
 const TRANSLATIONS = {
   en: {
+    'resources.guides': 'Guides',
+    'resources.guide': 'View guide on Gumroad',
     'resources.templates': 'Notion templates',
     'resources.tools': 'Tools',
     'resources.marketplace': 'My Notion marketplace',
@@ -54,7 +56,7 @@ const TRANSLATIONS = {
     'explore.apps.title':     'Apps',
     'explore.apps.sub':       "Tools I've built",
     'explore.blog.title':     'Resources',
-    'explore.blog.sub':       'Notion templates and practical tools created by me.',
+    'explore.blog.sub':       'Study guides, Notion templates and practical tools created by me.',
     'explore.contact.title':  'Contact',
     'explore.contact.sub':    "Let's talk",
 
@@ -71,7 +73,7 @@ const TRANSLATIONS = {
     // Blog section
     'blog.label':    'Writing',
     'blog.title':    'Resources',
-    'blog.subtitle': 'Notion templates and practical tools created by me.',
+    'blog.subtitle': 'Study guides, Notion templates and practical tools created by me.',
 
     // Contact section
     'contact.label':    'Contact',
@@ -106,6 +108,8 @@ const TRANSLATIONS = {
   },
 
   es: {
+    'resources.guides': 'Guías',
+    'resources.guide': 'Ver guía en Gumroad',
     'resources.templates': 'Plantillas de Notion',
     'resources.tools': 'Herramientas',
     'resources.marketplace': 'Mi marketplace de Notion',
@@ -139,7 +143,7 @@ const TRANSLATIONS = {
     'explore.apps.title':     'Apps',
     'explore.apps.sub':       'Herramientas desarrolladas',
     'explore.blog.title':     'Recursos',
-    'explore.blog.sub':       'Plantillas de Notion y herramientas prácticas creadas por mí.',
+    'explore.blog.sub':       'Guías de estudio, plantillas de Notion y herramientas prácticas creadas por mí.',
     'explore.contact.title':  'Contacto',
     'explore.contact.sub':    'Hablemos',
 
@@ -156,7 +160,7 @@ const TRANSLATIONS = {
     // Blog section
     'blog.label':    'Escritura',
     'blog.title':    'Recursos',
-    'blog.subtitle': 'Plantillas de Notion y herramientas prácticas creadas por mí.',
+    'blog.subtitle': 'Guías de estudio, plantillas de Notion y herramientas prácticas creadas por mí.',
 
     // Contact section
     'contact.label':    'Contacto',
@@ -547,6 +551,21 @@ function renderApps() {
    SECTION 4 — Blog Posts
    ============================================================ */
 
+const GUIDES = [
+  {
+    url: 'https://montillagarcia.gumroad.com/l/guia-examen-microsoft-pl300-power-bi',
+    image: 'assets/resources/guia-pl300.png',
+    title: {
+      en: 'Study guide for the Power BI PL-300 exam',
+      es: 'Guía para el examen PL-300 de Power BI',
+    },
+    description: {
+      en: 'Structured notes to prepare for the Microsoft Power BI Data Analyst Associate certification: theory organised by the exam’s official sections, DAX and a step-by-step practical case. Written in Spanish.',
+      es: 'Apuntes estructurados para preparar la certificación Microsoft Power BI Data Analyst Associate: teoría organizada según los bloques oficiales del examen, DAX y un caso práctico paso a paso.',
+    },
+  },
+];
+
 const NOTION_TEMPLATES = [
   {
     "name": "MyBudget",
@@ -580,12 +599,26 @@ const NOTION_TEMPLATES = [
   }
 ];
 
-/** Render Notion templates and tools into the resources page. */
+/** Render guides, Notion templates and tools into the resources page. */
 function renderBlog() {
   const list = document.getElementById('blogList');
   if (!list) return;
   list.innerHTML = `
-    <section aria-labelledby="templates-title">
+    <section aria-labelledby="guides-title">
+      <h2 class="section__title" id="guides-title">${t('resources.guides')}</h2>
+      ${GUIDES.map(guide => `
+        <article class="card resource-guide">
+          <a class="resource-guide__cover" href="${guide.url}" target="_blank" rel="noopener noreferrer" aria-label="${t('resources.guide')}: ${guide.title[currentLang]}">
+            <img class="card__cover-img" src="${guide.image}" alt="${guide.title[currentLang]}" width="851" height="315">
+          </a>
+          <div class="resource-guide__body">
+            <h3 class="card__title">${guide.title[currentLang]}</h3>
+            <p class="card__description">${guide.description[currentLang]}</p>
+            <a class="card__link" href="${guide.url}" target="_blank" rel="noopener noreferrer">${t('resources.guide')} ↗</a>
+          </div>
+        </article>`).join('')}
+    </section>
+    <section class="resources__templates" aria-labelledby="templates-title">
       <div class="resources__header">
         <h2 class="section__title" id="templates-title">${t('resources.templates')}</h2>
         <a class="card__link" href="https://www.notion.com/@mauriciomontilla" target="_blank" rel="noopener noreferrer">${t('resources.marketplace')} ↗</a>
