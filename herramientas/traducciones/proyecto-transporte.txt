@@ -98,4 +98,3 @@ Scripts de preparación y transformación de datos
 Entrenamiento y evaluación de todos los clasificadores
 Implementación y visualización de las pruebas estadísticas
 Panel interactivo
-Vídeo de presentación

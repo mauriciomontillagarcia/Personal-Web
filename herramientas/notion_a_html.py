@@ -21,7 +21,9 @@ PROYECTOS = [
      'resumen': 'Modelo analítico para predecir qué clientes tienen más probabilidad de dejar una operadora.'},
     {'id': 'bdda2b67-236e-4586-a27b-143ac89e2104', 'archivo': 'proyecto-transporte.html',
      'portada': 'assets/projects/transport-ml.jpg',
-     'resumen': 'Comparación de modelos de machine learning para predecir qué medio de transporte elige cada persona.'},
+     'resumen': 'Comparación de modelos de machine learning para predecir qué medio de transporte elige cada persona.',
+     # Mauricio no quiere el vídeo en la web: se quitan su título y su enlace.
+     'omitir': ['Presentation video', 'https://www.youtube.com/watch?v=sVDov1-nRG4']},
     {'id': '6a13977b-4653-407f-ae8c-d52b0127abca', 'archivo': 'proyecto-bombas-agua.html',
      'portada': 'assets/projects/water-pump.jpg',
      'resumen': 'Modelo para predecir el estado de las bombas de agua en zonas rurales de Tanzania y priorizar su mantenimiento.'},
@@ -178,6 +180,11 @@ def bloque(b, B, trad, p):
 def cuerpo(padre, B, trad, p):
     out, lista = '', False
     for i in padre.get('content', []):
+        prop = B[i].get('properties', {})
+        omitido = {''.join(x[0] for x in prop.get(k, [])).strip() for k in ('title', 'link')} & set(p.get('omitir', []))
+        if omitido:
+            p['_usados'] |= omitido
+            continue
         es = B[i]['type'] == 'bulleted_list'
         if es != lista:
             out += '<ul>\n' if es else '</ul>\n'
@@ -197,8 +204,8 @@ def pagina(p):
     trad = (RAIZ / 'herramientas/traducciones' / p['archivo']).with_suffix('.txt').read_text(encoding='utf-8').splitlines()
     titulo_es = trad.pop(0)
     cuerpos = {'es': (titulo_es, cuerpo(raiz, B, trad, p)), 'en': (titulo, cuerpo(raiz, B, None, p))}
-    if len(p['_usados']) != len(p.get('codigo', []) + p.get('codigo_copias', [])):
-        raise SystemExit('Alguna corrección de código ya no encaja')
+    if len(p['_usados']) != len(p.get('codigo', []) + p.get('codigo_copias', []) + p.get('omitir', [])):
+        raise SystemExit('Alguna corrección u omisión ya no encaja')
     if trad:
         raise SystemExit(f'Sobran {len(trad)} líneas de traducción')
     icono = raiz['format'].get('page_icon', '')
