@@ -1,0 +1,13 @@
+# 2026-12-27 · Una web personal, no un CV
+
+**Decidido por:** Mauricio
+
+## Decisión
+- La web presenta a Mauricio y lo que crea; no es un currículum. Lleva algo de experiencia, contada en pocas líneas.
+- La portada es breve: saludo, redes, una app destacada (ahora Keepvow) y una escena propia en píxeles.
+- Los proyectos de datos dejan Notion y pasan a páginas de la web, con el mismo contenido y formato. Mauricio valida primero uno de muestra.
+- Se quitan de Notion solo cuando los seis estén en la web, publicados y comprobados.
+
+## Consecuencias
+- Los enlaces de Notion compartidos en otros sitios dejarán de funcionar al borrar las páginas.
+- `herramientas/notion_a_html.py` convierte cada proyecto y se para si encuentra algo que no sabe convertir (faltan imágenes, código, citas y enlaces guardados).

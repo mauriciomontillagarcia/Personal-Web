@@ -2,7 +2,7 @@
 
 **Tipo:** personal (web pública, repo público por decisión de Mauricio del 2026-11-29)
 **Fase:** en marcha, con mantenimiento
-**Última actualización:** 2026-12-22
+**Última actualización:** 2026-12-27
 
 ## Hecho
 - Web estática (HTML, CSS y `script.js`) en español e inglés, con secciones Sobre mí, Data Projects, Apps y Recursos.
@@ -14,13 +14,19 @@
 - 2026-12-22: guía del examen PL-300 de Power BI añadida en Recursos, en una sección «Guías» nueva arriba del todo, con su portada y enlace a Gumroad. Las guías están en el array `GUIDES` de `script.js`.
 
 ## En curso
-- Nada.
+Rama local `mejoras-web`, **sin publicar**, a la espera de que Mauricio la valide (ver `docs/decisiones/2026-12-27-web-personal-no-cv.md`):
+- Portada nueva: saludo, redes, Keepvow destacada y escena en píxeles (`escena.js`).
+- Proyecto de muestra traído de Notion: `proyecto-churn-telecom.html`.
+- Arreglos: correo directo, botón visible en City Match e Hipotecamente, vista previa al compartir (`assets/compartir.png`), imágenes ligeras y sin animaciones de entrada. Borrada `contact.html`, a la que no llevaba ningún enlace.
 
 ## Pendiente
-- Adaptar el repo a la estructura de la oficina (`CLAUDE.md`, `docs/`).
+- Mauricio: contar su experiencia (hay un recuadro «Pendiente» en la portada que **hay que quitar antes de publicar**) y validar portada y formato de proyecto.
+- Pasar los otros cinco proyectos de Notion, revisar el panel y el vídeo del de transporte y, al final, quitarlos de Notion.
+- Decidir si los artículos `blog-5-libros.html` y `blog-ea-fc-gpt.html`, sin enlaces desde la web, se recuperan o se borran.
+- Crear el `CLAUDE.md` del proyecto.
 
 ## Siguiente paso
-Nada urgente. Al publicar otra app, añadir su tarjeta en el array `APPS` de `script.js` y subir la versión `?v=` de `script.js` en los HTML.
+Corregir lo que diga Mauricio y pasar los cinco proyectos restantes. Al cambiar estilos o scripts, subir la versión `?v=` en los HTML.
 
 ## Riesgos o bloqueos
 - El repo es público: nunca subir nada privado.

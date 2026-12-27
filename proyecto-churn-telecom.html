@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Analytical model to predict which customers are likely to leave a telecom operator." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mauricio Montilla" />
+  <meta property="og:title" content="Churn prediction in a telecommunications company" />
+  <meta property="og:description" content="Analytical model to predict which customers are likely to leave a telecom operator." />
+  <meta property="og:url" content="https://mauriciomontillagarcia.github.io/Personal-Web/proyecto-churn-telecom.html" />
+  <meta property="og:image" content="https://mauriciomontillagarcia.github.io/Personal-Web/assets/compartir.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="author" content="Mauricio Montilla" />
+  <title>Churn prediction in a telecommunications company — Mauricio Montilla</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+  <!-- Site styles -->
+  <link rel="stylesheet" href="style.css?v=mejoras-1" />
+  <link rel="icon" type="image/png" href="personalweblogo.png?v=2" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner container">
+
+      <!-- Logo / Name -->
+      <a href="index.html" class="navbar__logo">
+        <img class="navbar__brand-image" src="personalweblogo.png?v=2" alt="Mauricio Montilla" width="72" height="34" />
+        <span class="navbar__name">Mauricio Montilla</span>
+      </a>
+
+      <!-- Desktop nav links -->
+      <nav class="navbar__links" aria-label="Navegación principal" data-i18n-aria="nav.main">
+        <a href="index.html"    class="navbar__link" data-i18n="nav.about">Inicio</a>
+        <a href="projects.html" class="navbar__link navbar__link--active" data-i18n="nav.projects">Proyectos de datos</a>
+        <a href="apps.html"     class="navbar__link" data-i18n="nav.apps">Apps</a>
+        <a href="blog.html"     class="navbar__link" data-i18n="nav.blog">Recursos</a>
+      </nav>
+
+      <!-- Right controls -->
+      <div class="navbar__controls">
+        <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+          <span id="langLabel">Cambiar a español</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menú" data-i18n-aria="nav.menu" aria-expanded="false">
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+      </div>
+
+    </div><!-- /.navbar__inner -->
+
+    <!-- Mobile menu overlay -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav class="mobile-menu__links" aria-label="Navegación móvil" data-i18n-aria="nav.mobile">
+        <a href="index.html"    class="mobile-menu__link" data-i18n="nav.about">Inicio</a>
+        <a href="projects.html" class="mobile-menu__link" data-i18n="nav.projects">Proyectos de datos</a>
+        <a href="apps.html"     class="mobile-menu__link" data-i18n="nav.apps">Apps</a>
+        <a href="blog.html"     class="mobile-menu__link" data-i18n="nav.blog">Recursos</a>
+        <button class="lang-toggle lang-toggle--mobile" id="langToggleMobile" aria-label="Toggle language">
+          <span id="langLabelMobile">Cambiar a español</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Generado con herramientas/notion_a_html.py a partir de la página de Notion -->
+  <main class="project">
+    <img class="project__cover" src="assets/projects/churn-telecom.jpg" alt="" />
+    <article class="project__inner" lang="en">
+      <span class="project__icon" aria-hidden="true">🚶🏾</span>
+      <h1 class="project__title">Churn prediction in a telecommunications company</h1>
+      <ul class="project__tags"><li>machine learning</li><li>python</li></ul>
+      <div class="project__body">
+<h2>1. Project objective and scope</h2>
+<p>In a highly competitive market like telecommunications, <strong>retaining customers is as important as acquiring new ones</strong>. Customer churn represents a significant cost to companies, both financially and in terms of reputation.</p>
+<p>This project aims to develop <strong>an analytical model capable of predicting which customers are most likely to leave the company</strong>, enabling marketing and retention teams to launch preventive campaigns. Additionally, it analyzes the key factors driving customer churn, providing valuable insights for strategic decision-making.</p>
+<p>Using four distinct datasets — customers, products, usage, and financing — a complete data analysis pipeline was built, from cleaning and exploration to predictive modeling with machine learning.</p>
+<h2>2. Available data</h2>
+<p>To address the churn prediction problem, a database with <strong>four tables</strong> linked by a unique customer identifier (<code>id</code>) is available. These tables contain relevant information about customers, their subscribed products, usage patterns, and financial data. Below are the most relevant variables:</p>
+<h3>a) Customers table</h3>
+<p>Contains basic demographic and contractual information for each customer:</p>
+<ul>
+<li><code>age</code>: customer’s age.</li>
+<li><code>billing</code>: monthly amount the customer pays for contracted services.</li>
+<li><code>tenure</code>: customer start date with the company.</li>
+<li><code>province</code>: province of residence.</li>
+<li><code>num_lines</code>: total number of active mobile lines.</li>
+<li><code>num_dt</code>: number of lines in default status.</li>
+<li><code>complaint</code>: indicates if the customer has recently filed any complaints or issues (<code>Yes</code> / <code>No</code>).</li>
+</ul>
+<h3>b) Products table</h3>
+<p>Describes the technological services subscribed:</p>
+<ul>
+<li><code>connection</code>: type of internet connection (ADSL, fiber, etc.).</li>
+<li><code>connection_speed</code>: contracted connection speed.</li>
+<li><code>TV</code>: TV package linked to the contract (basic, premium, etc.).</li>
+</ul>
+<h3>c) Usage table</h3>
+<p>Records customer usage behavior across their mobile lines:</p>
+<ul>
+<li><code>num_incoming_calls</code>: total number of incoming calls.</li>
+<li><code>num_outgoing_calls</code>: total number of outgoing calls.</li>
+<li><code>mb_data</code>: mobile data volume consumed (in MB).</li>
+<li><code>sec_incoming_calls</code>: total duration of incoming calls (in seconds).</li>
+<li><code>sec_outgoing_calls</code>: total duration of outgoing calls (in seconds).</li>
+</ul>
+<h3>d) Financing table</h3>
+<p>Contains commercial and promotional information:</p>
+<ul>
+<li><code>financed</code>: indicates if the customer has any financed device (<code>Yes</code> / <code>No</code>).</li>
+<li><code>financing_amount</code>: monthly amount allocated to paying financed devices.</li>
+<li><code>discounts</code>: indicates if the customer has any active promotional discount (<code>Yes</code> / <code>No</code>).</li>
+</ul>
+<h2>3. Methodology</h2>
+<p>The project development was organized into several phases covering the full lifecycle of predictive analysis with machine learning:</p>
+<h4>1) Data collection and integration</h4>
+<ul>
+<li>Importing datasets in CSV format.</li>
+<li>Merging via the common key <code>id</code>, ensuring one-to-one relationship integrity.</li>
+<li>Checking for duplicates and record consistency.</li>
+</ul>
+<h4>2) Data cleaning and preprocessing</h4>
+<ul>
+<li>Converting data types appropriately (dates, booleans, numerics).</li>
+<li>Handling missing values and outliers.</li>
+<li>Encoding categorical variables using One-Hot Encoding and Label Encoding.</li>
+<li>Standardizing and scaling numeric variables if needed for distance-based models.</li>
+</ul>
+<h4>3) Exploratory data analysis (EDA)</h4>
+<ul>
+<li>Studying variable distributions and detecting correlations.</li>
+<li>Visualizing patterns between variables and the target (<code>churn</code>).</li>
+<li>Identifying potential risk factors (e.g., high billing or defaults).</li>
+</ul>
+<h4>4) Predictive modeling</h4>
+<ul>
+<li>Defining the objective: binary classification (<code>churn</code> vs. <code>no churn</code>).</li>
+<li>Training multiple models: logistic regression, Random Forest, and XGBoost.</li>
+<li>Cross-validation for performance comparison.</li>
+<li>Hyperparameter tuning via Grid Search.</li>
+</ul>
+<h4>5) Model evaluation</h4>
+<ul>
+<li>Using metrics beyond accuracy, such as <strong>F1-score</strong>, <strong>recall</strong>, and <strong>confusion matrix</strong>, due to class imbalance.</li>
+<li>Analyzing <strong>feature importance</strong> to extract actionable insights.</li>
+</ul>
+<h4>6) Recommendations and practical application</h4>
+<ul>
+<li>Identifying at-risk customers for retention campaigns.</li>
+<li>Suggesting service and package improvements based on detected patterns.</li>
+<li>Proposing model integration into production environments or visualization dashboards.</li>
+</ul>
+<h2>4. Conclusions</h2>
+<p>The analysis provided valuable insights and built a predictive model with high potential to reduce customer churn:</p>
+<h4>✅ Random Forest as the optimal model</h4>
+<p>After testing various classification algorithms, <strong>Random Forest emerged as the best-performing model</strong>, offering a strong balance of accuracy and generalization. It excelled in metrics like <strong>F1-score</strong> and <strong>recall</strong>, crucial in imbalanced class scenarios.</p>
+<h4>✅ Key variables influencing churn prediction</h4>
+<p>The model highlighted the most influential factors as:</p>
+<ul>
+<li><strong>High monthly billing</strong></li>
+<li><strong>Low number of subscribed services</strong></li>
+<li><strong>Contract type (prepaid or monthly without commitment)</strong><p>These insights enable the company to <strong>segment high-risk customers</strong> and tailor retention campaigns effectively.</p>
+</li>
+</ul>
+<h4>✅ Class imbalance in the target variable</h4>
+<p>A significant <strong>imbalance between retained and churned customers</strong> was detected, potentially misleading accuracy interpretation. Thus, metrics sensitive to imbalance like <strong>recall</strong> were prioritized, measuring the model’s ability to correctly identify customers who leave.</p>
+<h4>✅ Importance of preprocessing</h4>
+<p>Model performance improved substantially thanks to thorough data cleaning and transformation. Proper handling of missing values, categorical encoding, and feature selection were key.</p>
+<h4>✅ Strategic value of the model</h4>
+<p>The built model enables:</p>
+<ul>
+<li><strong>Early prediction of customer churn</strong>, allowing timely interventions.</li>
+<li><strong>Design of segmented loyalty campaigns</strong> based on risk factors.</li>
+<li><strong>Improvement of customer experience</strong> by reinforcing key services or discounts identified through patterns.</li>
+</ul>
+<h4>✅ Future recommendations</h4>
+<ul>
+<li>Incorporate temporal data (historical usage series).</li>
+<li>Integrate the model into visualization tools or dashboards.</li>
+<li>Automate risk alerts via scripts or cloud services.</li>
+</ul>
+<h2>5. Appendices</h2>
+<p>All source code, datasets, and notebooks with visualizations and modeling are available on GitHub:</p>
+<p>📁 Complete repository 👉</p>
+<a class="project__repo" href="https://github.com/mauriciomontillagarcia/Churn-Prediction-Telecom-Company" target="_blank" rel="noopener noreferrer"><strong>Churn-Prediction-Telecom-Company</strong><span>mauriciomontillagarcia · GitHub</span></a>
+<p>The repository includes:</p>
+<ul>
+<li>Cleaning and preprocessing scripts.</li>
+<li>Exploratory data analysis (EDA) with visualizations.</li>
+<li>Classification model comparisons.</li>
+<li>Explanation of metrics and business conclusions.</li>
+</ul>
+      </div>
+    </article>
+    <div class="project__inner"><a class="project__back" href="projects.html">← <span data-i18n="card.back">Volver a proyectos</span></a></div>
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__text"><span data-i18n="footer.madeBy">Creado por</span> <strong>Mauricio Montilla</strong> · 2026</p>
+        <div class="footer__social">
+          <a href="mailto:mauriciomontillagarcia@gmail.com" class="footer__social-link" aria-label="Email">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          </a>
+          <a href="https://github.com/mauriciomontillagarcia" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/mauricio-montilla-garc%C3%ADa-2953b1206/" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script src="script.js?v=mejoras-1"></script>
+
+</body>
+</html>

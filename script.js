@@ -7,10 +7,8 @@
    2. Data Projects
    3. Apps & Tools
    4. Blog Posts
-   5. Social Links
-   6. Contact Form
-   7. Navbar (scroll behavior, hamburger)
-   8. Init (AOS, Typed.js, per-page renderers, hero animation)
+   5. Navbar (scroll behavior, hamburger)
+   6. Init (per-page renderers)
    ============================================================ */
 
 'use strict';
@@ -31,7 +29,7 @@ const TRANSLATIONS = {
     'resources.free': 'Free',
     'resources.paid': 'Paid',
     // Navbar
-    'nav.about':    'About me',
+    'nav.about':    'Home',
     'nav.projects': 'Data Projects',
     'nav.apps':     'Apps',
     'nav.blog':     'Resources',
@@ -40,25 +38,19 @@ const TRANSLATIONS = {
     'nav.main': 'Main navigation',
     'nav.mobile': 'Mobile navigation',
     'nav.menu': 'Open menu',
-    // Hero
-    'hero.tagline':     'I turn data into information and ideas into tools.',
-    'hero.cta.projects': 'See my projects',
-    'hero.cta.apps':     'See my apps',
-    'hero.cta.portfolio': 'See my work',
-    'hero.cta.contact':   'Get in touch',
-
-    // Explore section (home page)
-    'explore.label':          'Explore',
-    'explore.title':          'What I do',
-    'explore.subtitle':       'Browse my work, tools, writing, and more.',
-    'explore.projects.title': 'Projects',
-    'explore.projects.sub':   'Data analysis and ML models',
-    'explore.apps.title':     'Apps',
-    'explore.apps.sub':       "Tools I've built",
-    'explore.blog.title':     'Resources',
-    'explore.blog.sub':       'Study guides, Notion templates and practical tools created by me.',
-    'explore.contact.title':  'Contact',
-    'explore.contact.sub':    "Let's talk",
+    // Home page
+    'home.hello': "hi, I'm Mauricio.",
+    'home.lead': 'I am from Jerez, Spain. I work with data and build my own apps.',
+    'home.mail': 'Email me',
+    'home.featured': 'You write a goal, you sign it, and there is no way back.',
+    'home.also': 'I have also made',
+    'home.and': 'and',
+    'home.scene': 'A pixel art street in Jerez, with a coffee and someone running with their dog',
+    'home.pause': 'Pause animation',
+    'home.play': 'Play animation',
+    'home.work.title': 'What I do',
+    'home.work.text': 'I am an economist and analytics engineer: I turn data into information people can use to decide.',
+    'home.work.link': 'See my data projects',
 
     // Portfolio section
     'portfolio.label':    'Work',
@@ -68,32 +60,17 @@ const TRANSLATIONS = {
     // Apps section
     'apps.label':    'Tools',
     'apps.title':    'Apps',
-    'apps.subtitle': 'Apps built by me.',
+    'apps.subtitle': 'Apps I have built, ready to use.',
 
     // Blog section
     'blog.label':    'Writing',
     'blog.title':    'Resources',
     'blog.subtitle': 'Study guides, Notion templates and practical tools created by me.',
 
-    // Contact section
-    'contact.label':    'Contact',
-    'contact.title':    "Let's talk",
-    'contact.subtitle': 'Have a project in mind or just want to say hi?',
-    'contact.info.text': 'You can also reach me directly via email or find me on social media.',
-    'contact.form.name':             'Name',
-    'contact.form.namePlaceholder':  'Your name',
-    'contact.form.email':            'Email',
-    'contact.form.emailPlaceholder': 'your@email.com',
-    'contact.form.message':          'Message',
-    'contact.form.messagePlaceholder': 'Tell me about your project...',
-    'contact.form.submit':           'Open email app',
-    'contact.form.hint': 'This form opens your email app. Send the message there to complete delivery.',
-    'contact.mailto': 'Continue in your email app to send the message. If it did not open, use the email address shown on this page.',
-    'contact.success':               "Message sent! I'll get back to you soon.",
-    'contact.error':                 'Something went wrong. Please try email directly.',
 
     // Card links
-    'card.demo':   'Live demo',
+    'card.read': 'Read project',
+    'card.back': 'Back to projects',
     'card.github': 'GitHub',
     'card.appStore': 'View on the App Store',
 
@@ -102,9 +79,6 @@ const TRANSLATIONS = {
 
     // Footer
     'footer.madeBy': 'Made by',
-
-    // Typed.js strings (roles)
-    'typed.roles': ['Analytics Engineer', 'Data Analyst', 'Developer'],
   },
 
   es: {
@@ -118,7 +92,7 @@ const TRANSLATIONS = {
     'resources.free': 'Gratis',
     'resources.paid': 'De pago',
     // Navbar
-    'nav.about':    'Sobre mí',
+    'nav.about':    'Inicio',
     'nav.projects': 'Proyectos de datos',
     'nav.apps':     'Apps',
     'nav.blog':     'Recursos',
@@ -127,25 +101,19 @@ const TRANSLATIONS = {
     'nav.main': 'Navegación principal',
     'nav.mobile': 'Navegación móvil',
     'nav.menu': 'Abrir menú',
-    // Hero
-    'hero.tagline':     'Transformo datos en información e ideas en herramientas.',
-    'hero.cta.projects': 'Ver mis proyectos',
-    'hero.cta.apps':     'Ver mis apps',
-    'hero.cta.portfolio': 'Ver mi trabajo',
-    'hero.cta.contact':   'Contactar',
-
-    // Explore section (home page)
-    'explore.label':          'Explorar',
-    'explore.title':          'Lo que hago',
-    'explore.subtitle':       'Explora mi trabajo, herramientas, escritura y más.',
-    'explore.projects.title': 'Proyectos',
-    'explore.projects.sub':   'Análisis de datos y modelos de ML',
-    'explore.apps.title':     'Apps',
-    'explore.apps.sub':       'Herramientas desarrolladas',
-    'explore.blog.title':     'Recursos',
-    'explore.blog.sub':       'Guías de estudio, plantillas de Notion y herramientas prácticas creadas por mí.',
-    'explore.contact.title':  'Contacto',
-    'explore.contact.sub':    'Hablemos',
+    // Home page
+    'home.hello': 'hola, soy Mauricio.',
+    'home.lead': 'Soy de Jerez. Trabajo con datos y creo mis propias apps.',
+    'home.mail': 'Escríbeme',
+    'home.featured': 'Escribes un objetivo, lo firmas y ya no hay vuelta atrás.',
+    'home.also': 'También he hecho',
+    'home.and': 'y',
+    'home.scene': 'Una calle de Jerez en píxeles, con un café y alguien corriendo con su perro',
+    'home.pause': 'Pausar animación',
+    'home.play': 'Reanudar animación',
+    'home.work.title': 'A qué me dedico',
+    'home.work.text': 'Soy economista y analytics engineer: convierto datos en información que sirve para decidir.',
+    'home.work.link': 'Ver mis proyectos de datos',
 
     // Portfolio section
     'portfolio.label':    'Trabajo',
@@ -155,32 +123,17 @@ const TRANSLATIONS = {
     // Apps section
     'apps.label':    'Herramientas',
     'apps.title':    'Apps',
-    'apps.subtitle': 'Herramientas desarrolladas.',
+    'apps.subtitle': 'Apps que he creado y ya puedes usar.',
 
     // Blog section
     'blog.label':    'Escritura',
     'blog.title':    'Recursos',
     'blog.subtitle': 'Guías de estudio, plantillas de Notion y herramientas prácticas creadas por mí.',
 
-    // Contact section
-    'contact.label':    'Contacto',
-    'contact.title':    'Hablemos',
-    'contact.subtitle': '¿Tienes un proyecto en mente o simplemente quieres saludar?',
-    'contact.info.text': 'También puedes contactarme directamente por email o encontrarme en redes sociales.',
-    'contact.form.name':             'Nombre',
-    'contact.form.namePlaceholder':  'Tu nombre',
-    'contact.form.email':            'Email',
-    'contact.form.emailPlaceholder': 'tu@email.com',
-    'contact.form.message':          'Mensaje',
-    'contact.form.messagePlaceholder': 'Cuéntame sobre tu proyecto...',
-    'contact.form.submit':           'Abrir aplicación de correo',
-    'contact.form.hint': 'Este formulario abre tu aplicación de correo. Envía el mensaje desde allí para completar el envío.',
-    'contact.mailto': 'Continúa en tu aplicación de correo para enviar el mensaje. Si no se ha abierto, utiliza la dirección de correo que aparece en esta página.',
-    'contact.success':               '¡Mensaje enviado! Te responderé lo antes posible.',
-    'contact.error':                 'Algo salió mal. Por favor escríbeme directamente por email.',
 
     // Card links
-    'card.demo':   'Demo en vivo',
+    'card.read': 'Leer proyecto',
+    'card.back': 'Volver a proyectos',
     'card.github': 'GitHub',
     'card.appStore': 'Ver en la App Store',
 
@@ -189,9 +142,6 @@ const TRANSLATIONS = {
 
     // Footer
     'footer.madeBy': 'Creado por',
-
-    // Typed.js strings (roles)
-    'typed.roles': ['Analytics Engineer', 'Data Analyst', 'Desarrollador'],
   },
 };
 
@@ -249,7 +199,6 @@ function toggleLanguage() {
   try { localStorage.setItem('portfolio-language', currentLang); } catch { /* Keep the toggle usable. */ }
   applyTranslations();
   renderPageContent();
-  restartTyped();
 }
 
 
@@ -271,10 +220,11 @@ const PROJECTS = [
       es: 'Modelo analítico para predecir qué clientes tienen mayor probabilidad de darse de baja en una operadora, permitiendo accionar estrategias de retención de forma proactiva.',
     },
     tags: ['Python', 'scikit-learn', 'pandas'],
+    page: 'proyecto-churn-telecom.html', // ya vive en la web, no en Notion
     links: {
       demo:   null,
       github: 'https://github.com/mauriciomontillagarcia/Churn-Prediction-Telecom-Company',
-      notion: 'https://www.notion.so/Churn-prediction-in-a-telecommunications-company-6482b696bbe04a7aa73839226a32dbe6',
+      notion: null,
     },
   },
   {
@@ -379,37 +329,25 @@ function renderProjects() {
   const grid = document.getElementById('projectsGrid');
   if (!grid) return;
 
-  grid.innerHTML = PROJECTS.map((project, index) => `
-    <article class="card" data-aos="fade-up" data-aos-delay="${index * 80}">
-      <a href="${project.links.notion || project.links.github}" target="_blank" rel="noopener noreferrer" class="card__cover" aria-hidden="true">
-        <img src="${project.cover}" alt="${project.title[currentLang]}" class="card__cover-img" loading="lazy">
+  grid.innerHTML = PROJECTS.map((project) => {
+    // Con `page` se abre dentro de la web; si no, en Notion o GitHub en otra pestaña.
+    const url = project.page || project.links.notion || project.links.github;
+    const target = project.page ? '' : ' target="_blank" rel="noopener noreferrer"';
+    const label = project.page ? t('card.read') : project.links.notion ? 'Notion' : t('card.github');
+    return `
+    <article class="card">
+      <a href="${url}"${target} class="card__cover" aria-hidden="true" tabindex="-1">
+        <img src="${project.cover}" alt="" class="card__cover-img" loading="lazy">
       </a>
-      <h3 class="card__title">${(project.links.notion || project.links.github) ? `<a href="${project.links.notion || project.links.github}" target="_blank" rel="noopener noreferrer">${project.title[currentLang]}</a>` : project.title[currentLang]}</h3>
+      <h3 class="card__title"><a href="${url}"${target}>${project.title[currentLang]}</a></h3>
       <p class="card__description">${project.description[currentLang]}</p>
       <div class="card__links">
-        ${project.links.demo ? `
-          <a class="card__link" href="${project.links.demo}" target="_blank" rel="noopener noreferrer">
-            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-            ${t('card.demo')}
-          </a>
-        ` : ''}
-        ${project.links.demo && project.links.github ? `<span class="card__link-divider" aria-hidden="true">·</span>` : ''}
-        ${project.links.notion ? `
-          <a class="card__link" href="${project.links.notion}" target="_blank" rel="noopener noreferrer">
-            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-            Notion
-          </a>
-        ` : project.links.github ? `
-          <a class="card__link" href="${project.links.github}" target="_blank" rel="noopener noreferrer">
-            <i class="fa-brands fa-github" aria-hidden="true"></i>
-            ${t('card.github')}
-          </a>
-        ` : ''}
+        <a class="card__link" href="${url}"${target}>${label} ${project.page ? '→' : '↗'}</a>
       </div>
     </article>
-  `).join('');
+  `;
+  }).join('');
 
-  if (window.AOS) AOS.refresh();
 }
 
 
@@ -430,7 +368,7 @@ const APPS = [
       es: 'App de iPhone para objetivos anuales sin vuelta atrás: escribes tu objetivo, lo firmas y desde ese momento no se puede editar ni borrar. Con hitos, avisos e historial de lo que has alcanzado. Disponible en la App Store.',
     },
     tags: ['SwiftUI', 'SwiftData', 'iOS'],
-    previewImg: 'assets/apps/keepvow-preview.png?v=2',
+    previewImg: 'assets/apps/keepvow-preview.jpg',
     links: {
       demo:     'https://apps.apple.com/es/app/keepvow-promete-y-cumple/id6847758245',
       appStore: 'https://apps.apple.com/es/app/keepvow-promete-y-cumple/id6847758245',
@@ -449,7 +387,7 @@ const APPS = [
       es: 'App de iPhone para leer la Biblia un versículo a la vez, con letra grande y clara. Versículo del día, devocional diario y estudio completo de cada versículo. Disponible en la App Store.',
     },
     tags: ['React Native', 'Expo', 'iOS'],
-    previewImg: 'assets/apps/bibliascroll-preview.png?v=2',
+    previewImg: 'assets/apps/bibliascroll-preview.jpg',
     links: {
       demo:     'https://apps.apple.com/es/app/biblia-scroll/id6843505743',
       appStore: 'https://apps.apple.com/es/app/biblia-scroll/id6843505743',
@@ -468,7 +406,7 @@ const APPS = [
       es: 'Herramienta de mapas interactiva para superponer y comparar el tamaño geográfico de diferentes ciudades. Desarrollada con React y Leaflet para una exploración fluida e intuitiva.',
     },
     tags: ['React', 'Leaflet', 'JavaScript', 'CSS'],
-    previewImg: 'assets/apps/citymatch-preview.png',
+    previewImg: 'assets/apps/citymatch-preview.jpg',
     links: {
       demo:   'https://city-match-six.vercel.app/',
       github: null,
@@ -486,7 +424,7 @@ const APPS = [
       es: 'Calculadora hipotecaria que te ayuda a entender cuánto necesitas para comprar una vivienda, cómo sería tu hipoteca y hasta dónde puedes llegar con tus ahorros. Sin registro, sin letra pequeña.',
     },
     tags: ['Next.js', 'TypeScript', 'CSS'],
-    previewImg: 'assets/apps/hipotecamente-preview.png',
+    previewImg: 'assets/apps/hipotecamente-preview.jpg',
     links: {
       demo:   'https://hipotecamente.vercel.app/',
       github: null,
@@ -500,7 +438,7 @@ function renderApps() {
   if (!grid) return;
 
   grid.innerHTML = APPS.map((app, index) => `
-    <article class="card${(app.iframeUrl || app.previewImg) ? ' card--has-preview' : ''}" data-aos="fade-up" data-aos-delay="${index * 80}">
+    <article class="card${(app.iframeUrl || app.previewImg) ? ' card--has-preview' : ''}">
       ${app.iframeUrl ? `
       <div class="card__preview">
         <iframe
@@ -532,7 +470,12 @@ function renderApps() {
             <i class="fa-brands fa-app-store-ios" aria-hidden="true"></i>
             ${t('card.appStore')}
           </a>
-        ` : ''}
+        ` : `
+          <a class="card__link" href="${app.links.demo}" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            ${t('app.open')}
+          </a>
+        `}
         ${app.links.github ? `
           <a class="card__link" href="${app.links.github}" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-github" aria-hidden="true"></i>
@@ -543,7 +486,6 @@ function renderApps() {
     </article>
   `).join('');
 
-  if (window.AOS) AOS.refresh();
 }
 
 
@@ -652,59 +594,7 @@ function renderBlog() {
 
 
 /* ============================================================
-   SECTION 5 — Social Links
-   ============================================================ */
-
-const SOCIAL_LINKS = [
-  {
-    id: 'github',
-    label: 'GitHub',
-    icon: 'fa-brands fa-github',
-    url: 'https://github.com/mauriciomontillagarcia',
-  },
-  {
-    id: 'linkedin',
-    label: 'LinkedIn',
-    icon: 'fa-brands fa-linkedin-in',
-    url: 'https://linkedin.com/in/mauri',
-  },
-  {
-    id: 'twitter',
-    label: 'Twitter / X',
-    icon: 'fa-brands fa-x-twitter',
-    url: 'https://x.com/mauri',
-  },
-  {
-    id: 'instagram',
-    label: 'Instagram',
-    icon: 'fa-brands fa-instagram',
-    url: 'https://instagram.com/mauri',
-  },
-];
-
-/** Render social icon buttons into #socialIcons */
-function renderSocial() {
-  const container = document.getElementById('socialIcons');
-  if (!container) return;
-
-  container.innerHTML = SOCIAL_LINKS.map((social) => `
-    <a class="social-icon"
-       href="${social.url}"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="${social.label}">
-      <i class="${social.icon}" aria-hidden="true"></i>
-    </a>
-  `).join('');
-}
-
-
-/* ============================================================
-   SECTION 6 — Contact Form
-   ============================================================ */
-
-/* ============================================================
-   SECTION 7 — Navbar
+   SECTION 5 — Navbar
    ============================================================ */
 
 function initNavbar() {
@@ -759,7 +649,7 @@ function initNavbar() {
 
 
 /* ============================================================
-   SECTION 8 — Init: page detection, AOS, Typed.js, renderers
+   SECTION 6 — Init: page detection, renderers
    ============================================================ */
 
 /** Detect which page we are on from the URL pathname */
@@ -768,7 +658,6 @@ function detectPage() {
   if (path.includes('projects')) return 'projects';
   if (path.includes('apps'))     return 'apps';
   if (path.includes('blog'))     return 'blog';
-  if (path.includes('contact'))  return 'contact';
   return 'home'; // index.html or root
 }
 
@@ -785,70 +674,8 @@ function renderPageContent() {
     renderApps();
   } else if (page === 'blog') {
     renderBlog();
-  } else if (page === 'contact') {
-    renderSocial();
   }
   // home page has no JS-rendered dynamic sections (cards are static HTML)
-}
-
-/** Typed.js instance — stored so we can destroy/recreate on lang change */
-let typedInstance = null;
-
-function initTyped() {
-  const el = document.getElementById('typedRole');
-  if (!el || !window.Typed) return;
-
-  if (typedInstance) {
-    typedInstance.destroy();
-    typedInstance = null;
-  }
-
-  typedInstance = new Typed('#typedRole', {
-    strings: t('typed.roles'),
-    typeSpeed: 70,
-    backSpeed: 40,
-    backDelay: 2000,
-    startDelay: 400,
-    loop: true,
-    smartBackspace: true,
-    showCursor: true,
-    cursorChar: '|',
-  });
-}
-
-/** Called on language change to restart Typed with new strings */
-function restartTyped() {
-  initTyped();
-}
-
-/** Trigger hero fade-in animation */
-function initHeroAnimation() {
-  const heroContent = document.querySelector('.hero--fade-in');
-  if (!heroContent) return;
-
-  requestAnimationFrame(() => {
-    setTimeout(() => {
-      heroContent.classList.add('hero--visible');
-    }, 100);
-  });
-}
-
-/** Initialize AOS scroll animations */
-function initAOS() {
-  if (!window.AOS) return;
-  AOS.init({
-    duration: 600,
-    easing: 'ease-out-cubic',
-    once: true,
-    offset: 60,
-    delay: 0,
-  });
-}
-
-/** Set current year in footer */
-function initFooterYear() {
-  const el = document.getElementById('footerYear');
-  if (el) el.textContent = new Date().getFullYear();
 }
 
 /** Main entry point — runs after DOM is ready */
@@ -861,14 +688,7 @@ function init() {
 
   // Shared interactive features (present on every page)
   initNavbar();
-  initFooterYear();
-  initAOS();
 
-  // Hero-only features (index.html)
-  if (detectPage() === 'home') {
-    initHeroAnimation();
-    initTyped();
-  }
 }
 
 // Run init when the DOM is ready
