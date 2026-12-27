@@ -19,6 +19,10 @@
   - Corregidos dos datos del hotel (según los gráficos del panel) y el script del hospital, que no coincidía con su diagrama ni con las consultas.
   - Corregidas las copias de seguridad del mayorista: ahora se copian los pedidos y también sus líneas. La consulta de pedidos del último año muestra cada pedido por separado.
 
+## En curso
+Rama local `mejoras-web`, **sin publicar**, a la espera de que Mauricio la valide:
+- `proyecto-apps-datos.html`: la última ficha que quedaba en Notion (City Match y el GPT de EA FC, con su vídeo), en español e inglés, y su tarjeta en Proyectos de datos. «City Size Comparison» pasa a llamarse City Match, porque la dirección antigua da error; se omite el repositorio, que es privado.
+
 ## Pendiente
 - Mauricio: decir si quiere añadir algo de su experiencia.
 - Mayorista: la columna `importe` es de números enteros y MySQL redondea los céntimos (21,50 pasa a 22). Decidir si se corrige.
