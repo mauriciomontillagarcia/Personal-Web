@@ -17,11 +17,11 @@
   - Los seis proyectos de datos traídos de Notion, en español e inglés, con sus imágenes, código, citas y enlaces (`proyecto-*.html`). Los genera `herramientas/notion_a_html.py` con las traducciones de `herramientas/traducciones/`. Las tarjetas de la web ya no enlazan a Notion.
   - Arreglos: correo directo, botón visible en City Match e Hipotecamente, vista previa al compartir (`assets/compartir.png`), imágenes ligeras y sin animaciones de entrada. Borrada `contact.html`, a la que no llevaba ningún enlace.
   - Corregidos dos datos del hotel (según los gráficos del panel) y el script del hospital, que no coincidía con su diagrama ni con las consultas.
-  - Corregidas las copias de seguridad del mayorista: ahora se copian los pedidos y también sus líneas.
+  - Corregidas las copias de seguridad del mayorista: ahora se copian los pedidos y también sus líneas. La consulta de pedidos del último año muestra cada pedido por separado.
 
 ## Pendiente
 - Mauricio: decir si quiere añadir algo de su experiencia.
-- Mayorista: la consulta de pedidos del último año agrupa por nombre de tienda, así que junta pedidos distintos de una misma tienda. Debería agrupar por pedido. Decidir si se corrige.
+- Mayorista: la columna `importe` es de números enteros y MySQL redondea los céntimos (21,50 pasa a 22). Decidir si se corrige.
 - Con permiso de Mauricio, quitar los proyectos de Notion.
 - Decidir si los artículos `blog-5-libros.html` y `blog-ea-fc-gpt.html`, sin enlaces desde la web, se recuperan o se borran.
 - Crear el `CLAUDE.md` del proyecto.

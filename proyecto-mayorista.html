@@ -298,8 +298,8 @@ where t.id_direccion_entrega = d.id_direccion_entrega and c.id_tienda = t.id_tie
 <p>Obtener los detalles de los pedidos entregados a cada tienda durante el último año. La información debe incluir el número de pedido, la fecha de entrega, la dirección de entrega y el importe total de cada pedido.</p>
 <pre tabindex="0"><code>select t.nombre_tienda, p.id_pedido, p.fecha_pedido, d.calle, d.poblacion,d.ciudad,d.telefono,d.email,sum(l.importe) as importe_total
 from pedido p, linea_produccion l, direccion_entrega d, tienda t 
-where p.id_direccion_entrega = d.id_direccion_entrega and p.id_pedido = l.id_pedido and p.id_tienda = t.id_tienda and fecha_pedido &gt;= '2022-01-01'
-group by t.nombre_tienda;</code></pre>
+where p.id_direccion_entrega = d.id_direccion_entrega and p.id_pedido = l.id_pedido and p.id_tienda = t.id_tienda and p.id_direccion_entrega = t.id_direccion_entrega and p.fecha_pedido &gt;= '2022-01-01'
+group by p.id_pedido;</code></pre>
 <p>Identificar las entregas realizadas por cada proveedor responsable de los envíos. De cada proveedor, mostrar su nombre, su dirección completa y la lista de artículos suministrados en cada entrega.</p>
 <pre tabindex="0"><code>select p.nombre_proveedor, p.n_direccion_proveedor, p.calle,p.poblacion,p.ciudad,p.telefono,p.email, l.descripcion 
 from proveedor p, linea_produccion l, entregas e
@@ -544,8 +544,8 @@ where t.id_direccion_entrega = d.id_direccion_entrega and c.id_tienda = t.id_tie
 <p>Retrieve details of orders delivered to each store over the past year. The information should include order number, delivery date, delivery address, and the total amount for each order.</p>
 <pre tabindex="0"><code>select t.nombre_tienda, p.id_pedido, p.fecha_pedido, d.calle, d.poblacion,d.ciudad,d.telefono,d.email,sum(l.importe) as importe_total
 from pedido p, linea_produccion l, direccion_entrega d, tienda t 
-where p.id_direccion_entrega = d.id_direccion_entrega and p.id_pedido = l.id_pedido and p.id_tienda = t.id_tienda and fecha_pedido &gt;= '2022-01-01'
-group by t.nombre_tienda;</code></pre>
+where p.id_direccion_entrega = d.id_direccion_entrega and p.id_pedido = l.id_pedido and p.id_tienda = t.id_tienda and p.id_direccion_entrega = t.id_direccion_entrega and p.fecha_pedido &gt;= '2022-01-01'
+group by p.id_pedido;</code></pre>
 <p>Identify the deliveries made by each provider responsible for shipping. For each provider, display their name, full address, and the list of items supplied in each delivery.</p>
 <pre tabindex="0"><code>select p.nombre_proveedor, p.n_direccion_proveedor, p.calle,p.poblacion,p.ciudad,p.telefono,p.email, l.descripcion 
 from proveedor p, linea_produccion l, entregas e
