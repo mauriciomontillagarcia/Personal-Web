@@ -20,6 +20,7 @@
   - Corregidas las copias de seguridad del mayorista: ahora se copian los pedidos y también sus líneas. La consulta de pedidos del último año muestra cada pedido por separado.
 - 2026-12-27: biografía nueva en la portada, elegida por Mauricio: cuenta cómo trabaja en lugar de su cargo.
 - 2026-12-27: la portada enlaza solo a LinkedIn, GitHub y el correo. Por decisión de Mauricio, de momento no se incluyen sus demás redes en ningún sitio de la web.
+- 2026-12-27: guía del examen DP-600 de Microsoft Fabric añadida en Recursos, debajo de la del PL-300, con su portada y enlace a Gumroad.
 
 ## Pendiente
 - Mauricio: decir si quiere añadir algo de su experiencia.

@@ -493,6 +493,18 @@ const GUIDES = [
       es: 'Apuntes estructurados para preparar la certificación Microsoft Power BI Data Analyst Associate: teoría organizada según los bloques oficiales del examen, DAX y un caso práctico paso a paso.',
     },
   },
+  {
+    url: 'https://montillagarcia.gumroad.com/l/guia-examen-microsoft-dp600-fabric',
+    image: 'assets/resources/guia-dp600.png',
+    title: {
+      en: 'Study guide for the Microsoft Fabric DP-600 exam',
+      es: 'Guía para el examen DP-600 de Microsoft Fabric',
+    },
+    description: {
+      en: 'Structured notes to prepare for the Microsoft Fabric Analytics Engineer Associate certification: data preparation, semantic models and maintenance, with SQL, KQL, DAX and PySpark examples and a practical case. Written in Spanish.',
+      es: 'Apuntes estructurados para preparar la certificación Microsoft Fabric Analytics Engineer Associate: preparación de datos, modelos semánticos y mantenimiento, con ejemplos de SQL, KQL, DAX y PySpark y un caso práctico.',
+    },
+  },
 ];
 
 const NOTION_TEMPLATES = [
