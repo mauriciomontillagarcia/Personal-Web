@@ -17,14 +17,11 @@
   - Los seis proyectos de datos traídos de Notion, en español e inglés, con sus imágenes, código, citas y enlaces (`proyecto-*.html`). Los genera `herramientas/notion_a_html.py` con las traducciones de `herramientas/traducciones/`. Las tarjetas de la web ya no enlazan a Notion.
   - Arreglos: correo directo, botón visible en City Match e Hipotecamente, vista previa al compartir (`assets/compartir.png`), imágenes ligeras y sin animaciones de entrada. Borrada `contact.html`, a la que no llevaba ningún enlace.
   - Corregidos dos datos del hotel (según los gráficos del panel) y el script del hospital, que no coincidía con su diagrama ni con las consultas.
-  - Corregidas las copias de seguridad del mayorista: ahora se copian los pedidos y también sus líneas. La consulta de pedidos del último año muestra cada pedido por separado. Los importes guardan los céntimos (`decimal(10,2)`).
+  - Corregidas las copias de seguridad del mayorista: ahora se copian los pedidos y también sus líneas. La consulta de pedidos del último año muestra cada pedido por separado. Los importes guardan los céntimos (`decimal(10,2)`). La imagen del esquema de MySQL muestra ya ese tipo.
 - 2026-12-27: biografía nueva en la portada, elegida por Mauricio: cuenta cómo trabaja en lugar de su cargo.
 - 2026-12-27: la portada enlaza solo a LinkedIn, GitHub y el correo. Por decisión de Mauricio, de momento no se incluyen sus demás redes en ningún sitio de la web.
 - 2026-12-27: Apps pasa delante de Proyectos de datos en el menú. Portada: cielo que cambia con la hora local de quien visita (amanecer, día, atardecer y noche, con las horas de sol de Jerez por meses), biografía en dos líneas y campanario retocado. Para ver cada momento: `index.html?cielo=amanecer`, `dia`, `atardecer` o `noche`.
 - 2026-12-27: guía del examen DP-600 de Microsoft Fabric añadida en Recursos, con su portada y enlace a Gumroad. Las dos guías se ven una al lado de la otra; en el móvil, una debajo de la otra.
-
-## En curso
-- Rama local `mejoras-web`, **sin publicar**: en la imagen del esquema de MySQL del mayorista (`assets/projects/mayorista/2.png`), el importe pasa de INT a DECIMAL(10,2), como en el código. A la espera de que Mauricio la valide.
 
 ## Pendiente
 - Mauricio: decir si quiere añadir algo de su experiencia.
