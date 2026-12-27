@@ -1,0 +1,91 @@
+Predicción de bajas de clientes en una empresa de telecomunicaciones
+1. Objetivo y alcance del proyecto
+En un mercado tan competitivo como el de las telecomunicaciones, <strong>retener a los clientes es tan importante como captar nuevos</strong>. La pérdida de clientes (<em>churn</em>) supone un coste considerable para las empresas, tanto económico como de reputación.
+El objetivo de este proyecto es desarrollar <strong>un modelo analítico capaz de predecir qué clientes tienen más probabilidad de abandonar la compañía</strong>, para que los equipos de marketing y retención puedan lanzar campañas preventivas. Además, analiza los factores clave que provocan las bajas y aporta información valiosa para tomar decisiones estratégicas.
+A partir de cuatro conjuntos de datos distintos (clientes, productos, consumo y financiación) se construyó un proceso completo de análisis, desde la limpieza y la exploración hasta el modelado predictivo con machine learning.
+2. Datos disponibles
+Para abordar el problema se dispone de una base de datos con <strong>cuatro tablas</strong> vinculadas por un identificador único de cliente (<code>id</code>). Estas tablas contienen información relevante sobre los clientes, los productos contratados, sus patrones de consumo y sus datos financieros. Estas son las variables más relevantes:
+a) Tabla de clientes
+Contiene información demográfica y contractual básica de cada cliente:
+<code>age</code>: edad del cliente.
+<code>billing</code>: importe mensual que paga el cliente por los servicios contratados.
+<code>tenure</code>: fecha de alta del cliente en la compañía.
+<code>province</code>: provincia de residencia.
+<code>num_lines</code>: número total de líneas móviles activas.
+<code>num_dt</code>: número de líneas en situación de impago.
+<code>complaint</code>: indica si el cliente ha presentado recientemente alguna queja o incidencia (<code>Yes</code> / <code>No</code>).
+b) Tabla de productos
+Describe los servicios tecnológicos contratados:
+<code>connection</code>: tipo de conexión a internet (ADSL, fibra, etc.).
+<code>connection_speed</code>: velocidad de conexión contratada.
+<code>TV</code>: paquete de televisión asociado al contrato (básico, premium, etc.).
+c) Tabla de consumo
+Recoge el uso que hace el cliente de sus líneas móviles:
+<code>num_incoming_calls</code>: número total de llamadas entrantes.
+<code>num_outgoing_calls</code>: número total de llamadas salientes.
+<code>mb_data</code>: volumen de datos móviles consumidos (en MB).
+<code>sec_incoming_calls</code>: duración total de las llamadas entrantes (en segundos).
+<code>sec_outgoing_calls</code>: duración total de las llamadas salientes (en segundos).
+d) Tabla de financiación
+Contiene información comercial y promocional:
+<code>financed</code>: indica si el cliente tiene algún dispositivo financiado (<code>Yes</code> / <code>No</code>).
+<code>financing_amount</code>: importe mensual destinado a pagar los dispositivos financiados.
+<code>discounts</code>: indica si el cliente tiene algún descuento promocional activo (<code>Yes</code> / <code>No</code>).
+3. Metodología
+El desarrollo del proyecto se organizó en varias fases que cubren el ciclo completo de un análisis predictivo con machine learning:
+1) Recogida e integración de datos
+Importación de los conjuntos de datos en formato CSV.
+Unión mediante la clave común <code>id</code>, garantizando la integridad de la relación uno a uno.
+Comprobación de duplicados y de la coherencia de los registros.
+2) Limpieza y preprocesamiento de datos
+Conversión de los tipos de datos adecuados (fechas, booleanos, numéricos).
+Tratamiento de valores ausentes y atípicos.
+Codificación de variables categóricas mediante One-Hot Encoding y Label Encoding.
+Estandarización y escalado de las variables numéricas cuando lo requieren los modelos basados en distancias.
+3) Análisis exploratorio de datos (EDA)
+Estudio de la distribución de las variables y detección de correlaciones.
+Visualización de patrones entre las variables y el objetivo (<code>churn</code>).
+Identificación de posibles factores de riesgo (por ejemplo, facturación alta o impagos).
+4) Modelado predictivo
+Definición del objetivo: clasificación binaria (<code>churn</code> frente a <code>no churn</code>).
+Entrenamiento de varios modelos: regresión logística, Random Forest y XGBoost.
+Validación cruzada para comparar el rendimiento.
+Ajuste de hiperparámetros mediante Grid Search.
+5) Evaluación del modelo
+Uso de métricas más allá de la exactitud, como <strong>F1-score</strong>, <strong>recall</strong> y <strong>matriz de confusión</strong>, debido al desequilibrio entre clases.
+Análisis de la <strong>importancia de las variables</strong> para extraer conclusiones accionables.
+6) Recomendaciones y aplicación práctica
+Identificación de clientes en riesgo para campañas de retención.
+Propuesta de mejoras en servicios y paquetes según los patrones detectados.
+Propuesta de integración del modelo en entornos de producción o paneles de visualización.
+4. Conclusiones
+El análisis aportó información valiosa y dio lugar a un modelo predictivo con un alto potencial para reducir las bajas de clientes:
+✅ Random Forest como modelo óptimo
+Tras probar varios algoritmos de clasificación, <strong>Random Forest resultó ser el modelo con mejor rendimiento</strong>, con un buen equilibrio entre exactitud y capacidad de generalización. Destacó en métricas como <strong>F1-score</strong> y <strong>recall</strong>, fundamentales cuando las clases están desequilibradas.
+✅ Variables clave en la predicción de bajas
+El modelo señaló como factores más influyentes:
+<strong>Facturación mensual alta</strong>
+<strong>Pocos servicios contratados</strong>
+<strong>Tipo de contrato (prepago o mensual sin permanencia)</strong>
+Esta información permite a la empresa <strong>segmentar a los clientes de alto riesgo</strong> y adaptar las campañas de retención de forma eficaz.
+✅ Desequilibrio de clases en la variable objetivo
+Se detectó un <strong>desequilibrio importante entre los clientes que se quedan y los que se van</strong>, que puede llevar a interpretar mal la exactitud. Por eso se dio prioridad a métricas sensibles al desequilibrio, como el <strong>recall</strong>, que mide la capacidad del modelo para identificar correctamente a los clientes que se marchan.
+✅ Importancia del preprocesamiento
+El rendimiento del modelo mejoró notablemente gracias a una limpieza y transformación minuciosas de los datos. Fueron clave el tratamiento de los valores ausentes, la codificación de las variables categóricas y la selección de variables.
+✅ Valor estratégico del modelo
+El modelo construido permite:
+<strong>Predecir las bajas con antelación</strong>, para poder intervenir a tiempo.
+<strong>Diseñar campañas de fidelización segmentadas</strong> según los factores de riesgo.
+<strong>Mejorar la experiencia del cliente</strong> reforzando los servicios o descuentos clave identificados en los patrones.
+✅ Recomendaciones de futuro
+Incorporar datos temporales (series históricas de consumo).
+Integrar el modelo en herramientas de visualización o paneles.
+Automatizar las alertas de riesgo mediante scripts o servicios en la nube.
+5. Anexos
+Todo el código fuente, los conjuntos de datos y los notebooks con las visualizaciones y el modelado están disponibles en GitHub:
+📁 Repositorio completo 👉
+El repositorio incluye:
+Scripts de limpieza y preprocesamiento.
+Análisis exploratorio de datos (EDA) con visualizaciones.
+Comparación de modelos de clasificación.
+Explicación de las métricas y conclusiones de negocio.

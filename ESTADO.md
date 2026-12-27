@@ -15,12 +15,12 @@
 
 ## En curso
 Rama local `mejoras-web`, **sin publicar**, a la espera de que Mauricio la valide (ver `docs/decisiones/2026-12-27-web-personal-no-cv.md`):
-- Portada nueva: saludo, redes, Keepvow destacada y escena en píxeles (`escena.js`).
-- Proyecto de muestra traído de Notion: `proyecto-churn-telecom.html`.
+- Portada: la primera propuesta (Keepvow en grande) se descartó por rara. Hay dos nuevas: A, centrada, con los iconos de las apps y la escena en píxeles (`index.html`, `escena.js`); y B, con foto grande en blanco y negro y lista de apps (`portada-b.html`, `assets/foto-grande.png`).
+- Proyecto de muestra traído de Notion, en español e inglés: `proyecto-churn-telecom.html`. La traducción está en `herramientas/traducciones/`.
 - Arreglos: correo directo, botón visible en City Match e Hipotecamente, vista previa al compartir (`assets/compartir.png`), imágenes ligeras y sin animaciones de entrada. Borrada `contact.html`, a la que no llevaba ningún enlace.
 
 ## Pendiente
-- Mauricio: contar su experiencia (hay un recuadro «Pendiente» en la portada que **hay que quitar antes de publicar**) y validar portada y formato de proyecto.
+- Mauricio: elegir portada (borrar los archivos de la otra), validar el formato de proyecto y decir si quiere añadir algo de su experiencia.
 - Pasar los otros cinco proyectos de Notion, revisar el panel y el vídeo del de transporte y, al final, quitarlos de Notion.
 - Decidir si los artículos `blog-5-libros.html` y `blog-ea-fc-gpt.html`, sin enlaces desde la web, se recuperan o se borran.
 - Crear el `CLAUDE.md` del proyecto.

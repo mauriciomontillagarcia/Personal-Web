@@ -4,8 +4,8 @@
 
 ## Decisión
 - La web presenta a Mauricio y lo que crea; no es un currículum. Lleva algo de experiencia, contada en pocas líneas.
-- La portada es breve: saludo, redes, una app destacada (ahora Keepvow) y una escena propia en píxeles.
-- Los proyectos de datos dejan Notion y pasan a páginas de la web, con el mismo contenido y formato. Mauricio valida primero uno de muestra.
+- La portada es breve y personal, sin parecer un anuncio de una app.
+- Los proyectos de datos dejan Notion y pasan a páginas de la web, con el mismo contenido y formato, **en español y en inglés**, como el resto de la web. Mauricio valida primero uno de muestra.
 - Se quitan de Notion solo cuando los seis estén en la web, publicados y comprobados.
 
 ## Consecuencias

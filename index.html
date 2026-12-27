@@ -26,7 +26,7 @@
 
 
   <!-- Site styles -->
-  <link rel="stylesheet" href="style.css?v=mejoras-1" />
+  <link rel="stylesheet" href="style.css?v=mejoras-2" />
   <link rel="icon" type="image/png" href="personalweblogo.png?v=2" />
 </head>
 <body>
@@ -84,41 +84,35 @@
 
 
   <main class="home">
-
-    <!-- Presentación y app destacada -->
-    <div class="home__top container">
-      <div class="home__intro">
-        <img class="home__photo" src="assets/foto_carnet.png" alt="Mauricio Montilla" width="72" height="72" />
-        <h1 class="home__hello" data-i18n="home.hello">hola, soy Mauricio.</h1>
-        <p class="home__lead" data-i18n="home.lead">Soy de Jerez. Trabajo con datos y creo mis propias apps.</p>
-        <ul class="home__links">
-          <li><a href="https://www.tiktok.com/@mauriciomontilla" target="_blank" rel="noopener noreferrer">TikTok</a></li>
-          <li><a href="https://www.instagram.com/mauriciomontilla_/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-          <li><a href="https://x.com/mmontilla_" target="_blank" rel="noopener noreferrer">X</a></li>
-          <li><a href="https://www.linkedin.com/in/mauricio-montilla-garc%C3%ADa-2953b1206/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="https://github.com/mauriciomontillagarcia" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="mailto:mauriciomontillagarcia@gmail.com" data-i18n="home.mail">Escríbeme</a></li>
-        </ul>
-      </div>
-
-      <!-- APP DESTACADA: para cambiarla, cambia el enlace, la imagen, el nombre y el texto 'home.featured' de script.js -->
-      <div class="home__now">
-        <a class="home__featured" href="https://apps.apple.com/es/app/keepvow-promete-y-cumple/id6847758245" target="_blank" rel="noopener noreferrer">
-          <img src="assets/apps/keepvow-preview.jpg" alt="" width="1200" height="660" />
-          <span class="home__featured-text">
-            <strong>Keepvow</strong>
-            <span data-i18n="home.featured">Escribes un objetivo, lo firmas y ya no hay vuelta atrás.</span>
-            <span class="home__store"><span data-i18n="card.appStore">Ver en la App Store</span> ↗</span>
-          </span>
-        </a>
-        <p class="home__more">
-          <span data-i18n="home.also">También he hecho</span>
-          <a href="https://apps.apple.com/es/app/biblia-scroll/id6843505743" target="_blank" rel="noopener noreferrer">Biblia Scroll</a>,
-          <a href="https://hipotecamente.vercel.app/" target="_blank" rel="noopener noreferrer">Hipotecamente</a>
-          <span data-i18n="home.and">y</span>
-          <a href="https://city-match-six.vercel.app/" target="_blank" rel="noopener noreferrer">City Match</a>.
-        </p>
-      </div>
+    <div class="home__center container">
+      <h1 class="home__hello" data-i18n="home.hello">hola, soy Mauricio.</h1>
+      <p class="home__lead" data-i18n="home.lead">Economista y analytics engineer. Trabajo con datos y creo mis propias apps.</p>
+      <ul class="home__apps">
+        <li><a href="https://apps.apple.com/es/app/keepvow-promete-y-cumple/id6847758245" target="_blank" rel="noopener noreferrer">
+          <img src="assets/apps/iconos/keepvow.png" alt="" width="60" height="60" />
+          <span><strong>Keepvow</strong></span>
+        </a></li>
+        <li><a href="https://apps.apple.com/es/app/biblia-scroll/id6843505743" target="_blank" rel="noopener noreferrer">
+          <img src="assets/apps/iconos/bibliascroll.png" alt="" width="60" height="60" />
+          <span><strong>Biblia Scroll</strong></span>
+        </a></li>
+        <li><a href="https://hipotecamente.vercel.app/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/apps/iconos/hipotecamente.png" alt="" width="60" height="60" />
+          <span><strong>Hipotecamente</strong></span>
+        </a></li>
+        <li><a href="https://city-match-six.vercel.app/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/apps/iconos/citymatch.png" alt="" width="60" height="60" />
+          <span><strong>City Match</strong></span>
+        </a></li>
+      </ul>
+    <ul class="home__links">
+      <li><a href="https://www.tiktok.com/@mauriciomontilla" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+      <li><a href="https://www.instagram.com/mauriciomontilla_/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      <li><a href="https://x.com/mmontilla_" target="_blank" rel="noopener noreferrer">X</a></li>
+      <li><a href="https://www.linkedin.com/in/mauricio-montilla-garc%C3%ADa-2953b1206/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://github.com/mauriciomontillagarcia" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="mailto:mauriciomontillagarcia@gmail.com" data-i18n="home.mail">Escríbeme</a></li>
+    </ul>
     </div>
 
     <!-- Escena en píxeles (escena.js) -->
@@ -126,17 +120,6 @@
       <canvas id="escena" role="img" aria-label="Una calle de Jerez en píxeles, con un café y alguien corriendo con su perro" data-i18n-aria="home.scene"></canvas>
       <button type="button" class="home__pause" id="escenaPausa" data-i18n="home.pause">Pausar animación</button>
     </div>
-
-    <!-- Experiencia -->
-    <section class="home__work container" aria-labelledby="work-title">
-      <h2 class="home__work-title" id="work-title" data-i18n="home.work.title">A qué me dedico</h2>
-      <div>
-        <p data-i18n="home.work.text">Soy economista y analytics engineer: convierto datos en información que sirve para decidir.</p>
-        <!-- BORRADOR: quitar o completar antes de publicar -->
-        <p class="borrador">Pendiente de Mauricio: dónde trabajas o has trabajado y qué quieres contar. Este recuadro se quita antes de publicar.</p>
-        <p><a class="home__work-link" href="projects.html" data-i18n="home.work.link">Ver mis proyectos de datos</a></p>
-      </div>
-    </section>
   </main>
 
 
@@ -167,9 +150,9 @@
        SCRIPTS
   ============================================================ -->
   <!-- Site script -->
-  <script src="script.js?v=mejoras-1"></script>
+  <script src="script.js?v=mejoras-2"></script>
 
-  <script src="escena.js?v=mejoras-1"></script>
+  <script src="escena.js?v=mejoras-2"></script>
 
 </body>
 </html>

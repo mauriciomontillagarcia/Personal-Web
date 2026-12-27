@@ -6,7 +6,7 @@
   if (!lienzo) return;
   const boton = document.getElementById('escenaPausa');
   const c = lienzo.getContext('2d');
-  const PIXEL = 4, ALTO = 60, SUELO = 54;
+  const PIXEL = 3, ALTO = 60, SUELO = 54;
   const COLORES = { k: '#1f2b34', t: '#24867d', m: '#8fc7bd', f: '#dcebe7', s: '#dba583', b: '#b0763f', w: '#ffffff' };
 
   const CORREDOR = [[
