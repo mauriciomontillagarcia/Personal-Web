@@ -21,6 +21,9 @@
 - 2026-12-27: biografía nueva en la portada, elegida por Mauricio: cuenta cómo trabaja en lugar de su cargo.
 - 2026-12-27: la portada enlaza solo a LinkedIn, GitHub y el correo. Por decisión de Mauricio, de momento no se incluyen sus demás redes en ningún sitio de la web.
 
+## En curso
+- Rama local `mejoras-web`, **sin publicar**: en el menú, Apps pasa delante de Proyectos de datos. Mejoras visuales de la portada propuestas a Mauricio, por decidir.
+
 ## Pendiente
 - Mauricio: decir si quiere añadir algo de su experiencia.
 - Mayorista: la columna `importe` es de números enteros y MySQL redondea los céntimos (21,50 pasa a 22). Decidir si se corrige.
