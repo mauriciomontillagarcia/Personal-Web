@@ -22,7 +22,8 @@
 ## Pendiente
 - Mauricio: decir si quiere añadir algo de su experiencia.
 - Mayorista: la columna `importe` es de números enteros y MySQL redondea los céntimos (21,50 pasa a 22). Decidir si se corrige.
-- Con permiso de Mauricio, quitar los proyectos de Notion.
+- Con permiso de Mauricio, quitar los proyectos de Notion. Cuelgan de la página pública «Mauricio Montilla Portfolio». La lista tiene ocho páginas: los seis proyectos, una vacía llamada «C» y «Data-powered apps» (City Size Comparison y el GPT de EA FC: las dos herramientas ya están en la web, pero su explicación larga y el vídeo del GPT solo están allí). Ni la web ni los repos públicos enlazan a Notion; faltan por mirar LinkedIn, CV y redes.
+  - Al quitarlos, `herramientas/notion_a_html.py` deja de servir: los proyectos se editan en sus HTML.
 - Decidir si los artículos `blog-5-libros.html` y `blog-ea-fc-gpt.html`, sin enlaces desde la web, se recuperan o se borran.
 - Crear el `CLAUDE.md` del proyecto.
 
