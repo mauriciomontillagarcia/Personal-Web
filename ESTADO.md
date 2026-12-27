@@ -19,14 +19,10 @@
   - Corregidos dos datos del hotel (según los gráficos del panel) y el script del hospital, que no coincidía con su diagrama ni con las consultas.
   - Corregidas las copias de seguridad del mayorista: ahora se copian los pedidos y también sus líneas. La consulta de pedidos del último año muestra cada pedido por separado.
 
-## En curso
-Rama local `mejoras-web`, **sin publicar**, a la espera de que Mauricio la valide:
-- `proyecto-apps-datos.html`: la última ficha que quedaba en Notion (City Match y el GPT de EA FC, con su vídeo), en español e inglés, y su tarjeta en Proyectos de datos. «City Size Comparison» pasa a llamarse City Match, porque la dirección antigua da error; se omite el repositorio, que es privado.
-
 ## Pendiente
 - Mauricio: decir si quiere añadir algo de su experiencia.
 - Mayorista: la columna `importe` es de números enteros y MySQL redondea los céntimos (21,50 pasa a 22). Decidir si se corrige.
-- Con permiso de Mauricio, quitar los proyectos de Notion. Cuelgan de la página pública «Mauricio Montilla Portfolio». La lista tiene ocho páginas: los seis proyectos, una vacía llamada «C» y «Data-powered apps» (City Size Comparison y el GPT de EA FC: las dos herramientas ya están en la web, pero su explicación larga y el vídeo del GPT solo están allí). Ni la web ni los repos públicos enlazan a Notion; faltan por mirar LinkedIn, CV y redes.
+- Con permiso de Mauricio, quitar los proyectos de Notion. Cuelgan de la página pública «Mauricio Montilla Portfolio». La lista tiene ocho páginas: los seis proyectos, una vacía llamada «C» y «Data-powered apps» (City Match y el GPT de EA FC). Esta última no se pasa a Proyectos de datos por decisión de Mauricio (2026-12-27): las dos herramientas ya están en Apps y Recursos. Se puede retirar la página entera. Ni la web ni los repos públicos enlazan a Notion; faltan por mirar LinkedIn, CV y redes.
   - Al quitarlos, `herramientas/notion_a_html.py` deja de servir: los proyectos se editan en sus HTML.
 - Decidir si los artículos `blog-5-libros.html` y `blog-ea-fc-gpt.html`, sin enlaces desde la web, se recuperan o se borran.
 - Crear el `CLAUDE.md` del proyecto.

@@ -309,25 +309,6 @@ const PROJECTS = [
       github: null,
     },
   },
-  {
-    id: 'data-apps',
-    icon: '📱',
-    cover: 'assets/projects/data-apps.jpg',
-    title: {
-      en: 'Data-powered apps: simple tools with real impact',
-      es: 'Apps con datos: herramientas sencillas con impacto real',
-    },
-    description: {
-      en: 'Two tools of my own: City Match, to compare the size of two cities, and a GPT that finds signings for EA FC career mode.',
-      es: 'Dos herramientas propias: City Match, para comparar el tamaño de dos ciudades, y un GPT que busca fichajes para el modo carrera de EA FC.',
-    },
-    tags: ['Python', 'Apps'],
-    page: 'proyecto-apps-datos.html',
-    links: {
-      demo:   null,
-      github: null,
-    },
-  },
 ];
 
 /** Render project cards into #projectsGrid */

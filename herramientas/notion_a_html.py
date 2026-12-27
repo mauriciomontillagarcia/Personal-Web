@@ -62,19 +62,12 @@ PROYECTOS = [
                  "p.id_tienda = t.id_tienda and p.id_direccion_entrega = t.id_direccion_entrega and p.fecha_pedido >= '2022-01-01'\ngroup by p.id_pedido;")],
      'codigo_copias': [('references tienda (', 'references mayorista_tiendas.tienda ('),
                        ('references pedido (', 'references mayorista_tiendas.pedido (')]},
-    {'id': '20a92f0f-ea9c-80b2-a551-c6154438d92f', 'archivo': 'proyecto-apps-datos.html',
-     'portada': 'assets/projects/data-apps.jpg',
-     'resumen': 'Dos herramientas propias: City Match, para comparar el tamaño de dos ciudades, y un GPT para buscar fichajes en EA FC.',
-     # City Size Comparison es hoy City Match: la dirección antigua ya no existe y su repositorio es privado.
-     'omitir': '📁 Complete repository',
-     'tarjetas': {'https://mauriciomontillagarcia.github.io/City-Size-Comparsion/': ('https://city-match-six.vercel.app/', 'City Match')}},
 ]
 
 # Erratas del texto original en inglés, y dos datos del hotel corregidos según los gráficos del panel.
 ERRATAS = {'Introducction': 'Introduction', 'princial': 'principal', 'Special atention': 'Special attention',
            'cancelations': 'cancellations', 'Finally we ad an': 'Finally we add an', '5. Anexos': '5. Appendices',
-           '63% of total reservations': '51% of total reservations', '107.40 €': '107.03 €',
-           'City Size Comparison': 'City Match', '(in spanish)': '(in Spanish)'}
+           '63% of total reservations': '51% of total reservations', '107.40 €': '107.03 €'}
 
 
 def descargar(pagina):
@@ -164,7 +157,6 @@ def bloque(b, B, trad, p):
     if t == 'bookmark':
         uri = prop['link'][0][0]
         titulo = prop['title'][0][0] if prop.get('title') else 'Tableau Public' if 'tableau' in uri else uri
-        uri, titulo = p.get('tarjetas', {}).get(uri, (uri, titulo))
         return tarjeta(uri, titulo, uri.split('/')[2].removeprefix('www.'))
     if t == 'external_object_instance':
         uri = b['format']['uri']
@@ -172,19 +164,10 @@ def bloque(b, B, trad, p):
             raise SystemExit(f'Enlace sin convertir: {uri}')
         autor, repo = uri.split('/')[3:5]
         return tarjeta(uri, repo, f'{autor} · GitHub')
-    trozos, enlace = prop.get('title') or [], ''
-    if p.get('omitir') and trozos and trozos[0][0].startswith(p['omitir']):
-        return ''
-    if trozos and trozos[-1][0] == '‣' and trozos[-1][1][0][0] == 'lm':  # enlace con vista previa
-        m = trozos[-1][1][0][1]
-        enlace = tarjeta(m['href'].split('?')[0], m['title'].split('#')[0].strip(), m['link_provider'])
-        trozos = trozos[:-1]
-    contenido = traducir(texto(trozos), trad)
-    dentro = enlace + (cuerpo(b, B, trad, p) if b.get('content') else '')
+    contenido = traducir(texto(prop.get('title')), trad)
+    dentro = cuerpo(b, B, trad, p) if b.get('content') else ''
     etiqueta = {'header': 'h2', 'sub_header': 'h3', 'sub_sub_header': 'h4', 'text': 'p', 'quote': 'blockquote'}.get(t)
     if etiqueta:
-        if etiqueta[1:].isdigit():  # los títulos ya van en negrita
-            contenido = re.sub(r'</?strong>', '', contenido)
         return (f'<{etiqueta}>{contenido}</{etiqueta}>\n' if contenido else '') + dentro
     if t == 'bulleted_list':
         return f'<li>{contenido}{dentro}</li>\n'
