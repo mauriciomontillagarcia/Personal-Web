@@ -41,10 +41,6 @@ const TRANSLATIONS = {
     // Home page
     'home.hello': "hi, I'm Mauricio.",
     'home.lead': 'Economist and analytics engineer. I work with data and build my own apps.',
-    'home.app.keepvow': 'Goals you sign and cannot delete',
-    'home.app.bibliascroll': 'The Bible, one verse at a time',
-    'home.app.hipotecamente': 'What you need to buy a home',
-    'home.app.citymatch': 'Compare the size of cities',
     'home.mail': 'Email me',
     'home.scene': 'A pixel art street in Jerez, with a coffee and someone running with their dog',
     'home.pause': 'Pause animation',
@@ -102,10 +98,6 @@ const TRANSLATIONS = {
     // Home page
     'home.hello': 'hola, soy Mauricio.',
     'home.lead': 'Economista y analytics engineer. Trabajo con datos y creo mis propias apps.',
-    'home.app.keepvow': 'Objetivos que se firman y no se pueden borrar',
-    'home.app.bibliascroll': 'La Biblia, versículo a versículo',
-    'home.app.hipotecamente': 'Cuánto necesitas para comprar casa',
-    'home.app.citymatch': 'Compara el tamaño de las ciudades',
     'home.mail': 'Escríbeme',
     'home.scene': 'Una calle de Jerez en píxeles, con un café y alguien corriendo con su perro',
     'home.pause': 'Pausar animación',

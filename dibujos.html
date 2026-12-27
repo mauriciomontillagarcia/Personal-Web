@@ -27,7 +27,7 @@
 
 
   <!-- Site styles -->
-  <link rel="stylesheet" href="style.css?v=mejoras-2" />
+  <link rel="stylesheet" href="style.css?v=mejoras-3" />
   <link rel="icon" type="image/png" href="personalweblogo.png?v=2" />
 </head>
 <body>
@@ -85,29 +85,27 @@
 
 
   <main class="home">
-    <div class="home__split container">
-      <img class="home__portrait" src="assets/foto-grande.png" alt="Mauricio Montilla" width="640" height="640" />
-      <div>
-        <h1 class="home__hello" data-i18n="home.hello">hola, soy Mauricio.</h1>
-        <p class="home__lead" data-i18n="home.lead">Economista y analytics engineer. Trabajo con datos y creo mis propias apps.</p>
-        <ul class="home__applist">
+    <div class="home__center container">
+      <h1 class="home__hello" data-i18n="home.hello">hola, soy Mauricio.</h1>
+      <p class="home__lead" data-i18n="home.lead">Economista y analytics engineer. Trabajo con datos y creo mis propias apps.</p>
+      <ul class="home__apps">
         <li><a href="https://apps.apple.com/es/app/keepvow-promete-y-cumple/id6847758245" target="_blank" rel="noopener noreferrer">
           <img src="assets/apps/iconos/keepvow.png" alt="" width="60" height="60" />
-          <span><strong>Keepvow</strong><span data-i18n="home.app.keepvow">Objetivos que se firman y no se pueden borrar</span></span>
+          <span><strong>Keepvow</strong></span>
         </a></li>
         <li><a href="https://apps.apple.com/es/app/biblia-scroll/id6843505743" target="_blank" rel="noopener noreferrer">
           <img src="assets/apps/iconos/bibliascroll.png" alt="" width="60" height="60" />
-          <span><strong>Biblia Scroll</strong><span data-i18n="home.app.bibliascroll">La Biblia, versículo a versículo</span></span>
+          <span><strong>Biblia Scroll</strong></span>
         </a></li>
         <li><a href="https://hipotecamente.vercel.app/" target="_blank" rel="noopener noreferrer">
           <img src="assets/apps/iconos/hipotecamente.png" alt="" width="60" height="60" />
-          <span><strong>Hipotecamente</strong><span data-i18n="home.app.hipotecamente">Cuánto necesitas para comprar casa</span></span>
+          <span><strong>Hipotecamente</strong></span>
         </a></li>
         <li><a href="https://city-match-six.vercel.app/" target="_blank" rel="noopener noreferrer">
           <img src="assets/apps/iconos/citymatch.png" alt="" width="60" height="60" />
-          <span><strong>City Match</strong><span data-i18n="home.app.citymatch">Compara el tamaño de las ciudades</span></span>
+          <span><strong>City Match</strong></span>
         </a></li>
-        </ul>
+      </ul>
     <ul class="home__links">
       <li><a href="https://www.tiktok.com/@mauriciomontilla" target="_blank" rel="noopener noreferrer">TikTok</a></li>
       <li><a href="https://www.instagram.com/mauriciomontilla_/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
@@ -116,7 +114,12 @@
       <li><a href="https://github.com/mauriciomontillagarcia" target="_blank" rel="noopener noreferrer">GitHub</a></li>
       <li><a href="mailto:mauriciomontillagarcia@gmail.com" data-i18n="home.mail">Escríbeme</a></li>
     </ul>
-      </div>
+    </div>
+
+    <!-- Escena en píxeles (escena.js) -->
+    <div class="home__scene">
+      <canvas id="escena" role="img" aria-label="Una calle de Jerez en píxeles, con un café y alguien corriendo con su perro" data-i18n-aria="home.scene"></canvas>
+      <button type="button" class="home__pause" id="escenaPausa" data-i18n="home.pause">Pausar animación</button>
     </div>
   </main>
 
@@ -148,8 +151,22 @@
        SCRIPTS
   ============================================================ -->
   <!-- Site script -->
-  <script src="script.js?v=mejoras-2"></script>
+  <script src="script.js?v=mejoras-3"></script>
 
+  <script src="escena.js?v=mejoras-4"></script>
+
+
+  <!-- Página temporal para elegir el dibujo; se borra al decidir -->
+  <style>.elige{position:fixed;left:50%;top:72px;transform:translateX(-50%);z-index:50;display:flex;gap:4px;background:#1f2b34;padding:5px;border-radius:10px;max-width:calc(100vw - 16px);overflow-x:auto}.elige button{color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:6px;white-space:nowrap}.elige button[aria-pressed=true]{background:#fff;color:#1f2b34}.home__center{padding-top:4.5rem!important}</style>
+  <div class="elige" role="group" aria-label="Elige dibujo"><button type="button" data-e="mascotas">1 Mascotas</button><button type="button" data-e="datos">2 Datos</button><button type="button" data-e="escritorio">3 Escritorio</button><button type="button" data-e="playa">4 Playa</button><button type="button" data-e="calle">5 Calle</button></div>
+  <script>
+    (() => {
+      const l = document.getElementById('escena'), b = [...document.querySelectorAll('.elige button')];
+      const pon = (k) => { l.dataset.escena = k; history.replaceState(null, '', '#' + k); b.forEach((x) => x.setAttribute('aria-pressed', x.dataset.e === k)); l.dispatchEvent(new Event('cambia')); };
+      b.forEach((x) => x.addEventListener('click', () => pon(x.dataset.e)));
+      pon(b.some((x) => '#' + x.dataset.e === location.hash) ? location.hash.slice(1) : 'mascotas');
+    })();
+  </script>
 
 </body>
 </html>
