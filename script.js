@@ -42,7 +42,7 @@ const TRANSLATIONS = {
     'home.hello': "hi, I'm Mauricio.",
     'home.lead': 'Economist and analytics engineer. I work with data and build my own apps.',
     'home.mail': 'Email me',
-    'home.scene': 'A pixel art street in Jerez, with a coffee and someone running with their dog',
+    'home.scene': 'The skyline of Jerez de la Frontera in pixel art, with someone running beside their black dog',
     'home.pause': 'Pause animation',
     'home.play': 'Play animation',
 
@@ -99,7 +99,7 @@ const TRANSLATIONS = {
     'home.hello': 'hola, soy Mauricio.',
     'home.lead': 'Economista y analytics engineer. Trabajo con datos y creo mis propias apps.',
     'home.mail': 'Escríbeme',
-    'home.scene': 'Una calle de Jerez en píxeles, con un café y alguien corriendo con su perro',
+    'home.scene': 'El skyline de Jerez de la Frontera en píxeles, con alguien corriendo junto a su perro negro',
     'home.pause': 'Pausar animación',
     'home.play': 'Reanudar animación',
 

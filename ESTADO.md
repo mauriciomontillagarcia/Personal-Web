@@ -15,12 +15,12 @@
 
 ## En curso
 Rama local `mejoras-web`, **sin publicar**, a la espera de que Mauricio la valide (ver `docs/decisiones/2026-12-27-web-personal-no-cv.md`):
-- Portada: elegida la centrada (saludo, iconos de las apps, redes y dibujo en píxeles). Falta elegir el dibujo: mascotas, datos, escritorio, playa o calle. Se comparan en `dibujos.html`, que es temporal.
+- Portada: saludo, iconos de las apps, redes y, abajo, un dibujo animado en píxeles (`escena.js`) con el skyline de Jerez de la Frontera (catedral, Alcázar, Gallo Azul, San Miguel y una bodega) y un corredor con su perro negro.
 - Proyecto de muestra traído de Notion, en español e inglés: `proyecto-churn-telecom.html`. La traducción está en `herramientas/traducciones/`.
 - Arreglos: correo directo, botón visible en City Match e Hipotecamente, vista previa al compartir (`assets/compartir.png`), imágenes ligeras y sin animaciones de entrada. Borrada `contact.html`, a la que no llevaba ningún enlace.
 
 ## Pendiente
-- Mauricio: elegir dibujo, validar el formato de proyecto y decir si quiere añadir algo de su experiencia. Al elegir: poner `data-escena` en `index.html`, borrar `dibujos.html` y las escenas que sobren, actualizar el texto `home.scene` y rehacer `assets/compartir.png`.
+- Mauricio: dar el visto bueno al dibujo y al formato de proyecto, y decir si quiere añadir algo de su experiencia.
 - Pasar los otros cinco proyectos de Notion, revisar el panel y el vídeo del de transporte y, al final, quitarlos de Notion.
 - Decidir si los artículos `blog-5-libros.html` y `blog-ea-fc-gpt.html`, sin enlaces desde la web, se recuperan o se borran.
 - Crear el `CLAUDE.md` del proyecto.

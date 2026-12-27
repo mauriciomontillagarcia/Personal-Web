@@ -4,7 +4,7 @@
 
 ## Decisión
 - La web presenta a Mauricio y lo que crea; no es un currículum. Lleva algo de experiencia, contada en pocas líneas.
-- La portada es breve y personal, sin parecer un anuncio de una app.
+- La portada es breve y personal, sin parecer un anuncio de una app. Se descartaron la de Keepvow en grande y la de foto. El dibujo es el skyline de Jerez con un corredor y un perro negro; se descartaron mascotas, datos, escritorio y playa.
 - Los proyectos de datos dejan Notion y pasan a páginas de la web, con el mismo contenido y formato, **en español y en inglés**, como el resto de la web. Mauricio valida primero uno de muestra.
 - Se quitan de Notion solo cuando los seis estén en la web, publicados y comprobados.
 
