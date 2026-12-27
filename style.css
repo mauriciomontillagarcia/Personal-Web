@@ -1051,6 +1051,7 @@ input, textarea, select {
 .resources__header .section__title { margin: 0; }
 .resources__templates, .resources__tools { margin-top: 64px; }
 .resource-guide { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0; padding: 0; overflow: hidden; }
+.resource-guide + .resource-guide { margin-top: var(--space-lg); }
 .resource-guide__cover { position: relative; min-width: 0; overflow: hidden; }
 .resource-guide__cover .card__cover-img { position: absolute; inset: 0; object-position: left center; }
 .resource-guide__cover:hover .card__cover-img { transform: scale(1.04); }
