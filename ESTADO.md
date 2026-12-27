@@ -22,9 +22,7 @@
 - 2026-12-27: la portada enlaza solo a LinkedIn, GitHub y el correo. Por decisión de Mauricio, de momento no se incluyen sus demás redes en ningún sitio de la web.
 - 2026-12-27: Apps pasa delante de Proyectos de datos en el menú. Portada: cielo que cambia con la hora local de quien visita (amanecer, día, atardecer y noche, con las horas de sol de Jerez por meses), biografía en dos líneas y campanario retocado. Para ver cada momento: `index.html?cielo=amanecer`, `dia`, `atardecer` o `noche`.
 - 2026-12-27: guía del examen DP-600 de Microsoft Fabric añadida en Recursos, con su portada y enlace a Gumroad. Las dos guías se ven una al lado de la otra; en el móvil, una debajo de la otra.
-
-## En curso
-- Rama local `mejoras-web`, **sin publicar**: borrados los artículos antiguos sin enlazar (`blog-5-libros.html` y `blog-ea-fc-gpt.html`; siguen en el historial de git) y quitado el vídeo de YouTube del proyecto de transporte.
+- 2026-12-27: borrados los artículos antiguos sin enlazar (`blog-5-libros.html` y `blog-ea-fc-gpt.html`; siguen en el historial de git) y quitado el vídeo de YouTube del proyecto de transporte.
 
 ## Pendiente
 - Mauricio: decir si quiere añadir algo de su experiencia.
