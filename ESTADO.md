@@ -22,7 +22,7 @@
 - 2026-12-27: la portada enlaza solo a LinkedIn, GitHub y el correo. Por decisión de Mauricio, de momento no se incluyen sus demás redes en ningún sitio de la web.
 
 ## En curso
-- Rama local `mejoras-web`, **sin publicar**: en el menú, Apps pasa delante de Proyectos de datos. Mejoras visuales de la portada propuestas a Mauricio, por decidir.
+- Rama local `mejoras-web`, **sin publicar**: a la espera de que Mauricio la valide. Apps pasa delante de Proyectos de datos en el menú. Portada: cielo que cambia con la hora local de quien visita (amanecer, día, atardecer y noche, con las horas de sol de Jerez por meses), biografía en dos líneas y campanario retocado. Para ver cada momento: `index.html?cielo=amanecer`, `dia`, `atardecer` o `noche`.
 
 ## Pendiente
 - Mauricio: decir si quiere añadir algo de su experiencia.

@@ -1070,7 +1070,7 @@ input, textarea, select {
    ------------------------------------------------------------ */
 .home { padding-top: var(--navbar-height); }
 .home__hello { font-size: clamp(2rem, 4.2vw, 2.75rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1.1; }
-.home__lead { font-size: 1.0625rem; line-height: 1.6; color: #4d4d4d; margin-top: 0.75rem; text-wrap: balance; }
+.home__lead { font-size: 1.0625rem; line-height: 1.6; color: #4d4d4d; max-width: 36rem; margin: 0.75rem auto 0; text-wrap: balance; }
 .home__links { display: flex; flex-wrap: wrap; gap: 0.125rem 1.25rem; }
 .home__links a { display: inline-block; padding-block: 0.5rem; font-size: 0.9375rem; font-weight: 500; color: #4d4d4d; }
 .home__links a:hover { color: #1b6f67; text-decoration: underline; text-underline-offset: 5px; }
@@ -1089,6 +1089,26 @@ input, textarea, select {
 .home__scene canvas { display: block; max-width: none; image-rendering: pixelated; }
 .home__pause { display: block; margin-left: auto; padding: 0.25rem var(--container-pad) 0.5rem; font-size: 0.75rem; color: var(--color-text-secondary); }
 .home__pause:hover { color: var(--color-text-primary); }
+
+/* Cielo según la hora (escena.js pone data-cielo en <body>) */
+.home { position: relative; }
+.home__sky { position: absolute; top: 0; left: 0; max-width: none; image-rendering: pixelated; }
+.home__center, .home__scene { z-index: 1; }
+.home__center { position: relative; }
+.home:has(.home__sky) { overflow: hidden; }
+[data-cielo="noche"] .home { background: #121c33; }
+[data-cielo="noche"] .home__hello, [data-cielo="noche"] .home__apps a { color: #fff; }
+[data-cielo="noche"] .home__lead, [data-cielo="noche"] .home__links a, [data-cielo="noche"] .home__pause { color: #d3daea; }
+[data-cielo="noche"] .home__links a:hover, [data-cielo="noche"] .home__pause:hover { color: #fff; }
+[data-cielo="noche"] .navbar:has(.hamburger.is-active) { background-color: var(--color-bg); }
+/* Barra oscura de noche, salvo con el menú del móvil abierto */
+[data-cielo="noche"] .navbar:not(:has(.hamburger.is-active)) { background-color: rgba(18, 28, 51, 0.9); border-bottom-color: transparent; }
+[data-cielo="noche"] .navbar:not(:has(.hamburger.is-active)) :is(.navbar__name, .navbar__link--active, .navbar__link:hover) { color: #fff; }
+[data-cielo="noche"] .navbar:not(:has(.hamburger.is-active)) .navbar__link:not(.navbar__link--active, :hover) { color: #b9c3d9; }
+[data-cielo="noche"] .navbar:not(:has(.hamburger.is-active)) .navbar__link::after { background-color: #fff; }
+[data-cielo="noche"] .navbar:not(:has(.hamburger.is-active)) .navbar__brand-image { filter: brightness(0) invert(1); }
+[data-cielo="noche"] .navbar:not(:has(.hamburger.is-active)) .hamburger__line { background-color: #fff; }
+[data-cielo="noche"] .navbar:not(:has(.hamburger.is-active)) .lang-toggle { color: #d3daea; border-color: #46557c; background: transparent; }
 
 @media (max-width: 700px) {
   .home__apps { gap: 0.875rem; }
