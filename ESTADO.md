@@ -12,16 +12,16 @@
 - 2026-12-18: en la portada, «Ver mis apps» pasa a ser el botón destacado (primero y en negro) y «Ver mis proyectos» queda después, con borde.
 - 2026-12-19: vistas previas de Keepvow y Biblia Scroll rehechas con las tres primeras láminas de sus pantallazos nuevos (Keepvow 1.0.1 y Biblia Scroll 1.0.2). En el móvil la vista previa se ve entera, sin cortarse por los lados.
 - 2026-12-22: guía del examen PL-300 de Power BI añadida en Recursos, en una sección «Guías» nueva arriba del todo, con su portada y enlace a Gumroad. Las guías están en el array `GUIDES` de `script.js`.
-
 - 2026-12-27: la web pasa a ser personal y no un currículum (ver `docs/decisiones/2026-12-27-web-personal-no-cv.md`). Publicado con el visto bueno de Mauricio:
   - Portada: saludo, iconos de las apps, redes y, abajo, un dibujo animado en píxeles (`escena.js`) con el skyline de Jerez de la Frontera (catedral, Alcázar, Gallo Azul, San Miguel y una bodega) y un corredor con su perro negro.
   - Los seis proyectos de datos traídos de Notion, en español e inglés, con sus imágenes, código, citas y enlaces (`proyecto-*.html`). Los genera `herramientas/notion_a_html.py` con las traducciones de `herramientas/traducciones/`. Las tarjetas de la web ya no enlazan a Notion.
   - Arreglos: correo directo, botón visible en City Match e Hipotecamente, vista previa al compartir (`assets/compartir.png`), imágenes ligeras y sin animaciones de entrada. Borrada `contact.html`, a la que no llevaba ningún enlace.
   - Corregidos dos datos del hotel (según los gráficos del panel) y el script del hospital, que no coincidía con su diagrama ni con las consultas.
+  - Corregidas las copias de seguridad del mayorista: ahora se copian los pedidos y también sus líneas.
 
 ## Pendiente
 - Mauricio: decir si quiere añadir algo de su experiencia.
-- Mayorista: el script de copias de seguridad crea dos veces el mismo disparador, y el segundo copia columnas de otra tabla. Decidir si se corrige.
+- Mayorista: la consulta de pedidos del último año agrupa por nombre de tienda, así que junta pedidos distintos de una misma tienda. Debería agrupar por pedido. Decidir si se corrige.
 - Con permiso de Mauricio, quitar los proyectos de Notion.
 - Decidir si los artículos `blog-5-libros.html` y `blog-ea-fc-gpt.html`, sin enlaces desde la web, se recuperan o se borran.
 - Crear el `CLAUDE.md` del proyecto.

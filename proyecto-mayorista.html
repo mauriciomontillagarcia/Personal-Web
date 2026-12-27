@@ -257,16 +257,18 @@ create table backup_pedido
 	id_direccion_entrega int (5) not null,
 	fecha_pedido datetime not null,
 	primary key (id_pedido),
-	foreign key (id_direccion_entrega, id_tienda) references tienda (id_direccion_entrega, id_tienda)
+	foreign key (id_direccion_entrega, id_tienda) references mayorista_tiendas.tienda (id_direccion_entrega, id_tienda)
 );
 
 delimiter //
 
-create trigger triggerbackup_pedidos after insert on pedido
+create trigger mayorista_tiendas.triggerbackup_pedidos after insert on mayorista_tiendas.pedido
 for each row
 begin
-	insert into backup_pedido (id_pedido, id_tienda, id_direccion_entrega, fecha_pedido) value (new.id_pedido, new.id_tienda, new.id_direccion_entrega, new.fecha_pedido);
+	insert into backup_mayorista_tiendas.backup_pedido (id_pedido, id_tienda, id_direccion_entrega, fecha_pedido) value (new.id_pedido, new.id_tienda, new.id_direccion_entrega, new.fecha_pedido);
 end //
+
+delimiter ;
 
 create table backup_linea_produccion
 (
@@ -276,16 +278,18 @@ create table backup_linea_produccion
 	n_articulos int,
 	importe int,
 	primary key (id_articulo,id_pedido),
-	foreign key (id_pedido) references pedido (id_pedido)
+	foreign key (id_pedido) references mayorista_tiendas.pedido (id_pedido)
 );
 
 delimiter //
 
-create trigger triggerbackup_pedidos after insert on pedido
+create trigger mayorista_tiendas.triggerbackup_lineas after insert on mayorista_tiendas.linea_produccion
 for each row
 begin
-	insert into backup_pedido (id_articulo, id_pedido, descripcion, n_articulos, importe) value (new.id_articulo, new.id_pedido, new.descripcion, new.n_articulos, new.importe);
-end //</code></pre>
+	insert into backup_mayorista_tiendas.backup_linea_produccion (id_articulo, id_pedido, descripcion, n_articulos, importe) value (new.id_articulo, new.id_pedido, new.descripcion, new.n_articulos, new.importe);
+end //
+
+delimiter ;</code></pre>
 <h3>4. Posibles necesidades del negocio</h3>
 <p>Mostrar una lista de todas las tiendas que forman parte de la red de distribución de la fábrica. De cada tienda, mostrar su nombre, dirección, descripción de la categoría, nivel de descuento y límite de crédito asignado.</p>
 <pre tabindex="0"><code>select t.nombre_tienda, d.calle, c.categoria_tienda, c.nivel_descuento,t.limite_credito 
@@ -499,16 +503,18 @@ create table backup_pedido
 	id_direccion_entrega int (5) not null,
 	fecha_pedido datetime not null,
 	primary key (id_pedido),
-	foreign key (id_direccion_entrega, id_tienda) references tienda (id_direccion_entrega, id_tienda)
+	foreign key (id_direccion_entrega, id_tienda) references mayorista_tiendas.tienda (id_direccion_entrega, id_tienda)
 );
 
 delimiter //
 
-create trigger triggerbackup_pedidos after insert on pedido
+create trigger mayorista_tiendas.triggerbackup_pedidos after insert on mayorista_tiendas.pedido
 for each row
 begin
-	insert into backup_pedido (id_pedido, id_tienda, id_direccion_entrega, fecha_pedido) value (new.id_pedido, new.id_tienda, new.id_direccion_entrega, new.fecha_pedido);
+	insert into backup_mayorista_tiendas.backup_pedido (id_pedido, id_tienda, id_direccion_entrega, fecha_pedido) value (new.id_pedido, new.id_tienda, new.id_direccion_entrega, new.fecha_pedido);
 end //
+
+delimiter ;
 
 create table backup_linea_produccion
 (
@@ -518,16 +524,18 @@ create table backup_linea_produccion
 	n_articulos int,
 	importe int,
 	primary key (id_articulo,id_pedido),
-	foreign key (id_pedido) references pedido (id_pedido)
+	foreign key (id_pedido) references mayorista_tiendas.pedido (id_pedido)
 );
 
 delimiter //
 
-create trigger triggerbackup_pedidos after insert on pedido
+create trigger mayorista_tiendas.triggerbackup_lineas after insert on mayorista_tiendas.linea_produccion
 for each row
 begin
-	insert into backup_pedido (id_articulo, id_pedido, descripcion, n_articulos, importe) value (new.id_articulo, new.id_pedido, new.descripcion, new.n_articulos, new.importe);
-end //</code></pre>
+	insert into backup_mayorista_tiendas.backup_linea_produccion (id_articulo, id_pedido, descripcion, n_articulos, importe) value (new.id_articulo, new.id_pedido, new.descripcion, new.n_articulos, new.importe);
+end //
+
+delimiter ;</code></pre>
 <h3>4. Possible business requirements</h3>
 <p>Display a list of all stores that are part of the factory’s distribution network. For each store, show its name, address, category description, discount level, and assigned credit limit.</p>
 <pre tabindex="0"><code>select t.nombre_tienda, d.calle, c.categoria_tienda, c.nivel_descuento,t.limite_credito 

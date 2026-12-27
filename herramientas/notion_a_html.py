@@ -48,7 +48,17 @@ PROYECTOS = [
     {'id': '1474f663-79a9-45b7-994f-4779604b0cc7', 'archivo': 'proyecto-mayorista.html',
      'portada': 'assets/projects/wholesale-database.jpg',
      'resumen': 'Base de datos relacional para un mayorista de moda: pedidos, tiendas, descuentos y proveedores.',
-     'imagenes': [('Esquema de planificación', 'Planning schema'), ('Esquema de MySQL', 'MySQL schema')]},
+     'imagenes': [('Esquema de planificación', 'Planning schema'), ('Esquema de MySQL', 'MySQL schema')],
+     # Copias de seguridad: el segundo disparador repetía el nombre y la tabla del primero,
+     # faltaba volver a «;» como delimitador y las tablas originales están en otra base de datos.
+     'codigo': [('create trigger triggerbackup_pedidos after insert on pedido\nfor each row\nbegin\n\tinsert into backup_pedido (id_articulo,',
+                 'create trigger mayorista_tiendas.triggerbackup_lineas after insert on mayorista_tiendas.linea_produccion\nfor each row\nbegin\n\tinsert into backup_mayorista_tiendas.backup_linea_produccion (id_articulo,'),
+                ('create trigger triggerbackup_pedidos after insert on pedido\nfor each row\nbegin\n\tinsert into backup_pedido (id_pedido,',
+                 'create trigger mayorista_tiendas.triggerbackup_pedidos after insert on mayorista_tiendas.pedido\nfor each row\nbegin\n\tinsert into backup_mayorista_tiendas.backup_pedido (id_pedido,'),
+                ('end //\n\ncreate table backup_linea_produccion', 'end //\n\ndelimiter ;\n\ncreate table backup_linea_produccion'),
+                ('new.n_articulos, new.importe);\nend //', 'new.n_articulos, new.importe);\nend //\n\ndelimiter ;')],
+     'codigo_copias': [('references tienda (', 'references mayorista_tiendas.tienda ('),
+                       ('references pedido (', 'references mayorista_tiendas.pedido (')]},
 ]
 
 # Erratas del texto original en inglés, y dos datos del hotel corregidos según los gráficos del panel.
@@ -135,7 +145,8 @@ def bloque(b, B, trad, p):
         return imagen(b, p, idioma)
     if t == 'code':
         codigo = ''.join(x[0] for x in prop['title'])
-        for mal, bien in p.get('codigo', []):
+        copias = p.get('codigo_copias', []) if 'create database backup_' in codigo else []
+        for mal, bien in p.get('codigo', []) + copias:
             if mal in codigo:
                 codigo = codigo.replace(mal, bien)
                 p['_usados'].add(mal)
@@ -182,7 +193,7 @@ def pagina(p):
     trad = (RAIZ / 'herramientas/traducciones' / p['archivo']).with_suffix('.txt').read_text(encoding='utf-8').splitlines()
     titulo_es = trad.pop(0)
     cuerpos = {'es': (titulo_es, cuerpo(raiz, B, trad, p)), 'en': (titulo, cuerpo(raiz, B, None, p))}
-    if len(p['_usados']) != len(p.get('codigo', [])):
+    if len(p['_usados']) != len(p.get('codigo', []) + p.get('codigo_copias', [])):
         raise SystemExit('Alguna corrección de código ya no encaja')
     if trad:
         raise SystemExit(f'Sobran {len(trad)} líneas de traducción')
