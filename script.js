@@ -40,7 +40,7 @@ const TRANSLATIONS = {
     'nav.menu': 'Open menu',
     // Home page
     'home.hello': "hi, I'm Mauricio.",
-    'home.lead': 'Economist and analytics engineer. I work with data and build my own apps.',
+    'home.lead': "I like to understand a problem, find the data and build something that solves it. Sometimes it's an analysis; other times, an app.",
     'home.mail': 'Email me',
     'home.scene': 'The skyline of Jerez de la Frontera in pixel art, with someone running beside their black dog',
     'home.pause': 'Pause animation',
@@ -97,7 +97,7 @@ const TRANSLATIONS = {
     'nav.menu': 'Abrir menú',
     // Home page
     'home.hello': 'hola, soy Mauricio.',
-    'home.lead': 'Economista y analytics engineer. Trabajo con datos y creo mis propias apps.',
+    'home.lead': 'Me gusta entender un problema, buscar los datos y construir algo que lo resuelva. A veces es un análisis; otras, una app.',
     'home.mail': 'Escríbeme',
     'home.scene': 'El skyline de Jerez de la Frontera en píxeles, con alguien corriendo junto a su perro negro',
     'home.pause': 'Pausar animación',

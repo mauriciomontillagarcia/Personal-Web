@@ -19,6 +19,9 @@
   - Corregidos dos datos del hotel (según los gráficos del panel) y el script del hospital, que no coincidía con su diagrama ni con las consultas.
   - Corregidas las copias de seguridad del mayorista: ahora se copian los pedidos y también sus líneas. La consulta de pedidos del último año muestra cada pedido por separado.
 
+## En curso
+- Rama local `mejoras-web`, **sin publicar**: biografía nueva en la portada, elegida por Mauricio (2026-12-27). A la espera de que dé el visto bueno.
+
 ## Pendiente
 - Mauricio: decir si quiere añadir algo de su experiencia.
 - Mayorista: la columna `importe` es de números enteros y MySQL redondea los céntimos (21,50 pasa a 22). Decidir si se corrige.
