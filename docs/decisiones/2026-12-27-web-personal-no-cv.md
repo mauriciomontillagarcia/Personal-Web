@@ -10,4 +10,4 @@
 
 ## Consecuencias
 - Los enlaces de Notion compartidos en otros sitios dejarán de funcionar al borrar las páginas.
-- `herramientas/notion_a_html.py` convierte cada proyecto y se para si encuentra algo que no sabe convertir (faltan imágenes, código, citas y enlaces guardados).
+- `herramientas/notion_a_html.py` convierte cada proyecto y se para si encuentra algo que no sabe convertir. Lee de Notion: cuando se borren las páginas de allí, los proyectos se editarán directamente en los HTML.

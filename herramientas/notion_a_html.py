@@ -8,7 +8,7 @@ convertir, se para y lo dice: así no se pierde nada sin avisar.
 El español sale de herramientas/traducciones/<archivo>.txt: una línea por cada texto de
 Notion, en el mismo orden (la primera es el título). Si no cuadran, también se para.
 """
-import json, re, urllib.request
+import json, re, struct, urllib.parse, urllib.request
 from html import escape
 from pathlib import Path
 
@@ -19,7 +19,33 @@ PROYECTOS = [
     {'id': '6482b696-bbe0-4a7a-a738-39226a32dbe6', 'archivo': 'proyecto-churn-telecom.html',
      'portada': 'assets/projects/churn-telecom.jpg',
      'resumen': 'Modelo analítico para predecir qué clientes tienen más probabilidad de dejar una operadora.'},
+    {'id': 'bdda2b67-236e-4586-a27b-143ac89e2104', 'archivo': 'proyecto-transporte.html',
+     'portada': 'assets/projects/transport-ml.jpg',
+     'resumen': 'Comparación de modelos de machine learning para predecir qué medio de transporte elige cada persona.'},
+    {'id': '6a13977b-4653-407f-ae8c-d52b0127abca', 'archivo': 'proyecto-bombas-agua.html',
+     'portada': 'assets/projects/water-pump.jpg',
+     'resumen': 'Modelo para predecir el estado de las bombas de agua en zonas rurales de Tanzania y priorizar su mantenimiento.'},
+    {'id': '124b2334-db64-4758-99a0-2e3b45d80929', 'archivo': 'proyecto-reservas-hotel.html',
+     'portada': 'assets/projects/hotel-bookings.jpg',
+     'resumen': 'Modelo de datos, consultas SQL y panel de Power BI para entender las reservas de una cadena hotelera.',
+     'imagenes': [('Modelo relacional con las tablas de reservas', 'Relational model with the booking tables'),
+                  ('Página general del panel', 'Dashboard overview page'),
+                  ('Evolución de reservas y cancelaciones', 'Reservations and cancellations over time'),
+                  ('Página del panel dedicada a la tarifa media diaria (ADR)', 'Dashboard page for the average daily rate (ADR)')]},
+    {'id': 'ef92f0ca-3120-451b-af99-9657d4261370', 'archivo': 'proyecto-hospital.html',
+     'portada': 'assets/projects/hospital-database.jpg',
+     'resumen': 'Diseño e implementación en MySQL de una base de datos para gestionar los recursos de una red de hospitales.',
+     'imagenes': [('Diagrama entidad-relación inicial', 'Initial entity-relationship diagram'),
+                  ('Modelo lógico adaptado a MySQL', 'Logical model adapted to MySQL')]},
+    {'id': '1474f663-79a9-45b7-994f-4779604b0cc7', 'archivo': 'proyecto-mayorista.html',
+     'portada': 'assets/projects/wholesale-database.jpg',
+     'resumen': 'Base de datos relacional para un mayorista de moda: pedidos, tiendas, descuentos y proveedores.',
+     'imagenes': [('Esquema de planificación', 'Planning schema'), ('Esquema de MySQL', 'MySQL schema')]},
 ]
+
+# Erratas del texto original en inglés. Solo ortografía: el contenido no se toca.
+ERRATAS = {'Introducction': 'Introduction', 'princial': 'principal', 'Special atention': 'Special attention',
+           'cancelations': 'cancellations', 'Finally we ad an': 'Finally we add an', '5. Anexos': '5. Appendices'}
 
 
 def descargar(pagina):
@@ -51,6 +77,8 @@ def texto(trozos):
             else:
                 raise SystemExit(f'Formato de texto sin convertir: {m}')
         out += s
+    for mal, bien in ERRATAS.items():
+        out = out.replace(mal, bien)
     return out.strip()
 
 
@@ -66,44 +94,80 @@ def traducir(original, trad):
     return es
 
 
-def bloque(b, B, trad):
-    t, contenido = b['type'], traducir(texto(b.get('properties', {}).get('title')), trad)
-    dentro = cuerpo(b, B, trad) if b.get('content') else ''
-    etiqueta = {'header': 'h2', 'sub_header': 'h3', 'sub_sub_header': 'h4', 'text': 'p'}.get(t)
-    if etiqueta:
-        return (f'<{etiqueta}>{contenido}</{etiqueta}>\n' if contenido else '') + dentro
-    if t == 'bulleted_list':
-        return f'<li>{contenido}{dentro}</li>\n'
+def tarjeta(uri, titulo, detalle):
+    return (f'<a class="project__repo" href="{escape(uri)}" target="_blank" rel="noopener noreferrer">'
+            f'<strong>{escape(titulo)}</strong><span>{escape(detalle)}</span></a>\n')
+
+
+def imagen(b, p, idioma):
+    """Guarda la imagen en assets/projects/<proyecto>/ la primera vez y devuelve su HTML."""
+    n = p['_n'][idioma] = p['_n'].get(idioma, 0) + 1
+    ruta = f"assets/projects/{Path(p['archivo']).stem.removeprefix('proyecto-')}/{n}.png"
+    destino = RAIZ / ruta
+    if not destino.exists():
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        origen = b['properties']['source'][0][0]
+        url = f"{SITIO}/image/{urllib.parse.quote(origen, safe='')}?table=block&id={b['id']}&cache=v2"
+        datos = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read()
+        if not datos.startswith(b'\x89PNG'):
+            raise SystemExit(f'No es una imagen PNG: {origen}')
+        destino.write_bytes(datos)
+    an, al = struct.unpack('>II', destino.read_bytes()[16:24])
+    alt = escape(p['imagenes'][n - 1][0 if idioma == 'es' else 1])
+    ancho = round(b['format'].get('block_width', 720))
+    return (f'<a class="project__image" href="{ruta}" target="_blank" style="max-width:{ancho}px">'
+            f'<img src="{ruta}" alt="{alt}" width="{an}" height="{al}" loading="lazy"></a>\n')
+
+
+def bloque(b, B, trad, p):
+    t, prop = b['type'], b.get('properties', {})
+    idioma = 'en' if trad is None else 'es'
+    if t == 'image':
+        return imagen(b, p, idioma)
+    if t == 'code':
+        codigo = ''.join(x[0] for x in prop['title'])
+        return f'<pre tabindex="0"><code>{escape(codigo, quote=False)}</code></pre>\n'
+    if t == 'bookmark':
+        uri = prop['link'][0][0]
+        titulo = prop['title'][0][0] if prop.get('title') else 'Tableau Public' if 'tableau' in uri else uri
+        return tarjeta(uri, titulo, uri.split('/')[2].removeprefix('www.'))
     if t == 'external_object_instance':
         uri = b['format']['uri']
         if not uri.startswith('https://github.com/'):
             raise SystemExit(f'Enlace sin convertir: {uri}')
         autor, repo = uri.split('/')[3:5]
-        return (f'<a class="project__repo" href="{escape(uri)}" target="_blank" rel="noopener noreferrer">'
-                f'<strong>{escape(repo)}</strong><span>{escape(autor)} · GitHub</span></a>\n')
+        return tarjeta(uri, repo, f'{autor} · GitHub')
+    contenido = traducir(texto(prop.get('title')), trad)
+    dentro = cuerpo(b, B, trad, p) if b.get('content') else ''
+    etiqueta = {'header': 'h2', 'sub_header': 'h3', 'sub_sub_header': 'h4', 'text': 'p', 'quote': 'blockquote'}.get(t)
+    if etiqueta:
+        return (f'<{etiqueta}>{contenido}</{etiqueta}>\n' if contenido else '') + dentro
+    if t == 'bulleted_list':
+        return f'<li>{contenido}{dentro}</li>\n'
     raise SystemExit(f'Tipo de bloque sin convertir: {t}')
 
 
-def cuerpo(padre, B, trad=None):
+def cuerpo(padre, B, trad, p):
     out, lista = '', False
     for i in padre.get('content', []):
         es = B[i]['type'] == 'bulleted_list'
         if es != lista:
             out += '<ul>\n' if es else '</ul>\n'
             lista = es
-        out += bloque(B[i], B, trad)
+        out += bloque(B[i], B, trad, p)
     return out + ('</ul>\n' if lista else '')
 
 
 def pagina(p):
     B = descargar(p['id'])
+    p['_n'] = {}  # contador de imágenes por idioma
     raiz = B[p['id']]
     titulo = texto(raiz['properties']['title'])
     # Las etiquetas son la única propiedad de la página además del título.
     tags = [x for k, v in raiz['properties'].items() if k != 'title' for x in v[0][0].split(',')]
     trad = (RAIZ / 'herramientas/traducciones' / p['archivo']).with_suffix('.txt').read_text(encoding='utf-8').splitlines()
     titulo_es = trad.pop(0)
-    cuerpos = {'es': (titulo_es, cuerpo(raiz, B, trad)), 'en': (titulo, cuerpo(raiz, B))}
+    cuerpos = {'es': (titulo_es, cuerpo(raiz, B, trad, p)), 'en': (titulo, cuerpo(raiz, B, None, p))}
     if trad:
         raise SystemExit(f'Sobran {len(trad)} líneas de traducción')
     icono = raiz['format'].get('page_icon', '')

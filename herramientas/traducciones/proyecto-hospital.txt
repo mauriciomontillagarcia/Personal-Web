@@ -1,0 +1,67 @@
+Diseño de una base de datos para la gestión de recursos hospitalarios
+1. Introducción
+Una red de hospitales solicitó el diseño y la implementación de un <strong>sistema de base de datos relacional</strong> para mejorar la gestión interna de sus operaciones médicas. El sistema debe dar soporte a procesos clave como la <strong>asignación de personal</strong>, el <strong>control de camas disponibles</strong>, la <strong>distribución de pacientes</strong> y la <strong>planificación de turnos</strong>. El objetivo es entregar un <strong>modelo de base de datos funcional y físico</strong> que garantice la <strong>integridad de los datos</strong>, la <strong>trazabilidad</strong> y la <strong>escalabilidad</strong>.
+El alcance del proyecto incluye:
+Diseñar el <strong>diagrama entidad-relación (E-R)</strong> a partir de las reglas de negocio definidas.
+Convertir el modelo en un <strong>esquema relacional</strong>.
+<strong>Implementar la base de datos en MySQL</strong>, con datos de prueba para validarla.
+Escribir <strong>consultas SQL</strong> que respondan a las necesidades operativas y de análisis más habituales.
+2. Reglas de negocio
+El diseño de la base de datos se basa en las siguientes reglas de negocio:
+Cada <strong>hospital</strong> consta de una o más <strong>salas especializadas</strong> (o unidades).
+El <strong>personal del hospital</strong> incluye <strong>enfermeros</strong> y <strong>personal interno</strong> (no médico), que trabajan en tres turnos diarios: <strong>mañana (M)</strong>, <strong>tarde (T)</strong> y <strong>noche (N)</strong>.
+Cada hospital tiene un <strong>número máximo de camas</strong> y cada sala tiene un número concreto de <strong>camas asignadas</strong>.
+Cada <strong>médico</strong> está asignado a <strong>un solo hospital</strong>; los médicos <strong>no pueden</strong> compartirse entre hospitales.
+El atributo <strong>salario</strong> del personal guarda el <strong>salario bruto anual</strong>.
+Cada <strong>paciente</strong> está asignado a una <strong>sala</strong> concreta y a una <strong>cama</strong> dentro de ella.
+3. Modelo entidad-relación (E-R)
+Para trasladar los requisitos del negocio a la estructura de una base de datos, primero diseñamos un <strong>diagrama entidad-relación (E-R)</strong>. Este modelo recoge las entidades principales del sistema hospitalario y las relaciones entre ellas.
+El diagrama se dividió en dos etapas:
+a) Diseño E-R inicial
+El modelo conceptual inicial define las entidades principales:
+<strong>Hospital</strong>: contiene atributos como el nombre, la dirección, el teléfono y el número máximo de camas.
+<strong>Sala</strong>: pertenece a un hospital concreto e incluye su número de camas.
+<strong>Doctor</strong>: asignado a un único hospital y con una especialidad médica.
+<strong>Plantilla</strong>: incluye a los enfermeros y al personal interno, con los atributos de función, turno y salario.
+<strong>Enfermo</strong>: incluye los datos demográficos del paciente y su número de la Seguridad Social.
+<strong>Ocupación</strong>: registra qué cama tiene asignada cada paciente en una sala y un hospital concretos.
+Las relaciones imponen restricciones clave, como:
+Una <strong>sala</strong> debe pertenecer a un hospital.
+Un <strong>médico</strong> no puede estar asociado a más de un hospital.
+Una <strong>asignación de cama</strong> vincula a los pacientes con salas y hospitales concretos.
+Los <strong>miembros de la plantilla</strong> están asociados a la sala y al hospital en los que trabajan.
+b) Modelo lógico
+El segundo diagrama representa el diseño lógico adaptado a <strong>las restricciones y la sintaxis de MySQL</strong>, con las claves, los tipos de datos y las relaciones definidos de forma explícita para su implementación.
+3. Implementación en SQL
+A partir del modelo lógico, la base de datos se implementó en <strong>MySQL</strong>. El proceso incluyó:
+🛠️ 1. Creación de la base de datos y las tablas
+El primer paso fue crear el esquema y definir las tablas, con sus <strong>claves primarias</strong>, <strong>claves foráneas</strong> y <strong>tipos de datos</strong>. Las tablas principales son:
+<code>hospital</code>: guarda la información general de cada hospital y su capacidad de camas.
+<code>sala</code>: representa cada sala, con su número de camas y el hospital al que pertenece.
+<code>doctor</code>: incluye la identificación del médico, su especialidad y su hospital.
+<code>enfermo</code>: recoge los datos del paciente, como el nombre, la fecha de nacimiento y el número de la Seguridad Social.
+<code>ocupacion</code>: gestiona la asignación de camas a los pacientes.
+<code>plantilla</code>: contiene los datos del personal, con su función, turno y salario.
+🧪 2. Carga de datos de ejemplo
+Se insertaron datos iniciales para poder probar y validar el modelo.
+👨‍⚕️ 3. Restricciones de las relaciones
+La implementación garantiza la integridad referencial mediante <strong>claves foráneas</strong>, que aseguran la coherencia entre hospitales, salas y personal.
+🧮 4. Vistas y datos derivados
+Se creó una vista (<code>enferm</code>) para simplificar el acceso a la información de pacientes y hospitales, que combina varias tablas en una única estructura consultable.
+4. Consultas SQL clave para necesidades operativas y de análisis
+Enfermeros en turno de mañana o de tarde
+<em>Finalidad:</em> identificar al personal de enfermería asignado a las horas de más actividad del hospital.
+Personal de enfermería con salario anual entre 25.000 € y 40.000 €
+<em>Finalidad:</em> analizar la distribución salarial del personal de enfermería dentro de un rango concreto.
+Lista de hospitales con el nombre abreviado (tres primeras letras), por orden alfabético
+<em>Finalidad:</em> ofrecer una referencia rápida de los hospitales mediante abreviaturas.
+Enfermeros y cálculo de su salario mensual
+<em>Finalidad:</em> facilitar el cálculo de la nómina mensual del personal de enfermería.
+Empleados que ganan más que la media de su hospital
+<em>Finalidad:</em> destacar los salarios más altos en relación con la media de cada hospital.
+Ampliación del 10 % en la capacidad de camas tras un aumento de presupuesto
+<em>Finalidad:</em> ajustar los datos de capacidad de los hospitales tras un aumento de recursos, conservando una copia de seguridad.
+Vista con los datos de los pacientes y su hospital asignado
+<em>Finalidad:</em> simplificar el acceso a la información de pacientes y hospitales.
+Análisis de la ocupación por sala y de las camas disponibles
+<em>Finalidad:</em> dar a conocer la ocupación actual de camas y la capacidad de cada sala.

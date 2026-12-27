@@ -1115,6 +1115,13 @@ input, textarea, select {
 .project__body ul { list-style: disc; padding-left: 1.5rem; margin-block: 0.5rem; }
 .project__body li { padding-left: 0.25rem; margin-block: 0.3rem; }
 .project__body code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em; color: #b3261e; background: #ececea; border-radius: 4px; padding: 0.15em 0.4em; }
+.project__body li > ul { margin-block: 0.25rem; list-style: circle; }
+.project__body blockquote { border-left: 3px solid var(--color-text-primary); padding-left: 1rem; margin-block: 0.875rem; }
+.project__body p a { text-decoration: underline; text-underline-offset: 3px; }
+.project__body pre { background: #ececea; border-radius: 8px; padding: 1.125rem 1.25rem; margin-block: 0.875rem; max-height: 30rem; overflow: auto; font-size: 0.875rem; line-height: 1.6; tab-size: 4; }
+.project__body pre code { display: block; width: max-content; min-width: 100%; color: var(--color-text-primary); background: none; padding: 0; font-size: 0.8125rem; }
+.project__image { display: block; margin: 1rem auto; }
+.project__image img { width: 100%; height: auto; border-radius: 4px; }
 .project__repo { display: block; border: 1px solid var(--color-border); background: var(--color-surface); border-radius: 8px; padding: 0.875rem 1rem; margin-block: 0.75rem; }
 .project__repo:hover { border-color: #aaa; }
 .project__repo strong, .project__repo span { display: block; line-height: 1.5; }

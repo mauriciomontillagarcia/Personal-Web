@@ -1,0 +1,60 @@
+Optimización de reservas hoteleras con analítica de datos
+1. Introducción
+<strong>Objetivo:</strong>
+Una cadena hotelera quiere implantar una <strong>solución basada en datos</strong> para entender mejor cómo se hacen las reservas, optimizar los ingresos y mejorar la eficiencia operativa. Actualmente no dispone de informes ni paneles para seguir sus métricas de rendimiento. El objetivo es analizar sus datos de reservas y diseñar un <strong>modelo de datos relacional escalable</strong>, junto con consultas SQL y propuestas de paneles que permitan seguir de forma continua los principales indicadores del negocio, como la ocupación, la tarifa media diaria (ADR), la evolución de las cancelaciones y la segmentación de clientes.
+<strong>Alcance:</strong>
+Normalizar y modelar los datos brutos de reservas para consultarlos con eficiencia.
+Aportar scripts SQL para estructurar los datos y extraer información.
+Proponer paneles que ofrezcan a la dirección información útil para actuar.
+🔗 Conjunto de datos: <a href="https://www.sciencedirect.com/science/article/pii/S2352340918315191">Hotel Booking Demand (ScienceDirect)</a>
+2. Modelo de datos relacional
+Recibimos una única tabla plana con los datos detallados de las reservas. Para responder a la necesidad de análisis e informes escalables, <strong>normalizamos los datos en varias tablas relacionadas entre sí</strong>, lo que permite un análisis modular y facilita la integración con herramientas de BI.
+<strong>Tablas creadas y su función en el negocio:</strong>
+<code>BL</code> (Información de la reserva y el cliente): datos principales de cada reserva y perfil del huésped.
+<code>ML</code> (Tipos de régimen): recoge el régimen de comidas de los huéspedes para analizar las fuentes de ingresos.
+<code>DC</code> (Canales de distribución): registra cómo se hacen las reservas (por internet, agencias de viajes, etc.).
+<code>TR</code> (Tipos de depósito y ADR): guarda los precios y las políticas de depósito para gestionar los ingresos.
+<code>CP</code> (Perfil del cliente): indicadores de fidelidad e historial de reservas para segmentar en marketing.
+<code>NT</code> (Nacionalidad): nacionalidad de los huéspedes para el análisis demográfico.
+<code>MS</code> (Segmento de mercado): clasifica las reservas por segmento de mercado (negocios, ocio, etc.).
+Esta estructura <strong>responde al objetivo de obtener informes segmentados y centrados en tendencias</strong>, y permite añadir más adelante otras fuentes de datos.
+3. Creación del modelo SQL y preparación de los datos
+El código SQL incluido forma parte de la fase de ETL y preparación de datos. Este código:
+Crea las tablas necesarias según el esquema normalizado.
+Establece las claves primarias y foráneas para mantener la integridad referencial.
+Carga los datos de la tabla plana original en las nuevas tablas para consultarlos de forma modular.
+Esta configuración permite <strong>consultas eficientes y paneles de BI sólidos</strong> en los que la cadena hotelera puede apoyarse para decidir a tiempo.
+4. Consultas SQL para obtener información de negocio
+Total de huéspedes por tipo de habitación
+Esta consulta muestra el número total de personas (adultos y niños) con reserva en cada tipo de habitación. Combina datos de dos tablas, <code>Booking</code> y <code>BL</code>, mediante un <code>ID</code> común. El resultado se agrupa por tipo de habitación (<code>assigned_room_type</code>) y se ordena para mostrar primero los tipos con más reservas en total.
+<em><strong>Finalidad:</strong></em><em> identificar el número total de huéspedes (adultos + niños) de cada tipo de habitación asignada. Es útil para conocer la popularidad de las habitaciones y las tendencias de ocupación.</em>
+Tarifa media diaria (ADR) por año de llegada
+Esta consulta calcula la tarifa media diaria (ADR) de las reservas, agrupada por año de llegada (<code>arrival_date_year</code>). Los resultados se ordenan por año de forma ascendente para seguir la evolución de los precios.
+<em><strong>Finalidad:</strong></em><em> analizar la evolución de la tarifa media diaria por año para seguir los cambios de precio.</em>
+Tarifa media diaria (ADR) comparada con el año anterior
+Esta consulta calcula la tarifa media diaria (ADR) de cada año de llegada (<code>arrival_date_year</code>) y la compara con la del año anterior mediante una función de ventana (<code>LAG</code>). Así se identifican las subidas o bajadas anuales del ADR.
+<em><strong>Finalidad:</strong></em><em> comparar el ADR del año en curso con el del anterior para detectar tendencias o anomalías en los precios.</em>
+Fechas con más reservas por total de huéspedes
+Esta consulta obtiene las fechas con mayor número total de huéspedes con reserva (adultos más niños), es decir, los días de más actividad del conjunto de datos.
+<em><strong>Finalidad:</strong></em><em> identificar las fechas con más reservas para ayudar a optimizar los recursos y la planificación.</em>
+5. Panel
+Empezamos con una página general con la información principal del análisis, como la media de noches totales o las reservas por tipo. Los filtros de la parte superior merecen especial atención, porque para nuestro posible cliente es fundamental filtrar por fecha y por hotel.
+En la página siguiente se muestra la evolución del número de reservas y cancelaciones durante el periodo analizado.
+Por último, añadimos una página más para el indicador principal de nuestro cliente, el ADR. En ella debe estar la información esencial para determinar su importancia.
+6. Conclusiones
+El análisis del panel reveló patrones clave en el comportamiento de las reservas y en la evolución de los ingresos, que sirven de base para plantear hipótesis de negocio accionables.
+✅ El ADR alcanzó su máximo en los meses de verano
+La <strong>tarifa media diaria (ADR)</strong> alcanzó sus valores más altos en <strong>julio y agosto</strong>, por encima de <strong>120 €</strong>, y bajó de <strong>90 €</strong> en los meses de temporada baja.
+Posible solución: ajustar los precios de forma dinámica según la temporada para maximizar los ingresos en los meses de más demanda y estimularla en temporada baja.
+✅ Los huéspedes de paso generan más ingresos
+Los <strong>clientes de paso (Transient)</strong> tuvieron el ADR más alto, <strong>107,40 €</strong>, claramente por encima de otros segmentos como los contratos o los grupos.
+Posible solución: centrar el marketing en atraer a clientes de paso y diseñar estrategias de venta adicional pensadas para este segmento.
+✅ Las habitaciones superiores tienen un gran potencial de ingresos
+Algunos tipos de habitación reservados superaron los <strong>170 €</strong> de ADR, mientras que otros quedaron por debajo de los <strong>100 €</strong> de media.
+Posible solución: promocionar los tipos de habitación con mayor ADR mediante ofertas dirigidas o incentivos para mejorar de categoría y aumentar así sus reservas.
+✅ Las agencias de viajes en línea dominan las reservas
+El segmento de <strong>agencias en línea (Online TA)</strong> supuso más del <strong>63 % del total de reservas</strong>, con más de <strong>120.000 reservas</strong>.
+Posible solución: estudiar incentivos para la reserva directa o renegociar las comisiones de las agencias en línea para mejorar la rentabilidad sin perder visibilidad.
+✅ Estancia media constante y pocas cancelaciones
+La estancia media fue de <strong>3,43 noches</strong>, constante a lo largo de los meses. Las cancelaciones se mantuvieron bajas y estables durante todo el periodo.
+Posible solución: ofrecer promociones para estancias largas en temporada baja, para aumentar la ocupación sin perder previsibilidad operativa.

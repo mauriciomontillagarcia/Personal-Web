@@ -1,0 +1,101 @@
+Predicción de la elección del medio de transporte para apoyar las políticas y la planificación de la movilidad
+1. Objetivo y alcance del proyecto
+Planificar un transporte eficiente y sostenible es una prioridad cada vez mayor para las ciudades modernas. Este proyecto explora cómo el <strong>machine learning puede ayudar a tomar decisiones</strong> prediciendo qué medio de transporte es más probable que elija cada persona, a partir de variables demográficas, del entorno y del propio trayecto.
+El objetivo es doble:
+Identificar el modelo de clasificación más preciso para predecir el medio de transporte
+Entender qué variables influyen más en cómo se desplazan las personas
+Mediante el análisis de un conjunto de datos muy completo y la comparación de varios modelos de machine learning, el proyecto aporta información basada en datos que puede orientar las <strong>políticas de movilidad urbana y la planificación de infraestructuras</strong>.
+2. Datos disponibles
+El conjunto de datos incluye <strong>diarios de viaje detallados recogidos en los Países Bajos entre 2010 y 2012</strong>, combinados con datos medioambientales, del entorno construido y meteorológicos. La variable objetivo de la clasificación es <code>mode_main</code>, que incluye cuatro medios de transporte:
+A pie
+Bicicleta
+Coche
+Transporte público (pt)
+Variables utilizadas
+<strong>Del trayecto</strong>:
+<code>distance</code>: distancia total del trayecto en kilómetros
+<code>weekend</code>: si el trayecto se hizo en fin de semana
+<strong>Características individuales</strong>:
+<code>age</code>: edad del participante
+<code>education</code>: nivel de estudios (bajo, medio, alto)
+<code>ethnicity</code>: nativo, occidental u otro
+<code>license</code>: si el participante tiene carné de conducir
+<code>male</code>: sexo del participante
+<strong>Características del hogar</strong>:
+<code>bicycles</code>: número de bicicletas en el hogar
+<code>cars</code>: número de coches en el hogar
+<code>income</code>: tramo de ingresos netos anuales del hogar
+<strong>Entorno construido y natural</strong>:
+<code>density</code>: densidad de direcciones (1.000/km²)
+<code>diversity</code>: índice de Shannon de diversidad de usos del suelo
+<code>green</code>: porcentaje de zonas verdes en el área
+<strong>Condiciones meteorológicas</strong>:
+<code>precip</code>: precipitación diaria en mm
+<code>temp</code>: temperatura máxima diaria en °C
+<code>wind</code>: velocidad media diaria del viento en m/s
+3. Metodología
+1) Limpieza y preprocesamiento de datos
+Importación del conjunto de datos y exploración inicial
+Tratamiento de valores ausentes y estandarización de formatos
+Codificación numérica de las variables categóricas
+Normalización de las variables continuas para determinados modelos
+Comprobación del equilibrio entre clases y de la distribución de las variables
+2) Entrenamiento y comparación de modelos
+Entrenamiento y comparación de los siguientes modelos:
+<strong>Modelo logit multinomial (MNL)</strong> como referencia (similar a una regresión logística, sin capas ocultas)
+<strong>Naive Bayes</strong>
+<strong>Bagging</strong> (350 árboles de decisión sin podar)
+<strong>Random forest</strong> (450 árboles, 3 variables por división)
+<strong>Redes neuronales artificiales</strong> (ANN, con 1 capa oculta de 48 neuronas)
+Aplicación de <strong>validación cruzada de 10 particiones</strong> para estimar el rendimiento de forma fiable
+Uso de la <strong>exactitud</strong> y la <strong>sensibilidad</strong> como métricas principales de evaluación
+Evaluación de la significación estadística mediante:
+<strong>Prueba de Kruskal-Wallis</strong> (nivel de significación del 5 %)
+<strong>Prueba de rangos con signo de Wilcoxon</strong> para comparar los clasificadores por pares
+<strong>Procedimiento de Benjamini-Hochberg</strong> para controlar la tasa de falsos descubrimientos
+3) Análisis de la importancia de las variables
+Extracción de la importancia de las variables en los modelos basados en árboles
+Variables identificadas:
+<code>distance</code>, la más relevante en random forest y bagging
+<code>license</code>, clave en MNL y ANN
+<code>green</code>, influyente en las redes neuronales
+Visualización de los resultados con DataFrames con formato para destacar las diferencias con claridad
+4. Conclusiones
+El modelo con mejor rendimiento fue <strong>random forest</strong>, que alcanzó:
+<strong>82,6 % de exactitud</strong>
+<strong>70,3 % de sensibilidad</strong>
+Posible solución: usar random forest para predecir la movilidad en casos reales, sobre todo cuando se quieren captar relaciones complejas y no lineales entre las variables y las decisiones de transporte.
+Rendimiento de los demás modelos
+<strong>Bagging</strong>
+Exactitud: 75,2 %
+Sensibilidad: 66,4 %
+Variable principal: <code>distance</code>
+Posible solución: bagging es una alternativa sólida cuando se da prioridad a la interpretabilidad y a la velocidad del entrenamiento en paralelo.
+<strong>Modelo logit multinomial</strong>
+Exactitud: 65,7 %
+Sensibilidad: 45,6 %
+Variable principal: <code>license</code>
+Posible solución: sirve como buen punto de referencia; es adecuado en entornos con limitaciones o en los que hace falta interpretar el modelo.
+<strong>Naive Bayes</strong>
+Exactitud: 55,6 %
+Sensibilidad: 45,9 %
+Posible solución: modelo sencillo pero limitado; puede servir en contextos con pocos recursos, aunque es menos fiable para planificar políticas.
+<strong>Redes neuronales artificiales</strong>
+Exactitud: 69,3 %
+Sensibilidad: 54,0 %
+Variables principales: <code>license</code>, <code>green</code>
+Posible solución: útiles en entornos flexibles con capacidad de cálculo disponible y en los que se esperan interacciones más profundas.
+Ideas clave
+<code><strong>distance</strong></code> fue de forma constante la variable más importante en todos los modelos
+<code><strong>license</strong></code> también fue un buen predictor en MNL y en las redes neuronales
+Las zonas verdes (<code><strong>green</strong></code>) mostraron una influencia interesante en la ANN, lo que indica que el contexto urbano es relevante
+Posible solución: incluir estas variables en futuras simulaciones y paneles sobre políticas de transporte para mejorar la precisión de las predicciones y la planificación regional.
+5. Anexos
+Repositorio
+📁 Repositorio completo 👉
+Incluye:
+Scripts de preparación y transformación de datos
+Entrenamiento y evaluación de todos los clasificadores
+Implementación y visualización de las pruebas estadísticas
+Panel interactivo
+Vídeo de presentación

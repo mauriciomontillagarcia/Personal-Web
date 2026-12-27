@@ -16,17 +16,20 @@
 ## En curso
 Rama local `mejoras-web`, **sin publicar**, a la espera de que Mauricio la valide (ver `docs/decisiones/2026-12-27-web-personal-no-cv.md`):
 - Portada: saludo, iconos de las apps, redes y, abajo, un dibujo animado en píxeles (`escena.js`) con el skyline de Jerez de la Frontera (catedral, Alcázar, Gallo Azul, San Miguel y una bodega) y un corredor con su perro negro.
-- Proyecto de muestra traído de Notion, en español e inglés: `proyecto-churn-telecom.html`. La traducción está en `herramientas/traducciones/`.
+- Los seis proyectos de datos traídos de Notion, en español e inglés, con sus imágenes, código, citas y enlaces (`proyecto-*.html`). Los genera `herramientas/notion_a_html.py` con las traducciones de `herramientas/traducciones/`. Las tarjetas de la web ya no enlazan a Notion.
 - Arreglos: correo directo, botón visible en City Match e Hipotecamente, vista previa al compartir (`assets/compartir.png`), imágenes ligeras y sin animaciones de entrada. Borrada `contact.html`, a la que no llevaba ningún enlace.
 
 ## Pendiente
-- Mauricio: dar el visto bueno al dibujo y al formato de proyecto, y decir si quiere añadir algo de su experiencia.
-- Pasar los otros cinco proyectos de Notion, revisar el panel y el vídeo del de transporte y, al final, quitarlos de Notion.
+- Mauricio: revisar los proyectos y dar el visto bueno para publicar; decir si quiere añadir algo de su experiencia.
+- Mauricio: decidir qué se corrige en los textos originales, que se han traído tal cual (solo se han arreglado erratas de ortografía en inglés):
+  - Hotel: el texto dice que las agencias en línea son «más del 63 %» de las reservas y el gráfico, 51,18 %. La tarjeta habla de Python y modelado predictivo, y el proyecto es de SQL y Power BI.
+  - Hospital: varias consultas usan columnas (`apellido`, `num_cama`) que el script no crea.
+- Con la web publicada y comprobada, y con permiso de Mauricio, quitar los proyectos de Notion.
 - Decidir si los artículos `blog-5-libros.html` y `blog-ea-fc-gpt.html`, sin enlaces desde la web, se recuperan o se borran.
 - Crear el `CLAUDE.md` del proyecto.
 
 ## Siguiente paso
-Corregir lo que diga Mauricio y pasar los cinco proyectos restantes. Al cambiar estilos o scripts, subir la versión `?v=` en los HTML.
+Corregir lo que diga Mauricio y publicar (unir `mejoras-web` a `master`). Al cambiar estilos o scripts, subir la versión `?v=` en los HTML.
 
 ## Riesgos o bloqueos
 - El repo es público: nunca subir nada privado.

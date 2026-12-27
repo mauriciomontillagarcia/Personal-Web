@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Modelo de datos, consultas SQL y panel de Power BI para entender las reservas de una cadena hotelera." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mauricio Montilla" />
+  <meta property="og:title" content="Optimización de reservas hoteleras con analítica de datos" />
+  <meta property="og:description" content="Modelo de datos, consultas SQL y panel de Power BI para entender las reservas de una cadena hotelera." />
+  <meta property="og:url" content="https://mauriciomontillagarcia.github.io/Personal-Web/proyecto-reservas-hotel.html" />
+  <meta property="og:image" content="https://mauriciomontillagarcia.github.io/Personal-Web/assets/compartir.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="author" content="Mauricio Montilla" />
+  <title>Optimización de reservas hoteleras con analítica de datos — Mauricio Montilla</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+  <!-- Site styles -->
+  <link rel="stylesheet" href="style.css?v=mejoras-7" />
+  <link rel="icon" type="image/png" href="personalweblogo.png?v=2" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner container">
+
+      <!-- Logo / Name -->
+      <a href="index.html" class="navbar__logo">
+        <img class="navbar__brand-image" src="personalweblogo.png?v=2" alt="Mauricio Montilla" width="72" height="34" />
+        <span class="navbar__name">Mauricio Montilla</span>
+      </a>
+
+      <!-- Desktop nav links -->
+      <nav class="navbar__links" aria-label="Navegación principal" data-i18n-aria="nav.main">
+        <a href="index.html"    class="navbar__link" data-i18n="nav.about">Inicio</a>
+        <a href="projects.html" class="navbar__link navbar__link--active" data-i18n="nav.projects">Proyectos de datos</a>
+        <a href="apps.html"     class="navbar__link" data-i18n="nav.apps">Apps</a>
+        <a href="blog.html"     class="navbar__link" data-i18n="nav.blog">Recursos</a>
+      </nav>
+
+      <!-- Right controls -->
+      <div class="navbar__controls">
+        <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+          <span id="langLabel">Cambiar a español</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menú" data-i18n-aria="nav.menu" aria-expanded="false">
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+      </div>
+
+    </div><!-- /.navbar__inner -->
+
+    <!-- Mobile menu overlay -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav class="mobile-menu__links" aria-label="Navegación móvil" data-i18n-aria="nav.mobile">
+        <a href="index.html"    class="mobile-menu__link" data-i18n="nav.about">Inicio</a>
+        <a href="projects.html" class="mobile-menu__link" data-i18n="nav.projects">Proyectos de datos</a>
+        <a href="apps.html"     class="mobile-menu__link" data-i18n="nav.apps">Apps</a>
+        <a href="blog.html"     class="mobile-menu__link" data-i18n="nav.blog">Recursos</a>
+        <button class="lang-toggle lang-toggle--mobile" id="langToggleMobile" aria-label="Toggle language">
+          <span id="langLabelMobile">Cambiar a español</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Generado con herramientas/notion_a_html.py a partir de la página de Notion -->
+  <main class="project">
+    <img class="project__cover" src="assets/projects/hotel-bookings.jpg" alt="" />
+    <article class="project__inner" data-language="es" lang="es">
+      <span class="project__icon" aria-hidden="true">🏩</span>
+      <h1 class="project__title">Optimización de reservas hoteleras con analítica de datos</h1>
+      <ul class="project__tags"><li>SQL</li><li>Power BI</li></ul>
+      <div class="project__body">
+<h2>1. Introducción</h2>
+<p><strong>Objetivo:</strong></p>
+<p>Una cadena hotelera quiere implantar una <strong>solución basada en datos</strong> para entender mejor cómo se hacen las reservas, optimizar los ingresos y mejorar la eficiencia operativa. Actualmente no dispone de informes ni paneles para seguir sus métricas de rendimiento. El objetivo es analizar sus datos de reservas y diseñar un <strong>modelo de datos relacional escalable</strong>, junto con consultas SQL y propuestas de paneles que permitan seguir de forma continua los principales indicadores del negocio, como la ocupación, la tarifa media diaria (ADR), la evolución de las cancelaciones y la segmentación de clientes.</p>
+<p><strong>Alcance:</strong></p>
+<ul>
+<li>Normalizar y modelar los datos brutos de reservas para consultarlos con eficiencia.</li>
+<li>Aportar scripts SQL para estructurar los datos y extraer información.</li>
+<li>Proponer paneles que ofrezcan a la dirección información útil para actuar.</li>
+</ul>
+<p>🔗 Conjunto de datos: <a href="https://www.sciencedirect.com/science/article/pii/S2352340918315191">Hotel Booking Demand (ScienceDirect)</a></p>
+<h2>2. Modelo de datos relacional</h2>
+<p>Recibimos una única tabla plana con los datos detallados de las reservas. Para responder a la necesidad de análisis e informes escalables, <strong>normalizamos los datos en varias tablas relacionadas entre sí</strong>, lo que permite un análisis modular y facilita la integración con herramientas de BI.</p>
+<p><strong>Tablas creadas y su función en el negocio:</strong></p>
+<ul>
+<li><code>BL</code> (Información de la reserva y el cliente): datos principales de cada reserva y perfil del huésped.</li>
+<li><code>ML</code> (Tipos de régimen): recoge el régimen de comidas de los huéspedes para analizar las fuentes de ingresos.</li>
+<li><code>DC</code> (Canales de distribución): registra cómo se hacen las reservas (por internet, agencias de viajes, etc.).</li>
+<li><code>TR</code> (Tipos de depósito y ADR): guarda los precios y las políticas de depósito para gestionar los ingresos.</li>
+<li><code>CP</code> (Perfil del cliente): indicadores de fidelidad e historial de reservas para segmentar en marketing.</li>
+<li><code>NT</code> (Nacionalidad): nacionalidad de los huéspedes para el análisis demográfico.</li>
+<li><code>MS</code> (Segmento de mercado): clasifica las reservas por segmento de mercado (negocios, ocio, etc.).</li>
+</ul>
+<p>Esta estructura <strong>responde al objetivo de obtener informes segmentados y centrados en tendencias</strong>, y permite añadir más adelante otras fuentes de datos.</p>
+<a class="project__image" href="assets/projects/reservas-hotel/1.png" target="_blank" style="max-width:678px"><img src="assets/projects/reservas-hotel/1.png" alt="Modelo relacional con las tablas de reservas" width="836" height="823" loading="lazy"></a>
+<h2>3. Creación del modelo SQL y preparación de los datos</h2>
+<p>El código SQL incluido forma parte de la fase de ETL y preparación de datos. Este código:</p>
+<ul>
+<li>Crea las tablas necesarias según el esquema normalizado.</li>
+<li>Establece las claves primarias y foráneas para mantener la integridad referencial.</li>
+<li>Carga los datos de la tabla plana original en las nuevas tablas para consultarlos de forma modular.</li>
+</ul>
+<p>Esta configuración permite <strong>consultas eficientes y paneles de BI sólidos</strong> en los que la cadena hotelera puede apoyarse para decidir a tiempo.</p>
+<pre tabindex="0"><code>-- Select the schema
+USE hotels;
+
+-- 1. Exploration and structuration
+-- First look to the master data
+SELECT * FROM booking;
+
+-- Add an ID to my master table for establish the relationship bewteen table
+ALTER TABLE Booking
+ADD ID INT AUTO_INCREMENT PRIMARY KEY;
+
+-- Create all the necesary tables
+CREATE TABLE BL (
+    ID INT AUTO_INCREMENT,
+    adr DECIMAL(6,2),
+    adults INT,
+    agent VARCHAR(255),
+    arrival_date_day_of_month INT,
+    arrival_date_month VARCHAR(255),
+    arrival_date_week_number INT,
+    arrival_date_year INT,
+    assigned_room_type VARCHAR(255),
+    babies INT,
+    booking_changes INT,
+    children INT,
+    company VARCHAR(255),
+    country VARCHAR(255),
+    customer_type VARCHAR(255),
+    distribution_channel VARCHAR(255),
+    is_repeated_guest TINYINT,
+    lead_time INT,
+    market_segment VARCHAR(255),
+    meal ENUM('Undefined', 'BB', 'HB', 'FB','SC'),
+    previous_bookings_not_canceled INT,
+    previous_cancellations INT,
+    required_car_parking_spaces INT,
+    reserved_room_type VARCHAR(255),
+    stays_in_weekend_nights INT,
+    stays_in_week_nights INT,
+    total_of_special_requests INT,
+    PRIMARY KEY (ID),
+    booking_id INT,
+    FOREIGN KEY (booking_id) REFERENCES Booking (ID)
+);
+
+CREATE TABLE ML (
+    ID INT AUTO_INCREMENT,
+	meal ENUM('Undefined', 'BB', 'HB', 'FB','SC'),
+    PRIMARY KEY (ID),
+    booking_id INT,
+    FOREIGN KEY (booking_id) REFERENCES Booking (ID)
+);
+
+CREATE TABLE DC (
+    ID INT AUTO_INCREMENT,
+    distribution_channel VARCHAR(255),
+    PRIMARY KEY (ID),
+    booking_id INT,
+    FOREIGN KEY (booking_id) REFERENCES Booking (ID)
+);
+
+CREATE TABLE TR (
+    ID INT AUTO_INCREMENT,
+    adr DECIMAL(6,2),
+    deposit_type ENUM('No Deposit', 'Non Refund', 'Refundable'),
+    PRIMARY KEY (ID),
+    booking_id INT,
+    FOREIGN KEY (booking_id) REFERENCES Booking (ID)
+);
+
+CREATE TABLE CP (
+    ID INT AUTO_INCREMENT,
+    is_repeated_guest TINYINT,
+    previous_bookings_not_canceled INT,
+    previous_cancellations INT,
+    PRIMARY KEY (ID),
+    booking_id INT,
+    FOREIGN KEY (booking_id) REFERENCES Booking (ID)
+);
+
+CREATE TABLE NT (
+    ID INT AUTO_INCREMENT,
+    country VARCHAR(255),
+    PRIMARY KEY (ID),
+    booking_id INT,
+    FOREIGN KEY (booking_id) REFERENCES Booking (ID)
+);
+
+CREATE TABLE MS (
+    ID INT AUTO_INCREMENT,
+    market_segment VARCHAR(255),
+    PRIMARY KEY (ID),
+    booking_id INT,
+    FOREIGN KEY (booking_id) REFERENCES Booking (ID)
+);
+
+-- Insert data into the tables
+
+INSERT INTO BL (adr, adults, agent, arrival_date_day_of_month, arrival_date_month, arrival_date_week_number, arrival_date_year, assigned_room_type, babies, booking_changes, children, company, country, customer_type, distribution_channel, is_repeated_guest, lead_time, market_segment, meal, previous_bookings_not_canceled, previous_cancellations, required_car_parking_spaces, reserved_room_type, stays_in_weekend_nights, stays_in_week_nights, total_of_special_requests, ID)
+SELECT adr, adults, agent, arrival_date_day_of_month, arrival_date_month, arrival_date_week_number, arrival_date_year, assigned_room_type, babies, booking_changes, children, company, country, customer_type, distribution_channel, is_repeated_guest, lead_time, market_segment, meal, previous_bookings_not_canceled, previous_cancellations, required_car_parking_spaces, reserved_room_type, stays_in_weekend_nights, stays_in_week_nights, total_of_special_requests, ID
+FROM Booking;
+
+INSERT INTO ML (meal, booking_id)
+SELECT meal, ID
+FROM Booking;
+
+INSERT INTO DC (distribution_channel, booking_id)
+SELECT distribution_channel, ID
+FROM Booking;
+
+INSERT INTO TR (adr, deposit_type, booking_id)
+SELECT adr, deposit_type, ID
+FROM Booking;
+
+INSERT INTO CP (is_repeated_guest, previous_bookings_not_canceled, previous_cancellations, booking_id)
+SELECT is_repeated_guest, previous_bookings_not_canceled, previous_cancellations, ID
+FROM Booking;
+
+INSERT INTO NT (country, booking_id)
+SELECT country, ID
+FROM Booking;
+
+INSERT INTO MS (market_segment, booking_id)
+SELECT market_segment, ID
+FROM Booking;</code></pre>
+<h2>4. Consultas SQL para obtener información de negocio</h2>
+<h4>Total de huéspedes por tipo de habitación</h4>
+<p>Esta consulta muestra el número total de personas (adultos y niños) con reserva en cada tipo de habitación. Combina datos de dos tablas, <code>Booking</code> y <code>BL</code>, mediante un <code>ID</code> común. El resultado se agrupa por tipo de habitación (<code>assigned_room_type</code>) y se ordena para mostrar primero los tipos con más reservas en total.</p>
+<p><em><strong>Finalidad:</strong></em><em> identificar el número total de huéspedes (adultos + niños) de cada tipo de habitación asignada. Es útil para conocer la popularidad de las habitaciones y las tendencias de ocupación.</em></p>
+<pre tabindex="0"><code>SELECT BL.assigned_room_type, SUM(Booking.adults + Booking.children) AS TotalReservations
+FROM Booking
+INNER JOIN BL ON booking.ID = BL.ID
+GROUP BY BL.assigned_room_type
+ORDER BY TotalReservations DESC;</code></pre>
+<h4>Tarifa media diaria (ADR) por año de llegada</h4>
+<p>Esta consulta calcula la tarifa media diaria (ADR) de las reservas, agrupada por año de llegada (<code>arrival_date_year</code>). Los resultados se ordenan por año de forma ascendente para seguir la evolución de los precios.</p>
+<p><em><strong>Finalidad:</strong></em><em> analizar la evolución de la tarifa media diaria por año para seguir los cambios de precio.</em></p>
+<pre tabindex="0"><code>SELECT arrival_date_year, AVG(ADR) AS AvgADR
+FROM Booking
+GROUP BY Booking.arrival_date_year
+ORDER BY Booking.arrival_date_year ASC;</code></pre>
+<h4>Tarifa media diaria (ADR) comparada con el año anterior</h4>
+<p>Esta consulta calcula la tarifa media diaria (ADR) de cada año de llegada (<code>arrival_date_year</code>) y la compara con la del año anterior mediante una función de ventana (<code>LAG</code>). Así se identifican las subidas o bajadas anuales del ADR.</p>
+<p><em><strong>Finalidad:</strong></em><em> comparar el ADR del año en curso con el del anterior para detectar tendencias o anomalías en los precios.</em></p>
+<pre tabindex="0"><code>SELECT 
+    arrival_date_year,
+    AVG(ADR) AS Avg_ADR,
+    LAG(AVG(ADR), 1) OVER (ORDER BY arrival_date_year) AS Avg_ADR_last_year
+FROM 
+    Booking
+GROUP BY 
+    arrival_date_year
+ORDER BY 
+    arrival_date_year;</code></pre>
+<h4>Fechas con más reservas por total de huéspedes</h4>
+<p>Esta consulta obtiene las fechas con mayor número total de huéspedes con reserva (adultos más niños), es decir, los días de más actividad del conjunto de datos.</p>
+<p><em><strong>Finalidad:</strong></em><em> identificar las fechas con más reservas para ayudar a optimizar los recursos y la planificación.</em></p>
+<pre tabindex="0"><code>SELECT 
+	reservation_status_date,
+    SUM(Booking.adults + Booking.children) AS TotalReservations
+FROM Booking
+GROUP BY reservation_status_date
+ORDER BY TotalReservations DESC
+LIMIT 10;</code></pre>
+<h2>5. Panel</h2>
+<p>Empezamos con una página general con la información principal del análisis, como la media de noches totales o las reservas por tipo. Los filtros de la parte superior merecen especial atención, porque para nuestro posible cliente es fundamental filtrar por fecha y por hotel.</p>
+<a class="project__image" href="assets/projects/reservas-hotel/2.png" target="_blank" style="max-width:720px"><img src="assets/projects/reservas-hotel/2.png" alt="Página general del panel" width="754" height="420" loading="lazy"></a>
+<p>En la página siguiente se muestra la evolución del número de reservas y cancelaciones durante el periodo analizado.</p>
+<a class="project__image" href="assets/projects/reservas-hotel/3.png" target="_blank" style="max-width:720px"><img src="assets/projects/reservas-hotel/3.png" alt="Evolución de reservas y cancelaciones" width="747" height="269" loading="lazy"></a>
+<p>Por último, añadimos una página más para el indicador principal de nuestro cliente, el ADR. En ella debe estar la información esencial para determinar su importancia.</p>
+<a class="project__image" href="assets/projects/reservas-hotel/4.png" target="_blank" style="max-width:338px"><img src="assets/projects/reservas-hotel/4.png" alt="Página del panel dedicada a la tarifa media diaria (ADR)" width="796" height="453" loading="lazy"></a>
+<h2>6. Conclusiones</h2>
+<p>El análisis del panel reveló patrones clave en el comportamiento de las reservas y en la evolución de los ingresos, que sirven de base para plantear hipótesis de negocio accionables.</p>
+<h4>✅ El ADR alcanzó su máximo en los meses de verano</h4>
+<p>La <strong>tarifa media diaria (ADR)</strong> alcanzó sus valores más altos en <strong>julio y agosto</strong>, por encima de <strong>120 €</strong>, y bajó de <strong>90 €</strong> en los meses de temporada baja.</p>
+<blockquote>Posible solución: ajustar los precios de forma dinámica según la temporada para maximizar los ingresos en los meses de más demanda y estimularla en temporada baja.</blockquote>
+<h4>✅ Los huéspedes de paso generan más ingresos</h4>
+<p>Los <strong>clientes de paso (Transient)</strong> tuvieron el ADR más alto, <strong>107,40 €</strong>, claramente por encima de otros segmentos como los contratos o los grupos.</p>
+<blockquote>Posible solución: centrar el marketing en atraer a clientes de paso y diseñar estrategias de venta adicional pensadas para este segmento.</blockquote>
+<h4>✅ Las habitaciones superiores tienen un gran potencial de ingresos</h4>
+<p>Algunos tipos de habitación reservados superaron los <strong>170 €</strong> de ADR, mientras que otros quedaron por debajo de los <strong>100 €</strong> de media.</p>
+<blockquote>Posible solución: promocionar los tipos de habitación con mayor ADR mediante ofertas dirigidas o incentivos para mejorar de categoría y aumentar así sus reservas.</blockquote>
+<h4>✅ Las agencias de viajes en línea dominan las reservas</h4>
+<p>El segmento de <strong>agencias en línea (Online TA)</strong> supuso más del <strong>63 % del total de reservas</strong>, con más de <strong>120.000 reservas</strong>.</p>
+<blockquote>Posible solución: estudiar incentivos para la reserva directa o renegociar las comisiones de las agencias en línea para mejorar la rentabilidad sin perder visibilidad.</blockquote>
+<h4>✅ Estancia media constante y pocas cancelaciones</h4>
+<p>La estancia media fue de <strong>3,43 noches</strong>, constante a lo largo de los meses. Las cancelaciones se mantuvieron bajas y estables durante todo el periodo.</p>
+<blockquote>Posible solución: ofrecer promociones para estancias largas en temporada baja, para aumentar la ocupación sin perder previsibilidad operativa.</blockquote>
+      </div>
+    </article>
+    <article class="project__inner" data-language="en" lang="en" hidden>
+      <span class="project__icon" aria-hidden="true">🏩</span>
+      <h1 class="project__title">Optimizing hotel bookings through data analytics</h1>
+      <ul class="project__tags"><li>SQL</li><li>Power BI</li></ul>
+      <div class="project__body">
+<h2>1. Introduction</h2>
+<p><strong>Objective:</strong></p>
+<p>A hotel chain wants to implement a <strong>data-driven solution</strong> to better understand booking behaviors, optimize revenue, and improve operational efficiency. Currently, they lack any reporting tools or dashboards to track performance metrics. The goal is to analyze their booking data and design a <strong>scalable relational data model</strong> along with SQL queries and dashboard mockups that enable continuous monitoring of key business KPIs such as occupancy rates, average daily rate (ADR), cancellation trends, and customer segmentation.</p>
+<p><strong>Scope:</strong></p>
+<ul>
+<li>Normalize and model raw booking data for efficient querying.</li>
+<li>Provide SQL scripts to structure and extract insights.</li>
+<li>Propose dashboards that deliver actionable insights for management.</li>
+</ul>
+<p>🔗 Dataset: <a href="https://www.sciencedirect.com/science/article/pii/S2352340918315191">Hotel Booking Demand (ScienceDirect)</a></p>
+<h2>2. Relational data model</h2>
+<p>We received a raw, flat table with detailed booking data. To meet the business need for scalable analytics and reporting, we <strong>normalized the data into multiple interrelated tables</strong>, enabling modular analysis and easier integration with BI tools.</p>
+<p><strong>Tables created and their business role:</strong></p>
+<ul>
+<li><code>BL</code> (Booking &amp; Client Info): Core details about each booking and guest profile.</li>
+<li><code>ML</code> (Meal types): Captures guest meal plans to analyze revenue streams.</li>
+<li><code>DC</code> (Distribution Channels): Tracks how bookings are made (online, travel agents, etc.).</li>
+<li><code>TR</code> (Deposit Types &amp; ADR): Stores pricing and deposit policies for revenue management.</li>
+<li><code>CP</code> (Customer Profile): Loyalty and booking history indicators for marketing segmentation.</li>
+<li><code>NT</code> (Nationality): Guest nationality for demographic insights.</li>
+<li><code>MS</code> (Market Segment): Categorizes bookings into market segments (business, leisure, etc.).</li>
+</ul>
+<p>This structure <strong>supports the business goal of segmented, trend-focused reporting</strong> and future enrichment with additional data sources.</p>
+<a class="project__image" href="assets/projects/reservas-hotel/1.png" target="_blank" style="max-width:678px"><img src="assets/projects/reservas-hotel/1.png" alt="Relational model with the booking tables" width="836" height="823" loading="lazy"></a>
+<h2>3. SQL Model build &amp; Data preparation</h2>
+<p>The SQL code provided is part of the ETL and data preparation phase. It:</p>
+<ul>
+<li>Creates the necessary tables based on normalized schema.</li>
+<li>Establishes primary and foreign keys to maintain referential integrity.</li>
+<li>Loads data from the original flat table into the new tables for modular queries.</li>
+</ul>
+<p>This setup supports <strong>efficient querying and robust BI dashboards</strong> that the hotel chain can rely on for timely decisions.</p>
+<pre tabindex="0"><code>-- Select the schema
+USE hotels;
+
+-- 1. Exploration and structuration
+-- First look to the master data
+SELECT * FROM booking;
+
+-- Add an ID to my master table for establish the relationship bewteen table
+ALTER TABLE Booking
+ADD ID INT AUTO_INCREMENT PRIMARY KEY;
+
+-- Create all the necesary tables
+CREATE TABLE BL (
+    ID INT AUTO_INCREMENT,
+    adr DECIMAL(6,2),
+    adults INT,
+    agent VARCHAR(255),
+    arrival_date_day_of_month INT,
+    arrival_date_month VARCHAR(255),
+    arrival_date_week_number INT,
+    arrival_date_year INT,
+    assigned_room_type VARCHAR(255),
+    babies INT,
+    booking_changes INT,
+    children INT,
+    company VARCHAR(255),
+    country VARCHAR(255),
+    customer_type VARCHAR(255),
+    distribution_channel VARCHAR(255),
+    is_repeated_guest TINYINT,
+    lead_time INT,
+    market_segment VARCHAR(255),
+    meal ENUM('Undefined', 'BB', 'HB', 'FB','SC'),
+    previous_bookings_not_canceled INT,
+    previous_cancellations INT,
+    required_car_parking_spaces INT,
+    reserved_room_type VARCHAR(255),
+    stays_in_weekend_nights INT,
+    stays_in_week_nights INT,
+    total_of_special_requests INT,
+    PRIMARY KEY (ID),
+    booking_id INT,
+    FOREIGN KEY (booking_id) REFERENCES Booking (ID)
+);
+
+CREATE TABLE ML (
+    ID INT AUTO_INCREMENT,
+	meal ENUM('Undefined', 'BB', 'HB', 'FB','SC'),
+    PRIMARY KEY (ID),
+    booking_id INT,
+    FOREIGN KEY (booking_id) REFERENCES Booking (ID)
+);
+
+CREATE TABLE DC (
+    ID INT AUTO_INCREMENT,
+    distribution_channel VARCHAR(255),
+    PRIMARY KEY (ID),
+    booking_id INT,
+    FOREIGN KEY (booking_id) REFERENCES Booking (ID)
+);
+
+CREATE TABLE TR (
+    ID INT AUTO_INCREMENT,
+    adr DECIMAL(6,2),
+    deposit_type ENUM('No Deposit', 'Non Refund', 'Refundable'),
+    PRIMARY KEY (ID),
+    booking_id INT,
+    FOREIGN KEY (booking_id) REFERENCES Booking (ID)
+);
+
+CREATE TABLE CP (
+    ID INT AUTO_INCREMENT,
+    is_repeated_guest TINYINT,
+    previous_bookings_not_canceled INT,
+    previous_cancellations INT,
+    PRIMARY KEY (ID),
+    booking_id INT,
+    FOREIGN KEY (booking_id) REFERENCES Booking (ID)
+);
+
+CREATE TABLE NT (
+    ID INT AUTO_INCREMENT,
+    country VARCHAR(255),
+    PRIMARY KEY (ID),
+    booking_id INT,
+    FOREIGN KEY (booking_id) REFERENCES Booking (ID)
+);
+
+CREATE TABLE MS (
+    ID INT AUTO_INCREMENT,
+    market_segment VARCHAR(255),
+    PRIMARY KEY (ID),
+    booking_id INT,
+    FOREIGN KEY (booking_id) REFERENCES Booking (ID)
+);
+
+-- Insert data into the tables
+
+INSERT INTO BL (adr, adults, agent, arrival_date_day_of_month, arrival_date_month, arrival_date_week_number, arrival_date_year, assigned_room_type, babies, booking_changes, children, company, country, customer_type, distribution_channel, is_repeated_guest, lead_time, market_segment, meal, previous_bookings_not_canceled, previous_cancellations, required_car_parking_spaces, reserved_room_type, stays_in_weekend_nights, stays_in_week_nights, total_of_special_requests, ID)
+SELECT adr, adults, agent, arrival_date_day_of_month, arrival_date_month, arrival_date_week_number, arrival_date_year, assigned_room_type, babies, booking_changes, children, company, country, customer_type, distribution_channel, is_repeated_guest, lead_time, market_segment, meal, previous_bookings_not_canceled, previous_cancellations, required_car_parking_spaces, reserved_room_type, stays_in_weekend_nights, stays_in_week_nights, total_of_special_requests, ID
+FROM Booking;
+
+INSERT INTO ML (meal, booking_id)
+SELECT meal, ID
+FROM Booking;
+
+INSERT INTO DC (distribution_channel, booking_id)
+SELECT distribution_channel, ID
+FROM Booking;
+
+INSERT INTO TR (adr, deposit_type, booking_id)
+SELECT adr, deposit_type, ID
+FROM Booking;
+
+INSERT INTO CP (is_repeated_guest, previous_bookings_not_canceled, previous_cancellations, booking_id)
+SELECT is_repeated_guest, previous_bookings_not_canceled, previous_cancellations, ID
+FROM Booking;
+
+INSERT INTO NT (country, booking_id)
+SELECT country, ID
+FROM Booking;
+
+INSERT INTO MS (market_segment, booking_id)
+SELECT market_segment, ID
+FROM Booking;</code></pre>
+<h2>4. SQL Queries for Business Insights</h2>
+<h4>Total guests by room type</h4>
+<p>This query fetches data that shows the total number of people (both adults and children) booked for each type of room. It combines data from two tables, <code>Booking</code> and <code>BL</code>, based on a common <code>ID</code>. The result is grouped by room type (<code>assigned_room_type</code>), and sorted to show room types with the highest number of total reservations at the top.</p>
+<p><em><strong>Purpose:</strong></em><em> To identify the total number of guests (adults + children) booked for each assigned room type. Useful for understanding room popularity and occupancy trends.</em></p>
+<pre tabindex="0"><code>SELECT BL.assigned_room_type, SUM(Booking.adults + Booking.children) AS TotalReservations
+FROM Booking
+INNER JOIN BL ON booking.ID = BL.ID
+GROUP BY BL.assigned_room_type
+ORDER BY TotalReservations DESC;</code></pre>
+<h4>Average daily rate (ADR) by arrival year</h4>
+<p>This query calculates the average daily rate (ADR) for bookings, grouped by year of arrival (<code>arrival_date_year</code>). The results are ordered by year in ascending order to track pricing trends over time.</p>
+<p><em><strong>Purpose:</strong></em><em> analyze the evolution of the average daily rate per year to monitor pricing changes.</em></p>
+<pre tabindex="0"><code>SELECT arrival_date_year, AVG(ADR) AS AvgADR
+FROM Booking
+GROUP BY Booking.arrival_date_year
+ORDER BY Booking.arrival_date_year ASC;</code></pre>
+<h4>Average daily rate (ADR) with previous year comparison</h4>
+<p>This query calculates the average daily rate (ADR) for each year of arrival (<code>arrival_date_year</code>) and compares it with the previous year's ADR using a window function (<code>LAG</code>). This allows identification of yearly increases or decreases in ADR.</p>
+<p><em><strong>Purpose:</strong></em><em> compare current year ADR with previous year to detect trends or anomalies in pricing.</em></p>
+<pre tabindex="0"><code>SELECT 
+    arrival_date_year,
+    AVG(ADR) AS Avg_ADR,
+    LAG(AVG(ADR), 1) OVER (ORDER BY arrival_date_year) AS Avg_ADR_last_year
+FROM 
+    Booking
+GROUP BY 
+    arrival_date_year
+ORDER BY 
+    arrival_date_year;</code></pre>
+<h4>Top reservation dates by total guests</h4>
+<p>This query retrieves the top dates with the highest total number of guests booked (adults plus children), showing the busiest booking days in the dataset.</p>
+<p><em><strong>Purpose:</strong></em><em> identify peak booking dates to help optimize resource allocation and planning.</em></p>
+<pre tabindex="0"><code>SELECT 
+	reservation_status_date,
+    SUM(Booking.adults + Booking.children) AS TotalReservations
+FROM Booking
+GROUP BY reservation_status_date
+ORDER BY TotalReservations DESC
+LIMIT 10;</code></pre>
+<h2>5. Dashboard</h2>
+<p>We start with a general page with the principal information about our analysis, like the average total nights or the reservations divided by type.  Special attention to the filters above, because is fundamental for our potential client to filter by date and what hotel is it.</p>
+<a class="project__image" href="assets/projects/reservas-hotel/2.png" target="_blank" style="max-width:720px"><img src="assets/projects/reservas-hotel/2.png" alt="Dashboard overview page" width="754" height="420" loading="lazy"></a>
+<p>Following the page we can find this evolution in the number of reservations and cancellations during the reporting period.</p>
+<a class="project__image" href="assets/projects/reservas-hotel/3.png" target="_blank" style="max-width:720px"><img src="assets/projects/reservas-hotel/3.png" alt="Reservations and cancellations over time" width="747" height="269" loading="lazy"></a>
+<p>Finally we add an extra page for the principal KPI for our client, the ADR. We must give the essential information for determinate the importance for the ADR.</p>
+<a class="project__image" href="assets/projects/reservas-hotel/4.png" target="_blank" style="max-width:338px"><img src="assets/projects/reservas-hotel/4.png" alt="Dashboard page for the average daily rate (ADR)" width="796" height="453" loading="lazy"></a>
+<h2>6. Conclusions</h2>
+<p>The dashboard analysis uncovered key patterns in hotel booking behavior and revenue dynamics, providing a foundation for actionable business hypotheses.</p>
+<h4>✅ ADR peaked during summer months</h4>
+<p>The <strong>Average Daily Rate (ADR)</strong> reached its highest values in <strong>July and August</strong>, surpassing <strong>120 €</strong>, while falling below <strong>90 €</strong> in off-season months.</p>
+<blockquote>Possible solution: Adjust pricing dynamically based on seasonal trends to maximize revenue in high-demand months and stimulate demand in the off-season.</blockquote>
+<h4>✅ Transient guests drive higher revenue</h4>
+<p><strong>Transient customers</strong> had the highest ADR at <strong>107.40 €</strong>, clearly outperforming other segments such as Contract or Group bookings.</p>
+<blockquote>Possible solution: Focus marketing efforts on attracting Transient guests and design upselling strategies tailored to this segment.</blockquote>
+<h4>✅ Premium rooms show strong revenue potential</h4>
+<p>Some reserved room types exceeded <strong>170 €</strong> in ADR, while others averaged below <strong>100 €</strong>.</p>
+<blockquote>Possible solution: Promote high-ADR room types through targeted offers or upgrade incentives to boost their booking rate.</blockquote>
+<h4>✅ Online Travel Agencies dominate bookings</h4>
+<p>The <strong>Online TA</strong> segment accounted for over <strong>63% of total reservations</strong>, with more than <strong>120k bookings</strong>.</p>
+<blockquote>Possible solution: Explore direct booking incentives or renegotiate OTA commissions to improve profitability while maintaining visibility.</blockquote>
+<h4>✅ Consistent average stay and low cancellations</h4>
+<p>The average length of stay was <strong>3.43 nights</strong>, showing consistency across months. Cancellations remained low and stable throughout the period.</p>
+<blockquote>Possible solution: Introduce long-stay offers during low seasons to increase occupancy while keeping operational predictability.</blockquote>
+      </div>
+    </article>
+    <div class="project__inner"><a class="project__back" href="projects.html">← <span data-i18n="card.back">Volver a proyectos</span></a></div>
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__text"><span data-i18n="footer.madeBy">Creado por</span> <strong>Mauricio Montilla</strong> · 2026</p>
+        <div class="footer__social">
+          <a href="mailto:mauriciomontillagarcia@gmail.com" class="footer__social-link" aria-label="Email">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          </a>
+          <a href="https://github.com/mauriciomontillagarcia" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/mauricio-montilla-garc%C3%ADa-2953b1206/" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script src="script.js?v=mejoras-7"></script>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+Sistema de base de datos funcional para un modelo de negocio mayorista
+1. Introducción
+a) Objetivo
+Diseñar el modelo de base de datos (diagrama ER y esquema relacional) para un <strong>mayorista de moda</strong> que distribuye a tiendas de todo el mundo. El sistema debe gestionar con eficiencia los pedidos de los clientes, las direcciones de entrega, los descuentos por volumen y las relaciones con los proveedores.
+b) Reglas de negocio
+Cada tienda puede tener <strong>varias direcciones de entrega</strong>.
+Cada tienda tiene un <strong>límite de crédito de 30.000 €</strong>.
+Las tiendas se clasifican en <strong>categorías</strong> según su volumen anual de compras, con un <strong>descuento máximo del 20 %</strong>.
+Una tienda puede hacer varios pedidos. Cada pedido incluye:
+La <strong>tienda que hace el pedido</strong>
+La <strong>dirección de entrega</strong>
+La <strong>fecha y hora</strong>
+Cada pedido contiene varias <strong>líneas de pedido</strong>, que incluyen:
+Identificador y descripción del artículo
+Número de unidades
+Importe
+Marca
+Los artículos los suministran <strong>uno o más proveedores</strong>, identificados por:
+Identificador, nombre y datos de contacto (calle, ciudad, teléfono, correo electrónico, etc.)
+2. Modelo relacional y script SQL
+a) Esquema de planificación
+b) Esquema de MySQL
+c) Script
+3. Copias de seguridad automáticas
+El cliente nos pide poder crear una copia de seguridad de los datos a medida que entran nuevos pedidos. Para ello, podemos usar un método muy sencillo:
+4. Posibles necesidades del negocio
+Mostrar una lista de todas las tiendas que forman parte de la red de distribución de la fábrica. De cada tienda, mostrar su nombre, dirección, descripción de la categoría, nivel de descuento y límite de crédito asignado.
+Obtener los detalles de los pedidos entregados a cada tienda durante el último año. La información debe incluir el número de pedido, la fecha de entrega, la dirección de entrega y el importe total de cada pedido.
+Identificar las entregas realizadas por cada proveedor responsable de los envíos. De cada proveedor, mostrar su nombre, su dirección completa y la lista de artículos suministrados en cada entrega.
+Calcular el total anual de entregas de cada proveedor, indicando el número de artículos entregados en ese periodo.
+Proponer los cambios necesarios en el modelo de datos y en la base de datos para clasificar a los proveedores en categorías, de forma similar a como se clasifican ahora las tiendas.
+Añadir nuevos atributos a la tabla de artículos para diferenciar los productos que la fábrica compra a terceros y distribuye como marca blanca.
+Ampliar la información guardada sobre los proveedores con datos de las zonas geográficas que cubren (países y regiones). Definir los cambios necesarios, tanto a nivel físico como lógico, para admitir esta ampliación.

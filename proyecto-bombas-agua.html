@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Modelo para predecir el estado de las bombas de agua en zonas rurales de Tanzania y priorizar su mantenimiento." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mauricio Montilla" />
+  <meta property="og:title" content="Predicción del funcionamiento de bombas de agua para optimizar el mantenimiento rural" />
+  <meta property="og:description" content="Modelo para predecir el estado de las bombas de agua en zonas rurales de Tanzania y priorizar su mantenimiento." />
+  <meta property="og:url" content="https://mauriciomontillagarcia.github.io/Personal-Web/proyecto-bombas-agua.html" />
+  <meta property="og:image" content="https://mauriciomontillagarcia.github.io/Personal-Web/assets/compartir.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="author" content="Mauricio Montilla" />
+  <title>Predicción del funcionamiento de bombas de agua para optimizar el mantenimiento rural — Mauricio Montilla</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+  <!-- Site styles -->
+  <link rel="stylesheet" href="style.css?v=mejoras-7" />
+  <link rel="icon" type="image/png" href="personalweblogo.png?v=2" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner container">
+
+      <!-- Logo / Name -->
+      <a href="index.html" class="navbar__logo">
+        <img class="navbar__brand-image" src="personalweblogo.png?v=2" alt="Mauricio Montilla" width="72" height="34" />
+        <span class="navbar__name">Mauricio Montilla</span>
+      </a>
+
+      <!-- Desktop nav links -->
+      <nav class="navbar__links" aria-label="Navegación principal" data-i18n-aria="nav.main">
+        <a href="index.html"    class="navbar__link" data-i18n="nav.about">Inicio</a>
+        <a href="projects.html" class="navbar__link navbar__link--active" data-i18n="nav.projects">Proyectos de datos</a>
+        <a href="apps.html"     class="navbar__link" data-i18n="nav.apps">Apps</a>
+        <a href="blog.html"     class="navbar__link" data-i18n="nav.blog">Recursos</a>
+      </nav>
+
+      <!-- Right controls -->
+      <div class="navbar__controls">
+        <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+          <span id="langLabel">Cambiar a español</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menú" data-i18n-aria="nav.menu" aria-expanded="false">
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+      </div>
+
+    </div><!-- /.navbar__inner -->
+
+    <!-- Mobile menu overlay -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav class="mobile-menu__links" aria-label="Navegación móvil" data-i18n-aria="nav.mobile">
+        <a href="index.html"    class="mobile-menu__link" data-i18n="nav.about">Inicio</a>
+        <a href="projects.html" class="mobile-menu__link" data-i18n="nav.projects">Proyectos de datos</a>
+        <a href="apps.html"     class="mobile-menu__link" data-i18n="nav.apps">Apps</a>
+        <a href="blog.html"     class="mobile-menu__link" data-i18n="nav.blog">Recursos</a>
+        <button class="lang-toggle lang-toggle--mobile" id="langToggleMobile" aria-label="Toggle language">
+          <span id="langLabelMobile">Cambiar a español</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Generado con herramientas/notion_a_html.py a partir de la página de Notion -->
+  <main class="project">
+    <img class="project__cover" src="assets/projects/water-pump.jpg" alt="" />
+    <article class="project__inner" data-language="es" lang="es">
+      <span class="project__icon" aria-hidden="true">💦</span>
+      <h1 class="project__title">Predicción del funcionamiento de bombas de agua para optimizar el mantenimiento rural</h1>
+      <ul class="project__tags"><li>machine learning</li><li>python</li></ul>
+      <div class="project__body">
+<h2>1. Objetivo y alcance del proyecto</h2>
+<p>El acceso al agua potable es un problema crítico en muchas regiones. En las zonas rurales de Tanzania, garantizar que las bombas de agua funcionen es vital para el bienestar de la comunidad. El objetivo de este proyecto es construir un <strong>modelo de clasificación multiclase</strong> capaz de predecir el estado operativo de las bombas a partir de sus características físicas, geográficas y operativas.</p>
+<p>La finalidad es ayudar a los equipos de mantenimiento a <strong>priorizar las intervenciones</strong>, para planificar mejor los recursos y mejorar el acceso al agua. El modelo clasifica las bombas en:</p>
+<ul>
+<li><strong>Funcional</strong></li>
+<li><strong>Funcional, pero necesita reparación</strong></li>
+<li><strong>No funcional</strong></li>
+</ul>
+<p>El proyecto se desarrolló dentro de una competición organizada por DrivenData:</p>
+<a class="project__repo" href="https://www.drivendata.org/competitions/7/pump-it-up-data-mining-the-water-table/page/25/" target="_blank" rel="noopener noreferrer"><strong>Pump it Up: Data Mining the Water Table</strong><span>drivendata.org</span></a>
+<h2>2. Datos disponibles</h2>
+<p>El conjunto de datos contiene más de <strong>59.000 registros</strong> de puntos de agua, con información muy completa en varias dimensiones:</p>
+<ul>
+<li><strong>Geográfica</strong>: <code>latitude</code>, <code>longitude</code>, <code>region</code>, <code>district_code</code></li>
+<li><strong>Física</strong>: <code>extraction_type</code>, <code>construction_year</code>, <code>installer</code>, <code>funder</code></li>
+<li><strong>Operativa</strong>: <code>management</code>, <code>payment_type</code>, <code>quantity</code>, <code>water_quality</code></li>
+<li><strong>Demográfica</strong>: <code>population</code> en torno a la zona de la bomba</li>
+</ul>
+<p>La variable objetivo es <code>status_group</code>, con tres clases que representan el estado actual de la bomba.</p>
+<h2>3. Metodología</h2>
+<h4>1) Recogida e integración de datos</h4>
+<ul>
+<li>Importación de los datos desde los archivos CSV proporcionados por DrivenData.</li>
+<li>Unión de los conjuntos de variables y etiquetas mediante el identificador único <code>id</code>.</li>
+<li>Comprobación de la integridad y la coherencia de los registros.</li>
+</ul>
+<h4>2) Limpieza y preprocesamiento de datos</h4>
+<ul>
+<li>Los valores ausentes se rellenaron con <code>'unknown'</code> en los campos categóricos y con 0 en algunos numéricos.<p>Aunque es eficaz, este enfoque podría mejorarse en futuras versiones imputando la media o la mediana, o con técnicas predictivas.</p>
+</li>
+<li>Todas las variables categóricas se codificaron con <code>LabelEncoder</code> por sencillez, aunque puede valorarse <code>OneHotEncoding</code> para modelos lineales o para facilitar la interpretación.</li>
+<li>Los valores atípicos se analizaron visualmente; la variable <code>population</code> presentaba valores extremos que se recortaron para reducir la asimetría.</li>
+<li>Los campos relacionados con fechas, como <code>construction_year</code>, se conservaron, pero se trataron con cuidado por la gran cantidad de datos no válidos o ausentes.</li>
+</ul>
+<h4>3) Análisis exploratorio de datos (EDA)</h4>
+<ul>
+<li>Se detectó un <strong>fuerte desequilibrio entre clases</strong>: la mayoría de las bombas funcionan y hay muchas menos en las categorías «necesita reparación» y «no funcional».</li>
+<li>Principales patrones encontrados:<ul>
+<li>Las <strong>bombas más antiguas</strong> y las instaladas por financiadores no registrados tienen más probabilidad de fallar.</li>
+<li>Las entidades gestoras como «otra» o «desconocida» se asocian a peores resultados.</li>
+<li>Los métodos de extracción por gravedad o con bomba manual presentan más fallos que los sistemas mecanizados.</li>
+</ul>
+</li>
+<li>Se representaron distribuciones, correlaciones y proporciones de las variables categóricas para identificar los predictores que merecía la pena conservar.</li>
+</ul>
+<h4>4) Modelado predictivo</h4>
+<ul>
+<li>La tarea se definió como un <strong>problema de clasificación multiclase</strong> (<code>functional</code>, <code>non functional</code>, <code>needs repair</code>).</li>
+<li>Entrenamiento y comparación de los siguientes modelos:<ul>
+<li><strong>Random Forest</strong>: buen punto de partida, con una exactitud equilibrada.</li>
+<li><strong>XGBoost</strong>: mejor rendimiento gracias a un mejor tratamiento del desequilibrio entre clases.</li>
+<li><strong>CatBoost</strong>: obtuvo la mejor exactitud global y necesitó menos preprocesamiento, al admitir de forma nativa variables categóricas.</li>
+</ul>
+</li>
+<li>Se aplicó <strong>GridSearchCV</strong> para ajustar los hiperparámetros y se usaron divisiones estratificadas de entrenamiento y prueba para que todas las clases estuvieran representadas en ambos conjuntos.</li>
+</ul>
+<h4>5) Evaluación del modelo</h4>
+<ul>
+<li>Los modelos se evaluaron mediante:<ul>
+<li><strong>Exactitud</strong>: rendimiento general del modelo.</li>
+<li><strong>F1-score</strong> por clase: especialmente útil por el desequilibrio entre clases.</li>
+<li><strong>Matriz de confusión</strong>: para visualizar los errores de clasificación en todas las categorías.</li>
+</ul>
+</li>
+<li>El modelo con mejor rendimiento (CatBoost) alcanzó una exactitud cercana al <strong>82 %</strong>, con un buen equilibrio entre todas las clases.</li>
+<li>Se exploró la importancia de las variables con el método integrado de CatBoost y se representaron las que más contribuyen a la predicción.</li>
+</ul>
+<blockquote>Posible solución: visualizar las variables más influyentes puede ayudar a los expertos a orientar mejor las tareas de mantenimiento.</blockquote>
+<h4>6) Recomendaciones y aplicación práctica</h4>
+<ul>
+<li>Se generó una predicción del estado de cada bomba del conjunto de prueba.</li>
+<li>Se propuso inspeccionar primero las bombas cuyo estado previsto fuera <strong>«necesita reparación»</strong> o <strong>«no funcional»</strong>.</li>
+<li>Se sugirió integrar el modelo en un panel sencillo o en un mapa GIS para ayudar a los equipos de campo a <strong>priorizar por zonas</strong>.</li>
+</ul>
+<blockquote>Posible solución: exportar las puntuaciones de riesgo o los estados del modelo a una plataforma interactiva que puedan usar los planificadores o los técnicos sobre el terreno.</blockquote>
+<h2>4. Conclusiones</h2>
+<p>El modelo predictivo de este proyecto permite mejorar de forma significativa el mantenimiento de las infraestructuras de agua, al identificar el estado de las bombas antes de inspeccionarlas sobre el terreno.</p>
+<h4>✅ CatBoost como modelo óptimo</h4>
+<p>Entre los algoritmos probados, <strong>CatBoost obtuvo la mayor exactitud (~82 %)</strong>, con un rendimiento equilibrado en todas las clases. Trabajó de forma nativa con variables categóricas y apenas necesitó preprocesamiento, lo que lo hace adecuado para aplicarlo en casos reales.</p>
+<blockquote>Posible solución: desplegar CatBoost en entornos de producción en los que se prefiera transformar poco los datos y hagan falta predicciones en tiempo real.</blockquote>
+<h4>✅ Variables clave en el estado de las bombas</h4>
+<p>Las variables más influyentes en la predicción del estado de las bombas fueron:</p>
+<ul>
+<li><code>construction_year</code>: las bombas más antiguas tenían mayor probabilidad de fallo.</li>
+<li><code>extraction_type</code>: los métodos tradicionales, como las bombas manuales, presentaron más fallos.</li>
+<li><code>population</code>: las bombas que abastecen a poblaciones muy grandes o muy pequeñas mostraron patrones propios.</li>
+<li><code>funder</code> e <code>installer</code>: los nombres incoherentes y la falta de estandarización pueden afectar a la fiabilidad de las bombas.</li>
+</ul>
+<blockquote>Posible solución: recomendar auditorías periódicas de los tipos de bomba y los financiadores con altas tasas de fallo, y promover una documentación estandarizada.</blockquote>
+<h4>✅ La gestión del desequilibrio mejoró la predicción de las clases minoritarias</h4>
+<p>La distribución de clases estaba muy desequilibrada, con la mayoría de las bombas etiquetadas como «funcionales». Esto dificultaba predecir los estados «necesita reparación» y «no funcional». Las divisiones estratificadas y el ajuste de los parámetros del modelo ayudaron a mitigar el problema.</p>
+<blockquote>Posible solución: vigilar de forma continua el equilibrio entre clases en futuras recogidas de datos y valorar reentrenar el modelo periódicamente con etiquetas de campo actualizadas.</blockquote>
+<h4>✅ Impacto operativo y aplicación sobre el terreno</h4>
+<p>El modelo puede predecir el estado de las bombas con los datos existentes, lo que permite actuar antes de que se averíen. Esto facilita:</p>
+<ul>
+<li><strong>Una asignación más inteligente de los equipos de reparación</strong></li>
+<li><strong>Una identificación más rápida de las zonas de alto riesgo</strong></li>
+<li><strong>Menos tiempo sin servicio para las comunidades que dependen del agua potable</strong></li>
+</ul>
+<blockquote>Posible solución: crear una herramienta interactiva (por ejemplo, un panel GIS) que destaque las bombas de alto riesgo por ubicación y prioridad, para que el modelo sirva tanto a técnicos como a responsables.</blockquote>
+<h4>✅ Recomendaciones de futuro</h4>
+<ul>
+<li>Incluir <strong>datos temporales</strong>, como la frecuencia de mantenimiento o el historial de reparaciones, para mejorar la precisión de las predicciones.</li>
+<li>Realizar un <strong>análisis de clústeres</strong> para detectar patrones regionales o fallos similares.</li>
+<li>Implantar un <strong>sistema de seguimiento</strong> para reentrenar y validar el modelo a medida que haya datos nuevos.</li>
+</ul>
+<h2>5. Anexos</h2>
+<p>Todo el código fuente, los conjuntos de datos y los notebooks con las visualizaciones y el modelado están disponibles en GitHub:</p>
+<p>📁 Repositorio completo 👉</p>
+<a class="project__repo" href="https://github.com/mauriciomontillagarcia/Water-Pump-Functionality-Prediction" target="_blank" rel="noopener noreferrer"><strong>Water-Pump-Functionality-Prediction</strong><span>mauriciomontillagarcia · GitHub</span></a>
+<p>El repositorio incluye:</p>
+<ul>
+<li>Scripts de limpieza y preprocesamiento.</li>
+<li>Análisis exploratorio de datos (EDA) con visualizaciones.</li>
+<li>Comparación de modelos de clasificación.</li>
+<li>Explicación de las métricas y conclusiones de negocio.</li>
+</ul>
+      </div>
+    </article>
+    <article class="project__inner" data-language="en" lang="en" hidden>
+      <span class="project__icon" aria-hidden="true">💦</span>
+      <h1 class="project__title">Predicting water pump functionality to optimize rural maintenance efforts</h1>
+      <ul class="project__tags"><li>machine learning</li><li>python</li></ul>
+      <div class="project__body">
+<h2>1. Project objective and scope</h2>
+<p>Access to clean water is a critical issue in many regions. In rural Tanzania, ensuring the functionality of water pumps is vital for community well-being. This project aims to build a <strong>multiclass classification model</strong> capable of predicting the operational status of water pumps based on physical, geographic, and operational attributes.</p>
+<p>The goal is to support maintenance teams by <strong>prioritizing interventions</strong>, allowing for better resource planning and improved water access. The model categorizes pumps as:</p>
+<ul>
+<li><strong>Functional</strong></li>
+<li><strong>Functional but needs repair</strong></li>
+<li><strong>Non-functional</strong></li>
+</ul>
+<p>The project was developed as part of a competition organized by DrivenData:</p>
+<a class="project__repo" href="https://www.drivendata.org/competitions/7/pump-it-up-data-mining-the-water-table/page/25/" target="_blank" rel="noopener noreferrer"><strong>Pump it Up: Data Mining the Water Table</strong><span>drivendata.org</span></a>
+<h2>2. Available data</h2>
+<p>The dataset contains over <strong>59,000 records</strong> of water points, with rich information across multiple dimensions:</p>
+<ul>
+<li><strong>Geographic</strong>: <code>latitude</code>, <code>longitude</code>, <code>region</code>, <code>district_code</code></li>
+<li><strong>Physical</strong>: <code>extraction_type</code>, <code>construction_year</code>, <code>installer</code>, <code>funder</code></li>
+<li><strong>Operational</strong>: <code>management</code>, <code>payment_type</code>, <code>quantity</code>, <code>water_quality</code></li>
+<li><strong>Demographic</strong>: <code>population</code> around the pump area</li>
+</ul>
+<p>The target variable is <code>status_group</code>, with three classes representing the pump's current condition.</p>
+<h2>3. Methodology</h2>
+<h4>1) Data collection and integration</h4>
+<ul>
+<li>Imported data from CSV files provided by DrivenData.</li>
+<li>Merged feature and label datasets using the unique <code>id</code>.</li>
+<li>Verified integrity and consistency across records.</li>
+</ul>
+<h4>2) Data cleaning and preprocessing</h4>
+<ul>
+<li>Missing values were filled with <code>'unknown'</code> in categorical fields and 0 in selected numericals.<p>Although effective, this approach may be improved by using mean/median imputation or predictive techniques in future iterations.</p>
+</li>
+<li>All categorical variables were encoded using <code>LabelEncoder</code> for simplicity, though <code>OneHotEncoding</code> may be considered for linear models or interpretability.</li>
+<li>Outliers were visually analyzed; the variable <code>population</code> showed extreme values that were clipped to reduce skewness.</li>
+<li>Date-related fields such as <code>construction_year</code> were preserved but treated carefully due to high numbers of invalid or missing entries.</li>
+</ul>
+<h4>3) Exploratory data analysis (EDA)</h4>
+<ul>
+<li>Detected <strong>strong class imbalance</strong>: most pumps are functional, with far fewer in the “needs repair” and “non-functional” categories.</li>
+<li>Key patterns found:<ul>
+<li><strong>Older pumps</strong> and those installed by unregistered funders are more likely to fail.</li>
+<li>Management entities such as "other" or "unknown" correlate with poor outcomes.</li>
+<li>Extraction methods like gravity-fed or hand pumps show more failures compared to mechanized systems.</li>
+</ul>
+</li>
+<li>Plotted distributions, correlations, and proportions across categorical variables to identify predictors worth keeping.</li>
+</ul>
+<h4>4) Predictive modeling</h4>
+<ul>
+<li>Defined the task as a <strong>multiclass classification problem</strong> (<code>functional</code>, <code>non functional</code>, <code>needs repair</code>).</li>
+<li>Trained and compared the following models:<ul>
+<li><strong>Random Forest</strong>: Strong baseline with balanced accuracy.</li>
+<li><strong>XGBoost</strong>: Improved performance with better handling of class imbalance.</li>
+<li><strong>CatBoost</strong>: Showed the best overall accuracy and reduced preprocessing needs due to native support for categorical features.</li>
+</ul>
+</li>
+<li>Applied <strong>GridSearchCV</strong> for hyperparameter tuning and used stratified train-test splits to ensure class representation in both sets.</li>
+</ul>
+<h4>5) Model evaluation</h4>
+<ul>
+<li>Evaluated models using:<ul>
+<li><strong>Accuracy</strong>: general model performance.</li>
+<li><strong>F1-score</strong> per class: especially useful due to class imbalance.</li>
+<li><strong>Confusion matrix</strong>: to visualize misclassifications across all categories.</li>
+</ul>
+</li>
+<li>Best performing model (CatBoost) reached an accuracy close to <strong>82%</strong>, with good balance across all classes.</li>
+<li>Explored feature importance using CatBoost’s built-in method and plotted top variables contributing to prediction.</li>
+</ul>
+<blockquote>Possible solution: Visualizing the most influential features can help guide domain experts in targeting maintenance operations more effectively.</blockquote>
+<h4>6) Recommendations and practical application</h4>
+<ul>
+<li>Generated a predicted status for each pump in the test set.</li>
+<li>Proposed prioritizing pumps with predicted statuses of <strong>“needs repair”</strong> or <strong>“non functional”</strong> for early inspection.</li>
+<li>Suggested integrating the model into a simple dashboard or GIS map to assist field teams with <strong>geographic prioritization</strong>.</li>
+</ul>
+<blockquote>Possible solution: Export risk scores or statuses from the model to an interactive platform for use by planners or technicians on the ground.</blockquote>
+<h2>4. Conclusions</h2>
+<p>The predictive model built in this project enables meaningful improvements in water infrastructure maintenance by identifying the operational status of water pumps before field inspection.</p>
+<h4>✅ CatBoost as the optimal model</h4>
+<p>Among the tested algorithms, <strong>CatBoost delivered the highest accuracy (~82%)</strong>, with balanced performance across all classes. It handled categorical variables natively and required minimal preprocessing, making it suitable for real-world implementation.</p>
+<blockquote>Possible solution: Deploy CatBoost in production environments where minimal transformation is preferred and real-time inference is needed.</blockquote>
+<h4>✅ Key variables influencing pump status</h4>
+<p>The most influential features in predicting pump condition included:</p>
+<ul>
+<li><code>construction_year</code>: older pumps had a higher failure probability.</li>
+<li><code>extraction_type</code>: traditional methods like hand pumps showed more failures.</li>
+<li><code>population</code>: pumps serving very large or very small populations had distinct behavior patterns.</li>
+<li><code>funder</code> and <code>installer</code>: inconsistent naming and lack of standardization may impact pump reliability.</li>
+</ul>
+<blockquote>Possible solution: Recommend regular audits on pump types and funders showing high failure rates; promote standardized documentation practices.</blockquote>
+<h4>✅ Class imbalance management improved minority prediction</h4>
+<p>The class distribution was highly imbalanced, with the majority of pumps labeled as "functional". This posed a challenge in predicting "needs repair" and "non functional" statuses. Using stratified splits and tuning model parameters helped mitigate this issue.</p>
+<blockquote>Possible solution: Continuously monitor class balance in future data collection and consider re-training the model periodically with updated field labels.</blockquote>
+<h4>✅ Operational impact and field application</h4>
+<p>The model can predict pump status using existing data, allowing proactive action before breakdowns occur. This supports:</p>
+<ul>
+<li><strong>Smarter allocation of repair teams</strong></li>
+<li><strong>Faster identification of high-risk zones</strong></li>
+<li><strong>Reduced downtime for communities relying on clean water</strong></li>
+</ul>
+<blockquote>Possible solution: Create an interactive tool (e.g. GIS dashboard) that highlights high-risk pumps by location and priority, making the model usable for technicians and managers alike.</blockquote>
+<h4>✅ Future recommendations</h4>
+<ul>
+<li>Include <strong>temporal data</strong> such as maintenance frequency or repair history to improve prediction accuracy.</li>
+<li>Perform <strong>clustering analysis</strong> to detect regional patterns or similar failure behaviors.</li>
+<li>Implement a <strong>monitoring system</strong> to retrain and validate the model as new data becomes available.</li>
+</ul>
+<h2>5. Appendices</h2>
+<p>All source code, datasets, and notebooks with visualizations and modeling are available on GitHub:</p>
+<p>📁 Complete repository 👉</p>
+<a class="project__repo" href="https://github.com/mauriciomontillagarcia/Water-Pump-Functionality-Prediction" target="_blank" rel="noopener noreferrer"><strong>Water-Pump-Functionality-Prediction</strong><span>mauriciomontillagarcia · GitHub</span></a>
+<p>The repository includes:</p>
+<ul>
+<li>Cleaning and preprocessing scripts.</li>
+<li>Exploratory data analysis (EDA) with visualizations.</li>
+<li>Classification model comparisons.</li>
+<li>Explanation of metrics and business conclusions.</li>
+</ul>
+      </div>
+    </article>
+    <div class="project__inner"><a class="project__back" href="projects.html">← <span data-i18n="card.back">Volver a proyectos</span></a></div>
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__text"><span data-i18n="footer.madeBy">Creado por</span> <strong>Mauricio Montilla</strong> · 2026</p>
+        <div class="footer__social">
+          <a href="mailto:mauriciomontillagarcia@gmail.com" class="footer__social-link" aria-label="Email">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          </a>
+          <a href="https://github.com/mauriciomontillagarcia" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/mauricio-montilla-garc%C3%ADa-2953b1206/" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script src="script.js?v=mejoras-7"></script>
+
+</body>
+</html>

@@ -208,11 +208,10 @@ const PROJECTS = [
       es: 'Modelo analítico para predecir qué clientes tienen mayor probabilidad de darse de baja en una operadora, permitiendo accionar estrategias de retención de forma proactiva.',
     },
     tags: ['Python', 'scikit-learn', 'pandas'],
-    page: 'proyecto-churn-telecom.html', // ya vive en la web, no en Notion
+    page: 'proyecto-churn-telecom.html',
     links: {
       demo:   null,
       github: 'https://github.com/mauriciomontillagarcia/Churn-Prediction-Telecom-Company',
-      notion: null,
     },
   },
   {
@@ -228,10 +227,10 @@ const PROJECTS = [
       es: 'Comparación de múltiples modelos de ML para predecir métodos de transporte, con foco en sostenibilidad y eficiencia para decisiones de movilidad urbana más inteligentes.',
     },
     tags: ['Python', 'scikit-learn'],
+    page: 'proyecto-transporte.html',
     links: {
       demo:   null,
       github: 'https://github.com/mauriciomontillagarcia/ML-Model-Comparison-Transport-Method',
-      notion: 'https://www.notion.so/Predicting-transport-mode-choice-to-support-mobility-policy-and-planning-bdda2b67236e4586a27b143ac89e2104',
     },
   },
   {
@@ -247,10 +246,10 @@ const PROJECTS = [
       es: 'Modelo de ML para predecir con precisión el estado operativo de bombas de agua, apoyando la optimización de recursos y el mantenimiento proactivo para reducir costes.',
     },
     tags: ['Python', 'scikit-learn', 'pandas'],
+    page: 'proyecto-bombas-agua.html',
     links: {
       demo:   null,
       github: 'https://github.com/mauriciomontillagarcia/Water-Pump-Functionality-Prediction',
-      notion: 'https://www.notion.so/Predicting-water-pump-functionality-to-optimize-rural-maintenance-efforts-6a13977b4653407fae8cd52b0127abca',
     },
   },
   {
@@ -266,10 +265,10 @@ const PROJECTS = [
       es: 'Análisis exploratorio y modelado predictivo para optimizar las reservas hoteleras, identificando los factores clave que afectan las cancelaciones y la ocupación.',
     },
     tags: ['Python', 'pandas', 'SQL'],
+    page: 'proyecto-reservas-hotel.html',
     links: {
       demo:   null,
       github: null,
-      notion: 'https://www.notion.so/Optimizing-hotel-bookings-through-data-analytics-124b2334db64475899a02e3b45d80929',
     },
   },
   {
@@ -285,10 +284,10 @@ const PROJECTS = [
       es: 'Diseño de base de datos relacional para la gestión de recursos hospitalarios, incluyendo pacientes, planificación de personal y equipamiento médico.',
     },
     tags: ['SQL'],
+    page: 'proyecto-hospital.html',
     links: {
       demo:   null,
       github: null,
-      notion: 'https://www.notion.so/Hospital-resource-management-database-design-ef92f0ca3120451baf999657d4261370',
     },
   },
   {
@@ -304,10 +303,10 @@ const PROJECTS = [
       es: 'Diseño e implementación de un sistema de base de datos relacional para un negocio mayorista, cubriendo inventario, pedidos, proveedores y clientes.',
     },
     tags: ['SQL'],
+    page: 'proyecto-mayorista.html',
     links: {
       demo:   null,
       github: null,
-      notion: 'https://www.notion.so/Functional-database-system-for-a-wholesale-business-model-1474f66379a945b7994f4779604b0cc7',
     },
   },
 ];
@@ -319,9 +318,9 @@ function renderProjects() {
 
   grid.innerHTML = PROJECTS.map((project) => {
     // Con `page` se abre dentro de la web; si no, en Notion o GitHub en otra pestaña.
-    const url = project.page || project.links.notion || project.links.github;
+    const url = project.page || project.links.github;
     const target = project.page ? '' : ' target="_blank" rel="noopener noreferrer"';
-    const label = project.page ? t('card.read') : project.links.notion ? 'Notion' : t('card.github');
+    const label = project.page ? t('card.read') : t('card.github');
     return `
     <article class="card">
       <a href="${url}"${target} class="card__cover" aria-hidden="true" tabindex="-1">

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Diseño e implementación en MySQL de una base de datos para gestionar los recursos de una red de hospitales." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mauricio Montilla" />
+  <meta property="og:title" content="Diseño de una base de datos para la gestión de recursos hospitalarios" />
+  <meta property="og:description" content="Diseño e implementación en MySQL de una base de datos para gestionar los recursos de una red de hospitales." />
+  <meta property="og:url" content="https://mauriciomontillagarcia.github.io/Personal-Web/proyecto-hospital.html" />
+  <meta property="og:image" content="https://mauriciomontillagarcia.github.io/Personal-Web/assets/compartir.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="author" content="Mauricio Montilla" />
+  <title>Diseño de una base de datos para la gestión de recursos hospitalarios — Mauricio Montilla</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+  <!-- Site styles -->
+  <link rel="stylesheet" href="style.css?v=mejoras-7" />
+  <link rel="icon" type="image/png" href="personalweblogo.png?v=2" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner container">
+
+      <!-- Logo / Name -->
+      <a href="index.html" class="navbar__logo">
+        <img class="navbar__brand-image" src="personalweblogo.png?v=2" alt="Mauricio Montilla" width="72" height="34" />
+        <span class="navbar__name">Mauricio Montilla</span>
+      </a>
+
+      <!-- Desktop nav links -->
+      <nav class="navbar__links" aria-label="Navegación principal" data-i18n-aria="nav.main">
+        <a href="index.html"    class="navbar__link" data-i18n="nav.about">Inicio</a>
+        <a href="projects.html" class="navbar__link navbar__link--active" data-i18n="nav.projects">Proyectos de datos</a>
+        <a href="apps.html"     class="navbar__link" data-i18n="nav.apps">Apps</a>
+        <a href="blog.html"     class="navbar__link" data-i18n="nav.blog">Recursos</a>
+      </nav>
+
+      <!-- Right controls -->
+      <div class="navbar__controls">
+        <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+          <span id="langLabel">Cambiar a español</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menú" data-i18n-aria="nav.menu" aria-expanded="false">
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+      </div>
+
+    </div><!-- /.navbar__inner -->
+
+    <!-- Mobile menu overlay -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav class="mobile-menu__links" aria-label="Navegación móvil" data-i18n-aria="nav.mobile">
+        <a href="index.html"    class="mobile-menu__link" data-i18n="nav.about">Inicio</a>
+        <a href="projects.html" class="mobile-menu__link" data-i18n="nav.projects">Proyectos de datos</a>
+        <a href="apps.html"     class="mobile-menu__link" data-i18n="nav.apps">Apps</a>
+        <a href="blog.html"     class="mobile-menu__link" data-i18n="nav.blog">Recursos</a>
+        <button class="lang-toggle lang-toggle--mobile" id="langToggleMobile" aria-label="Toggle language">
+          <span id="langLabelMobile">Cambiar a español</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Generado con herramientas/notion_a_html.py a partir de la página de Notion -->
+  <main class="project">
+    <img class="project__cover" src="assets/projects/hospital-database.jpg" alt="" />
+    <article class="project__inner" data-language="es" lang="es">
+      <span class="project__icon" aria-hidden="true">🏥</span>
+      <h1 class="project__title">Diseño de una base de datos para la gestión de recursos hospitalarios</h1>
+      <ul class="project__tags"><li>SQL</li></ul>
+      <div class="project__body">
+<h2>1. Introducción</h2>
+<p>Una red de hospitales solicitó el diseño y la implementación de un <strong>sistema de base de datos relacional</strong> para mejorar la gestión interna de sus operaciones médicas. El sistema debe dar soporte a procesos clave como la <strong>asignación de personal</strong>, el <strong>control de camas disponibles</strong>, la <strong>distribución de pacientes</strong> y la <strong>planificación de turnos</strong>. El objetivo es entregar un <strong>modelo de base de datos funcional y físico</strong> que garantice la <strong>integridad de los datos</strong>, la <strong>trazabilidad</strong> y la <strong>escalabilidad</strong>.</p>
+<p>El alcance del proyecto incluye:</p>
+<ul>
+<li>Diseñar el <strong>diagrama entidad-relación (E-R)</strong> a partir de las reglas de negocio definidas.</li>
+<li>Convertir el modelo en un <strong>esquema relacional</strong>.</li>
+<li><strong>Implementar la base de datos en MySQL</strong>, con datos de prueba para validarla.</li>
+<li>Escribir <strong>consultas SQL</strong> que respondan a las necesidades operativas y de análisis más habituales.</li>
+</ul>
+<h2>2. Reglas de negocio</h2>
+<p>El diseño de la base de datos se basa en las siguientes reglas de negocio:</p>
+<ul>
+<li>Cada <strong>hospital</strong> consta de una o más <strong>salas especializadas</strong> (o unidades).</li>
+<li>El <strong>personal del hospital</strong> incluye <strong>enfermeros</strong> y <strong>personal interno</strong> (no médico), que trabajan en tres turnos diarios: <strong>mañana (M)</strong>, <strong>tarde (T)</strong> y <strong>noche (N)</strong>.</li>
+<li>Cada hospital tiene un <strong>número máximo de camas</strong> y cada sala tiene un número concreto de <strong>camas asignadas</strong>.</li>
+<li>Cada <strong>médico</strong> está asignado a <strong>un solo hospital</strong>; los médicos <strong>no pueden</strong> compartirse entre hospitales.</li>
+<li>El atributo <strong>salario</strong> del personal guarda el <strong>salario bruto anual</strong>.</li>
+<li>Cada <strong>paciente</strong> está asignado a una <strong>sala</strong> concreta y a una <strong>cama</strong> dentro de ella.</li>
+</ul>
+<h2>3. Modelo entidad-relación (E-R)</h2>
+<p>Para trasladar los requisitos del negocio a la estructura de una base de datos, primero diseñamos un <strong>diagrama entidad-relación (E-R)</strong>. Este modelo recoge las entidades principales del sistema hospitalario y las relaciones entre ellas.</p>
+<p>El diagrama se dividió en dos etapas:</p>
+<h4>a) Diseño E-R inicial</h4>
+<p>El modelo conceptual inicial define las entidades principales:</p>
+<ul>
+<li><strong>Hospital</strong>: contiene atributos como el nombre, la dirección, el teléfono y el número máximo de camas.</li>
+<li><strong>Sala</strong>: pertenece a un hospital concreto e incluye su número de camas.</li>
+<li><strong>Doctor</strong>: asignado a un único hospital y con una especialidad médica.</li>
+<li><strong>Plantilla</strong>: incluye a los enfermeros y al personal interno, con los atributos de función, turno y salario.</li>
+<li><strong>Enfermo</strong>: incluye los datos demográficos del paciente y su número de la Seguridad Social.</li>
+<li><strong>Ocupación</strong>: registra qué cama tiene asignada cada paciente en una sala y un hospital concretos.</li>
+</ul>
+<p>Las relaciones imponen restricciones clave, como:</p>
+<ul>
+<li>Una <strong>sala</strong> debe pertenecer a un hospital.</li>
+<li>Un <strong>médico</strong> no puede estar asociado a más de un hospital.</li>
+<li>Una <strong>asignación de cama</strong> vincula a los pacientes con salas y hospitales concretos.</li>
+<li>Los <strong>miembros de la plantilla</strong> están asociados a la sala y al hospital en los que trabajan.</li>
+</ul>
+<a class="project__image" href="assets/projects/hospital/1.png" target="_blank" style="max-width:650px"><img src="assets/projects/hospital/1.png" alt="Diagrama entidad-relación inicial" width="1168" height="494" loading="lazy"></a>
+<h4>b) Modelo lógico</h4>
+<p>El segundo diagrama representa el diseño lógico adaptado a <strong>las restricciones y la sintaxis de MySQL</strong>, con las claves, los tipos de datos y las relaciones definidos de forma explícita para su implementación.</p>
+<a class="project__image" href="assets/projects/hospital/2.png" target="_blank" style="max-width:650px"><img src="assets/projects/hospital/2.png" alt="Modelo lógico adaptado a MySQL" width="805" height="531" loading="lazy"></a>
+<h2>3. Implementación en SQL</h2>
+<p>A partir del modelo lógico, la base de datos se implementó en <strong>MySQL</strong>. El proceso incluyó:</p>
+<h4>🛠️ 1. Creación de la base de datos y las tablas</h4>
+<p>El primer paso fue crear el esquema y definir las tablas, con sus <strong>claves primarias</strong>, <strong>claves foráneas</strong> y <strong>tipos de datos</strong>. Las tablas principales son:</p>
+<ul>
+<li><code>hospital</code>: guarda la información general de cada hospital y su capacidad de camas.</li>
+<li><code>sala</code>: representa cada sala, con su número de camas y el hospital al que pertenece.</li>
+<li><code>doctor</code>: incluye la identificación del médico, su especialidad y su hospital.</li>
+<li><code>enfermo</code>: recoge los datos del paciente, como el nombre, la fecha de nacimiento y el número de la Seguridad Social.</li>
+<li><code>ocupacion</code>: gestiona la asignación de camas a los pacientes.</li>
+<li><code>plantilla</code>: contiene los datos del personal, con su función, turno y salario.</li>
+</ul>
+<h4>🧪 2. Carga de datos de ejemplo</h4>
+<p>Se insertaron datos iniciales para poder probar y validar el modelo.</p>
+<h4>👨‍⚕️ 3. Restricciones de las relaciones</h4>
+<p>La implementación garantiza la integridad referencial mediante <strong>claves foráneas</strong>, que aseguran la coherencia entre hospitales, salas y personal.</p>
+<h4>🧮 4. Vistas y datos derivados</h4>
+<p>Se creó una vista (<code>enferm</code>) para simplificar el acceso a la información de pacientes y hospitales, que combina varias tablas en una única estructura consultable.</p>
+<pre tabindex="0"><code>create database hospitales;
+use hospitales;
+
+create table hospital 
+(
+id_hospital int (2) not null,
+nombre varchar (50),
+direccion varchar (50),
+telefono varchar (50),
+n_camas int (3),
+primary key (id_hospital)
+);
+
+insert into hospital values (1,'Hospital 1','c/hospital 1', '675543212', 100);
+insert into hospital values (2,'Hospital 2','c/hospital 2', '675543212', 200);
+insert into hospital values (3,'Hospital 3','c/hospital 3', '675543212', 300);
+insert into hospital values (4,'Hospital 4','c/hospital 4', '675543212', 400);
+insert into hospital values (5,'Hospital 5','c/hospital 5', '675543212', 500);
+
+create table doctor
+(
+id_hospital int (2) not null,
+id_doctor int (2) not null,
+nombre varchar (20),
+especialidad varchar (20),
+primary key (id_hospital, id_doctor),
+foreign key (id_hospital) references hospital (id_hospital)
+);
+
+insert into doctor values (1, 1, 'Hugo Paz', 'Cirujano');
+insert into doctor values (2, 2, 'Manolo Perez', 'Cirujano');
+insert into doctor values (3, 3, 'Hector Montilla', 'Cirujano');
+insert into doctor values (4, 4, 'Gerónimo Stilton', 'Cirujano');
+insert into doctor values (5, 5, 'Daniel Lopez', 'Cirujano');
+
+create table sala
+(
+id_hospital int (2) not null,
+id_sala int(2) not null,
+nombre varchar (20),
+n_camas int(3),
+primary key (id_hospital, id_sala),
+foreign key (id_hospital) references doctor (id_hospital)
+);
+
+insert into sala values (1, 1, 'quirofano', 10);
+insert into sala values (2, 2, 'uci', 20);
+insert into sala values (3, 3, 'radioterapia', 10);
+insert into sala values (4, 4, 'natalidad', 30);
+insert into sala values (5, 5, 'pediatria', 50);
+
+create table enfermo
+(
+id_inscripcion int(5) not null,
+nombre varchar (20),
+direccion varchar (20),
+fecha_nac date,
+sexo varchar (20),
+nss int (9),
+primary key (id_inscripcion)
+);
+
+insert into enfermo(id_inscripcion,nombre,direccion,fecha_nac,sexo,nss) values (1,'Paco', 'c/antoniano', '1999-10-10','M',123456789);
+insert into enfermo values (2,'Mario', 'c/antoniano', '1980-10-10','M',143456789);
+insert into enfermo values (3,'Jose', 'c/antoniano', '1934-10-10','M',125456789);
+insert into enfermo values (4,'Pepe', 'c/antoniano', '2000-10-10','M',122456789);
+insert into enfermo values (5,'Rafa', 'c/antoniano', '1989-10-10','M',129456789);
+
+create table ocupacion
+(
+id_inscripcion int(5) not null,
+id_hospital int (2) not null,
+id_sala int(2) not null,
+cama int (4),
+primary key (id_hospital, id_sala, id_inscripcion),
+foreign key (id_hospital, id_sala) references sala(id_hospital, id_sala),
+foreign key (id_inscripcion) references enfermo (id_inscripcion)
+);
+
+insert into ocupacion values (1, 1, 1, 1);
+insert into ocupacion values (2, 2, 2, 2);
+insert into ocupacion values (3, 3, 3, 3);
+insert into ocupacion values (4, 4, 4, 4);
+insert into ocupacion values (5, 5, 5, 5);
+
+create table plantilla
+(
+id_hospital int (2) not null,
+id_sala int(2) not null,
+id_empleado int(2) not null,
+nombre varchar (20),
+funcion varchar (10),
+turno varchar (1),
+salario float,
+primary key (id_hospital, id_sala, id_empleado),
+foreign key (id_hospital, id_sala) references sala (id_hospital, id_sala)
+);
+
+insert into plantilla values (1, 1, 1, 'Manolo','enfermero','m',24000);
+insert into plantilla values (2, 2, 2, 'Rafaela','enfermero','m',24000);
+insert into plantilla values (3, 3, 3, 'Antonio','doctor','t',28000);
+insert into plantilla values (4, 4, 4, 'Maria','enfermera','t',21000);
+insert into plantilla values (5, 5, 5, 'Paco','doctor','m',34000);</code></pre>
+<h2>4. Consultas SQL clave para necesidades operativas y de análisis</h2>
+<h4>Enfermeros en turno de mañana o de tarde</h4>
+<p><em>Finalidad:</em> identificar al personal de enfermería asignado a las horas de más actividad del hospital.</p>
+<pre tabindex="0"><code>select apellido from plantilla where upper(funcion) in ('ENFERMERO' ,'ENFERMERA') and upper(turno) in ('T','M');
+select * from plantilla;</code></pre>
+<h4>Personal de enfermería con salario anual entre 25.000 € y 40.000 €</h4>
+<p><em>Finalidad:</em> analizar la distribución salarial del personal de enfermería dentro de un rango concreto.</p>
+<pre tabindex="0"><code>select apellido, funcion, salario from plantilla where (salario &gt;= 25000 and salario &lt;= 40000) and (upper(funcion)= 'ENFERMERA' OR upper(funcion)='ENFERMERO');</code></pre>
+<h4>Lista de hospitales con el nombre abreviado (tres primeras letras), por orden alfabético</h4>
+<p><em>Finalidad:</em> ofrecer una referencia rápida de los hospitales mediante abreviaturas.</p>
+<pre tabindex="0"><code>select substr(nombre,1,3) abr, id_hospital, nombre from hospital order by abr;</code></pre>
+<h4>Enfermeros y cálculo de su salario mensual</h4>
+<p><em>Finalidad:</em> facilitar el cálculo de la nómina mensual del personal de enfermería.</p>
+<pre tabindex="0"><code>select apellido, salario, salario/12 "SALARIO MENSUAL" from plantilla where upper(funcion) in ('ENFERMERA', 'ENFERMERO');</code></pre>
+<h4>Empleados que ganan más que la media de su hospital</h4>
+<p><em>Finalidad:</em> destacar los salarios más altos en relación con la media de cada hospital.</p>
+<pre tabindex="0"><code>select apellido, id_empleado from plantilla p where salario &gt; (select avg(salario) from plantilla p2 where p2.id_hospital = p.id_hospital);</code></pre>
+<h4>Ampliación del 10 % en la capacidad de camas tras un aumento de presupuesto</h4>
+<p><em>Finalidad:</em> ajustar los datos de capacidad de los hospitales tras un aumento de recursos, conservando una copia de seguridad.</p>
+<pre tabindex="0"><code>create table hospitales2 as select * from hospital;
+describe hospitales2;
+alter table hospitales2 modify num_cama int(4);
+update hospitales2 set num_cama = num_cama + (num_cama*0.1);</code></pre>
+<h4>Vista con los datos de los pacientes y su hospital asignado</h4>
+<p><em>Finalidad:</em> simplificar el acceso a la información de pacientes y hospitales.</p>
+<pre tabindex="0"><code>create view enferm as select e.apellido, e.direccion, e.fecha_nac, h.nombre from enfermo e, hospital h, ocupacion o where e.id_inscripcion = o.id_inscripcion and o.id_hospital = h.id_hospital;
+DESCRIBE enferm;</code></pre>
+<h4>Análisis de la ocupación por sala y de las camas disponibles</h4>
+<p><em>Finalidad:</em> dar a conocer la ocupación actual de camas y la capacidad de cada sala.</p>
+<pre tabindex="0"><code>select h.nombre, s.nombre, count(o.cama), (h.num_cama - count(o.cama)) from hospital h, sala s, ocupacion o where h.id_hospital = s.id_hospital and o.id_hospital = h.id_hospital and o.id_sala = s.id_sala GROUP BY h.nombre, s.nombre;</code></pre>
+      </div>
+    </article>
+    <article class="project__inner" data-language="en" lang="en" hidden>
+      <span class="project__icon" aria-hidden="true">🏥</span>
+      <h1 class="project__title">Hospital resource management database design</h1>
+      <ul class="project__tags"><li>SQL</li></ul>
+      <div class="project__body">
+<h2>1. Introduction</h2>
+<p>A hospital network requested the design and implementation of a <strong>relational database system</strong> to improve the internal management of its medical operations. The system is intended to support key processes such as <strong>staff allocation</strong>, <strong>bed availability tracking</strong>, <strong>patient distribution</strong>, and <strong>shift scheduling</strong>. The objective is to deliver a <strong>functional and physical database model</strong> that ensures <strong>data integrity</strong>, <strong>traceability</strong>, and <strong>scalability</strong>.</p>
+<p>The scope of the project includes:</p>
+<ul>
+<li>Designing the <strong>Entity–Relationship (E-R) diagram</strong> based on defined business rules.</li>
+<li>Converting the model into a <strong>relational schema</strong>.</li>
+<li><strong>Implementing the database in MySQL</strong>, including data population for validation.</li>
+<li>Writing <strong>SQL queries</strong> to address common operational and analytical needs.</li>
+</ul>
+<h2>2. Business rules</h2>
+<p>The design of the database is based on the following business rules:</p>
+<ul>
+<li>Each <strong>hospital</strong> consists of one or more <strong>specialized wards</strong> (or units).</li>
+<li>The <strong>hospital staff</strong> includes <strong>nurses</strong> and <strong>internal personnel</strong> (non-medical), working in three daily shifts: <strong>morning (M)</strong>, <strong>afternoon (T)</strong>, and <strong>night (N)</strong>.</li>
+<li>Each hospital has a <strong>maximum number of beds</strong>, and each ward has a specific number of <strong>assigned beds</strong>.</li>
+<li>Each <strong>doctor</strong> is assigned to <strong>only one hospital</strong>; doctors <strong>cannot</strong> be shared between hospitals.</li>
+<li>The <strong>salary</strong> attribute of the staff stores the <strong>annual gross salary</strong>.</li>
+<li>Each <strong>patient</strong> is assigned to a specific <strong>ward</strong> and a <strong>bed</strong> within that ward.</li>
+</ul>
+<h2>3.  Entity–Relationship (E-R) model</h2>
+<p>To translate the business requirements into a database structure, we first designed an <strong>Entity–Relationship (E-R) diagram</strong>. This model captures the core entities involved in the hospital system and the relationships between them.</p>
+<p>The diagram was divided into two stages:</p>
+<h4>a) Initial E-R design</h4>
+<p>The initial conceptual model outlines the main entities:</p>
+<ul>
+<li><strong>Hospital</strong>: Contains attributes such as name, address, phone number, and maximum number of beds.</li>
+<li><strong>Ward (Sala)</strong>: Belongs to a specific hospital and includes the number of beds it contains.</li>
+<li><strong>Doctor</strong>: Assigned to a single hospital and has a medical specialty.</li>
+<li><strong>Staff (Plantilla)</strong>: Includes nurses and internal personnel, with role, shift, and salary attributes.</li>
+<li><strong>Patient (Enfermo)</strong>: Includes demographic information and social security number.</li>
+<li><strong>Bed Assignment (Ocupación)</strong>: Tracks which bed a patient is assigned to in a specific ward and hospital.</li>
+</ul>
+<p>The relationships enforce key constraints, such as:</p>
+<ul>
+<li>A <strong>ward</strong> must belong to one hospital.</li>
+<li>A <strong>doctor</strong> cannot be associated with more than one hospital.</li>
+<li>A <strong>bed assignment</strong> links patients to specific wards and hospitals.</li>
+<li><strong>Staff members</strong> are associated with the ward and hospital in which they work.</li>
+</ul>
+<a class="project__image" href="assets/projects/hospital/1.png" target="_blank" style="max-width:650px"><img src="assets/projects/hospital/1.png" alt="Initial entity-relationship diagram" width="1168" height="494" loading="lazy"></a>
+<h4>b) Logical model</h4>
+<p>The second diagram represents the logical design adapted to <strong>MySQL constraints and syntax</strong>, with keys, datatypes, and relationships explicitly defined for implementation.</p>
+<a class="project__image" href="assets/projects/hospital/2.png" target="_blank" style="max-width:650px"><img src="assets/projects/hospital/2.png" alt="Logical model adapted to MySQL" width="805" height="531" loading="lazy"></a>
+<h2>3. SQL implementation</h2>
+<p>Based on the logical model, the database was implemented in <strong>MySQL</strong>. The process included:</p>
+<h4>🛠️ 1. Database and table creation</h4>
+<p>The first step was to create the schema and define the tables, including <strong>primary keys</strong>, <strong>foreign keys</strong>, and relevant <strong>data types</strong>. Key tables include:</p>
+<ul>
+<li><code>hospital</code>: stores general information about each hospital and its bed capacity.</li>
+<li><code>sala</code>: represents each ward, with a number of beds and hospital association.</li>
+<li><code>doctor</code>: includes doctor identification, specialty, and hospital link.</li>
+<li><code>enfermo</code>: captures patient data such as name, birth date, and social security number.</li>
+<li><code>ocupacion</code>: manages patient-to-bed assignments.</li>
+<li><code>plantilla</code>: holds staff details including role, shift, and salary.</li>
+</ul>
+<h4>🧪 2. Sample data population</h4>
+<p>Initial data was inserted to allow for testing and validation of the model.</p>
+<h4>👨‍⚕️ 3. Relationship constraints</h4>
+<p>The implementation enforces referential integrity through <strong>foreign keys</strong>, ensuring consistency across hospitals, wards, and staff.</p>
+<h4>🧮 4. Views and derived data</h4>
+<p>A view (<code>enferm</code>) was created to simplify access to patient-hospital information, combining multiple tables in a single, queryable structure.</p>
+<pre tabindex="0"><code>create database hospitales;
+use hospitales;
+
+create table hospital 
+(
+id_hospital int (2) not null,
+nombre varchar (50),
+direccion varchar (50),
+telefono varchar (50),
+n_camas int (3),
+primary key (id_hospital)
+);
+
+insert into hospital values (1,'Hospital 1','c/hospital 1', '675543212', 100);
+insert into hospital values (2,'Hospital 2','c/hospital 2', '675543212', 200);
+insert into hospital values (3,'Hospital 3','c/hospital 3', '675543212', 300);
+insert into hospital values (4,'Hospital 4','c/hospital 4', '675543212', 400);
+insert into hospital values (5,'Hospital 5','c/hospital 5', '675543212', 500);
+
+create table doctor
+(
+id_hospital int (2) not null,
+id_doctor int (2) not null,
+nombre varchar (20),
+especialidad varchar (20),
+primary key (id_hospital, id_doctor),
+foreign key (id_hospital) references hospital (id_hospital)
+);
+
+insert into doctor values (1, 1, 'Hugo Paz', 'Cirujano');
+insert into doctor values (2, 2, 'Manolo Perez', 'Cirujano');
+insert into doctor values (3, 3, 'Hector Montilla', 'Cirujano');
+insert into doctor values (4, 4, 'Gerónimo Stilton', 'Cirujano');
+insert into doctor values (5, 5, 'Daniel Lopez', 'Cirujano');
+
+create table sala
+(
+id_hospital int (2) not null,
+id_sala int(2) not null,
+nombre varchar (20),
+n_camas int(3),
+primary key (id_hospital, id_sala),
+foreign key (id_hospital) references doctor (id_hospital)
+);
+
+insert into sala values (1, 1, 'quirofano', 10);
+insert into sala values (2, 2, 'uci', 20);
+insert into sala values (3, 3, 'radioterapia', 10);
+insert into sala values (4, 4, 'natalidad', 30);
+insert into sala values (5, 5, 'pediatria', 50);
+
+create table enfermo
+(
+id_inscripcion int(5) not null,
+nombre varchar (20),
+direccion varchar (20),
+fecha_nac date,
+sexo varchar (20),
+nss int (9),
+primary key (id_inscripcion)
+);
+
+insert into enfermo(id_inscripcion,nombre,direccion,fecha_nac,sexo,nss) values (1,'Paco', 'c/antoniano', '1999-10-10','M',123456789);
+insert into enfermo values (2,'Mario', 'c/antoniano', '1980-10-10','M',143456789);
+insert into enfermo values (3,'Jose', 'c/antoniano', '1934-10-10','M',125456789);
+insert into enfermo values (4,'Pepe', 'c/antoniano', '2000-10-10','M',122456789);
+insert into enfermo values (5,'Rafa', 'c/antoniano', '1989-10-10','M',129456789);
+
+create table ocupacion
+(
+id_inscripcion int(5) not null,
+id_hospital int (2) not null,
+id_sala int(2) not null,
+cama int (4),
+primary key (id_hospital, id_sala, id_inscripcion),
+foreign key (id_hospital, id_sala) references sala(id_hospital, id_sala),
+foreign key (id_inscripcion) references enfermo (id_inscripcion)
+);
+
+insert into ocupacion values (1, 1, 1, 1);
+insert into ocupacion values (2, 2, 2, 2);
+insert into ocupacion values (3, 3, 3, 3);
+insert into ocupacion values (4, 4, 4, 4);
+insert into ocupacion values (5, 5, 5, 5);
+
+create table plantilla
+(
+id_hospital int (2) not null,
+id_sala int(2) not null,
+id_empleado int(2) not null,
+nombre varchar (20),
+funcion varchar (10),
+turno varchar (1),
+salario float,
+primary key (id_hospital, id_sala, id_empleado),
+foreign key (id_hospital, id_sala) references sala (id_hospital, id_sala)
+);
+
+insert into plantilla values (1, 1, 1, 'Manolo','enfermero','m',24000);
+insert into plantilla values (2, 2, 2, 'Rafaela','enfermero','m',24000);
+insert into plantilla values (3, 3, 3, 'Antonio','doctor','t',28000);
+insert into plantilla values (4, 4, 4, 'Maria','enfermera','t',21000);
+insert into plantilla values (5, 5, 5, 'Paco','doctor','m',34000);</code></pre>
+<h2>4. Key SQL queries for operational and analytical needs</h2>
+<h4>Nurses working in morning or afternoon shifts</h4>
+<p><em>Purpose:</em> Identify nursing staff scheduled during the most active hospital hours.</p>
+<pre tabindex="0"><code>select apellido from plantilla where upper(funcion) in ('ENFERMERO' ,'ENFERMERA') and upper(turno) in ('T','M');
+select * from plantilla;</code></pre>
+<h4>Nursing staff with annual salary between €25,000 and €40,000</h4>
+<p><em>Purpose:</em> Analyze salary distribution among nursing personnel within a targeted range.</p>
+<pre tabindex="0"><code>select apellido, funcion, salario from plantilla where (salario &gt;= 25000 and salario &lt;= 40000) and (upper(funcion)= 'ENFERMERA' OR upper(funcion)='ENFERMERO');</code></pre>
+<h4>Hospital list with abbreviated names (first three letters), ordered alphabetically</h4>
+<p><em>Purpose:</em> Provide a quick reference to hospitals using abbreviations.</p>
+<pre tabindex="0"><code>select substr(nombre,1,3) abr, id_hospital, nombre from hospital order by abr;</code></pre>
+<h4>Nurses and their monthly salary calculation</h4>
+<p><em>Purpose:</em> Facilitate monthly payroll calculations for nursing staff.</p>
+<pre tabindex="0"><code>select apellido, salario, salario/12 "SALARIO MENSUAL" from plantilla where upper(funcion) in ('ENFERMERA', 'ENFERMERO');</code></pre>
+<h4>Employees earning above the average salary in their hospital</h4>
+<p><em>Purpose:</em> Highlight high earners relative to their hospital's salary average.</p>
+<pre tabindex="0"><code>select apellido, id_empleado from plantilla p where salario &gt; (select avg(salario) from plantilla p2 where p2.id_hospital = p.id_hospital);</code></pre>
+<h4>Updating hospital bed capacity by 10% after budget increase</h4>
+<p><em>Purpose:</em> Adjust hospital capacity data following an increase in resources, maintaining a backup.</p>
+<pre tabindex="0"><code>create table hospitales2 as select * from hospital;
+describe hospitales2;
+alter table hospitales2 modify num_cama int(4);
+update hospitales2 set num_cama = num_cama + (num_cama*0.1);</code></pre>
+<h4>View showing patient details and their assigned hospital</h4>
+<p><em>Purpose:</em> Simplify access to patient and hospital information.</p>
+<pre tabindex="0"><code>create view enferm as select e.apellido, e.direccion, e.fecha_nac, h.nombre from enfermo e, hospital h, ocupacion o where e.id_inscripcion = o.id_inscripcion and o.id_hospital = h.id_hospital;
+DESCRIBE enferm;</code></pre>
+<h4>Hospital occupancy analysis by ward and bed availability</h4>
+<p><em>Purpose:</em> Provide insight into current bed occupancy and capacity per ward.</p>
+<pre tabindex="0"><code>select h.nombre, s.nombre, count(o.cama), (h.num_cama - count(o.cama)) from hospital h, sala s, ocupacion o where h.id_hospital = s.id_hospital and o.id_hospital = h.id_hospital and o.id_sala = s.id_sala GROUP BY h.nombre, s.nombre;</code></pre>
+      </div>
+    </article>
+    <div class="project__inner"><a class="project__back" href="projects.html">← <span data-i18n="card.back">Volver a proyectos</span></a></div>
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__text"><span data-i18n="footer.madeBy">Creado por</span> <strong>Mauricio Montilla</strong> · 2026</p>
+        <div class="footer__social">
+          <a href="mailto:mauriciomontillagarcia@gmail.com" class="footer__social-link" aria-label="Email">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          </a>
+          <a href="https://github.com/mauriciomontillagarcia" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/mauricio-montilla-garc%C3%ADa-2953b1206/" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script src="script.js?v=mejoras-7"></script>
+
+</body>
+</html>

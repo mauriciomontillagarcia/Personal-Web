@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Base de datos relacional para un mayorista de moda: pedidos, tiendas, descuentos y proveedores." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mauricio Montilla" />
+  <meta property="og:title" content="Sistema de base de datos funcional para un modelo de negocio mayorista" />
+  <meta property="og:description" content="Base de datos relacional para un mayorista de moda: pedidos, tiendas, descuentos y proveedores." />
+  <meta property="og:url" content="https://mauriciomontillagarcia.github.io/Personal-Web/proyecto-mayorista.html" />
+  <meta property="og:image" content="https://mauriciomontillagarcia.github.io/Personal-Web/assets/compartir.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="author" content="Mauricio Montilla" />
+  <title>Sistema de base de datos funcional para un modelo de negocio mayorista — Mauricio Montilla</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+  <!-- Site styles -->
+  <link rel="stylesheet" href="style.css?v=mejoras-7" />
+  <link rel="icon" type="image/png" href="personalweblogo.png?v=2" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner container">
+
+      <!-- Logo / Name -->
+      <a href="index.html" class="navbar__logo">
+        <img class="navbar__brand-image" src="personalweblogo.png?v=2" alt="Mauricio Montilla" width="72" height="34" />
+        <span class="navbar__name">Mauricio Montilla</span>
+      </a>
+
+      <!-- Desktop nav links -->
+      <nav class="navbar__links" aria-label="Navegación principal" data-i18n-aria="nav.main">
+        <a href="index.html"    class="navbar__link" data-i18n="nav.about">Inicio</a>
+        <a href="projects.html" class="navbar__link navbar__link--active" data-i18n="nav.projects">Proyectos de datos</a>
+        <a href="apps.html"     class="navbar__link" data-i18n="nav.apps">Apps</a>
+        <a href="blog.html"     class="navbar__link" data-i18n="nav.blog">Recursos</a>
+      </nav>
+
+      <!-- Right controls -->
+      <div class="navbar__controls">
+        <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+          <span id="langLabel">Cambiar a español</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menú" data-i18n-aria="nav.menu" aria-expanded="false">
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+      </div>
+
+    </div><!-- /.navbar__inner -->
+
+    <!-- Mobile menu overlay -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav class="mobile-menu__links" aria-label="Navegación móvil" data-i18n-aria="nav.mobile">
+        <a href="index.html"    class="mobile-menu__link" data-i18n="nav.about">Inicio</a>
+        <a href="projects.html" class="mobile-menu__link" data-i18n="nav.projects">Proyectos de datos</a>
+        <a href="apps.html"     class="mobile-menu__link" data-i18n="nav.apps">Apps</a>
+        <a href="blog.html"     class="mobile-menu__link" data-i18n="nav.blog">Recursos</a>
+        <button class="lang-toggle lang-toggle--mobile" id="langToggleMobile" aria-label="Toggle language">
+          <span id="langLabelMobile">Cambiar a español</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Generado con herramientas/notion_a_html.py a partir de la página de Notion -->
+  <main class="project">
+    <img class="project__cover" src="assets/projects/wholesale-database.jpg" alt="" />
+    <article class="project__inner" data-language="es" lang="es">
+      <span class="project__icon" aria-hidden="true">🚛</span>
+      <h1 class="project__title">Sistema de base de datos funcional para un modelo de negocio mayorista</h1>
+      <ul class="project__tags"><li>SQL</li></ul>
+      <div class="project__body">
+<h3>1. Introducción</h3>
+<h4>a) Objetivo</h4>
+<p>Diseñar el modelo de base de datos (diagrama ER y esquema relacional) para un <strong>mayorista de moda</strong> que distribuye a tiendas de todo el mundo. El sistema debe gestionar con eficiencia los pedidos de los clientes, las direcciones de entrega, los descuentos por volumen y las relaciones con los proveedores.</p>
+<h4>b) Reglas de negocio</h4>
+<ul>
+<li>Cada tienda puede tener <strong>varias direcciones de entrega</strong>.</li>
+<li>Cada tienda tiene un <strong>límite de crédito de 30.000 €</strong>.</li>
+<li>Las tiendas se clasifican en <strong>categorías</strong> según su volumen anual de compras, con un <strong>descuento máximo del 20 %</strong>.</li>
+<li>Una tienda puede hacer varios pedidos. Cada pedido incluye:<ul>
+<li>La <strong>tienda que hace el pedido</strong></li>
+<li>La <strong>dirección de entrega</strong></li>
+<li>La <strong>fecha y hora</strong></li>
+</ul>
+</li>
+<li>Cada pedido contiene varias <strong>líneas de pedido</strong>, que incluyen:<ul>
+<li>Identificador y descripción del artículo</li>
+<li>Número de unidades</li>
+<li>Importe</li>
+<li>Marca</li>
+</ul>
+</li>
+<li>Los artículos los suministran <strong>uno o más proveedores</strong>, identificados por:<ul>
+<li>Identificador, nombre y datos de contacto (calle, ciudad, teléfono, correo electrónico, etc.)</li>
+</ul>
+</li>
+</ul>
+<h3>2. Modelo relacional y script SQL</h3>
+<h4>a) Esquema de planificación</h4>
+<a class="project__image" href="assets/projects/mayorista/1.png" target="_blank" style="max-width:650px"><img src="assets/projects/mayorista/1.png" alt="Esquema de planificación" width="1026" height="824" loading="lazy"></a>
+<h4>b) Esquema de MySQL</h4>
+<a class="project__image" href="assets/projects/mayorista/2.png" target="_blank" style="max-width:650px"><img src="assets/projects/mayorista/2.png" alt="Esquema de MySQL" width="1080" height="833" loading="lazy"></a>
+<h4>c) Script</h4>
+<pre tabindex="0"><code>create database mayorista_tiendas;
+use mayorista_tiendas;
+
+create table direccion_entrega
+(
+	id_direccion_entrega int (5) not null,
+	n_direccion_entrega int(2),
+	calle varchar (50),
+	poblacion varchar (15),
+	ciudad varchar (15),
+	telefono varchar(20),
+	email varchar (50),
+	primary key (id_direccion_entrega)
+);
+
+insert into direccion_entrega (id_direccion_entrega, n_direccion_entrega, calle, poblacion, ciudad, telefono, email) values (1, 1,'c/n1','Poblacion1','Ciudad1',957821321,'tienda1@gmail.com');
+insert into direccion_entrega (id_direccion_entrega, n_direccion_entrega, calle, poblacion, ciudad, telefono, email) values (2, 1,'c/n5','Poblacion1','Ciudad1',951524785,'tienda1@gmail.com');
+insert into direccion_entrega (id_direccion_entrega, n_direccion_entrega, calle, poblacion, ciudad, telefono, email) values (3, 2,'c/n2','Poblacion2','Ciudad2',987421475,'tienda3@gmail.com');
+insert into direccion_entrega (id_direccion_entrega, n_direccion_entrega, calle, poblacion, ciudad, telefono, email) values (4, 3,'c/n2','Poblacion3','Ciudad3',961457421,'tienda4@gmail.com');
+insert into direccion_entrega (id_direccion_entrega, n_direccion_entrega, calle, poblacion, ciudad, telefono, email) values (5, 9,'c/n5','Poblacion5','Ciudad5',961452136,'tienda5@gmail.com');
+
+create table tienda
+(
+	id_tienda int(5) not null,
+	id_direccion_entrega int (5) not null,
+	nombre_tienda varchar (50) not null,
+	limite_credito float(5),
+	primary key (id_tienda, id_direccion_entrega),
+	foreign key (id_direccion_entrega) references direccion_entrega (id_direccion_entrega),
+    constraint limite_credito check (limite_credito &lt;= 30000)
+);
+
+insert into tienda (id_tienda,id_direccion_entrega,nombre_tienda,limite_credito) values (1,1,'Tienda1', 20000);
+insert into tienda (id_tienda,id_direccion_entrega,nombre_tienda,limite_credito) values (2,2,'Tienda1', 30000);
+insert into tienda (id_tienda,id_direccion_entrega,nombre_tienda,limite_credito) values (3,3,'Tienda2', 10000);
+insert into tienda (id_tienda,id_direccion_entrega,nombre_tienda,limite_credito) values (4,4,'Tienda3', 10000);
+insert into tienda (id_tienda,id_direccion_entrega,nombre_tienda,limite_credito) values (5,5,'Tienda5', 20000);
+
+create table categoria
+(
+	id_tienda int(5) not null,
+	categoria_tienda varchar (2),
+	nivel_descuento double,
+	primary key (id_tienda),
+	foreign key (id_tienda) references tienda (id_tienda),
+	constraint nivel_descuento check (nivel_descuento &lt;= 0.20)
+);
+
+insert into categoria (id_tienda, categoria_tienda, nivel_descuento) values (1,'A', 0.15);
+insert into categoria (id_tienda, categoria_tienda, nivel_descuento) values (2,'B', 0.10);
+insert into categoria (id_tienda, categoria_tienda, nivel_descuento) values (3,'C', 0.05);
+insert into categoria (id_tienda, categoria_tienda, nivel_descuento) values (4,'A', 0.15);
+insert into categoria (id_tienda, categoria_tienda, nivel_descuento) values (5,'A', 0.15);
+
+create table pedido 
+(
+	id_pedido int not null,
+	id_tienda int(5) not null,
+	id_direccion_entrega int (5) not null,
+	fecha_pedido datetime not null,
+	primary key (id_pedido),
+	foreign key (id_direccion_entrega, id_tienda) references tienda (id_direccion_entrega, id_tienda)
+);
+
+insert into pedido (id_pedido, id_tienda, id_direccion_entrega, fecha_pedido) values (1, 1, 1, '2022-01-19 19:51:17');
+insert into pedido (id_pedido, id_tienda, id_direccion_entrega, fecha_pedido) values (2, 2, 2, '2022-05-19 19:51:17');
+insert into pedido (id_pedido, id_tienda, id_direccion_entrega, fecha_pedido) values (3, 3, 3, '2022-02-19 19:51:17');
+insert into pedido (id_pedido, id_tienda, id_direccion_entrega, fecha_pedido) values (4, 4, 4, '2022-05-19 19:51:17');
+insert into pedido (id_pedido, id_tienda, id_direccion_entrega, fecha_pedido) values (5, 5, 5, '2022-09-19 19:51:17');
+
+select * from pedido;
+
+create table linea_produccion
+(
+	id_articulo int not null,
+	id_pedido int not null,
+	descripcion varchar (50),
+	n_articulos int,
+	importe int,
+	primary key (id_articulo,id_pedido),
+	foreign key (id_pedido) references pedido (id_pedido)
+);
+
+insert into linea_produccion (id_articulo, id_pedido, descripcion, n_articulos, importe) values (1, 1, 'articulo1', 1, 21.50);
+insert into linea_produccion (id_articulo, id_pedido, descripcion, n_articulos, importe) values (2, 2, 'articulo2', 1, 26.00);
+insert into linea_produccion (id_articulo, id_pedido, descripcion, n_articulos, importe) values (3, 3, 'articulo4', 1, 16.50);
+insert into linea_produccion (id_articulo, id_pedido, descripcion, n_articulos, importe) values (4, 4, 'articulo3', 1, 25.00);
+insert into linea_produccion (id_articulo, id_pedido, descripcion, n_articulos, importe) values (5, 5, 'articulo5', 1, 61.50);
+
+create table proveedor
+(
+	id_proveedor int (2) not null,
+    nombre_proveedor varchar (50),
+	n_direccion_proveedor int(2),
+	calle varchar (50),
+	poblacion varchar (15),
+	ciudad varchar (15),
+	telefono varchar(20),
+	email varchar (50),
+	primary key (id_proveedor)
+);
+
+insert into proveedor (id_proveedor, nombre_proveedor, n_direccion_proveedor, calle, poblacion, ciudad, telefono, email) values (1,'Proveedor1',1,'c/n1','Poblacion1','Ciudad1',987474147,'proveedor1@gmail.com');
+insert into proveedor (id_proveedor,nombre_proveedor, n_direccion_proveedor, calle, poblacion, ciudad, telefono, email) values (2, 'Proveedor2',1,'c/n2','Poblacion2','Ciudad2',987474147,'proveedor2@gmail.com');
+insert into proveedor (id_proveedor,nombre_proveedor, n_direccion_proveedor, calle, poblacion, ciudad, telefono, email) values (3, 'Proveedor3',1,'c/n3','Poblacion3','Ciudad3',987474147,'proveedor3@gmail.com');
+insert into proveedor (id_proveedor,nombre_proveedor, n_direccion_proveedor, calle, poblacion, ciudad, telefono, email) values (4,'Proveedor4',1,'c/n4','Poblacion4','Ciudad4',987474147,'proveedor4@gmail.com');
+insert into proveedor (id_proveedor, nombre_proveedor, n_direccion_proveedor, calle, poblacion, ciudad, telefono, email) values (5,'Proveedor5',1,'c/n5','Poblacion5','Ciudad5',987474147,'proveedor5@gmail.com');
+
+create table entregas
+(
+	id_proveedor int (2) not null,
+    id_tienda int(5) not null,
+    id_direccion_entrega int (5) not null,
+    id_articulo int not null,
+    primary key (id_proveedor, id_tienda, id_articulo,id_direccion_entrega),
+    foreign key (id_proveedor) references proveedor (id_proveedor),
+    foreign key (id_tienda,id_direccion_entrega) references tienda (id_tienda,id_direccion_entrega),
+    foreign key (id_articulo) references linea_produccion (id_articulo)
+);
+
+insert into entregas (id_proveedor, id_tienda, id_articulo,id_direccion_entrega) values (1,1,1,1);
+insert into entregas (id_proveedor, id_tienda, id_articulo,id_direccion_entrega) values (2,2,2,2);
+insert into entregas (id_proveedor, id_tienda, id_articulo,id_direccion_entrega) values (3,3,3,3);
+insert into entregas (id_proveedor, id_tienda, id_articulo,id_direccion_entrega) values (4,4,4,4);
+insert into entregas (id_proveedor, id_tienda, id_articulo,id_direccion_entrega) values (5,5,5,5);</code></pre>
+<h3>3. Copias de seguridad automáticas</h3>
+<p>El cliente nos pide poder crear una copia de seguridad de los datos a medida que entran nuevos pedidos. Para ello, podemos usar un método muy sencillo:</p>
+<pre tabindex="0"><code>-- Para hacer el proceso de backup podríamos crear una tabla que lo recogiera y un disparador que a medida que se introduzcan los datos que nos interesen, se vayan actualizando automáticamente en la tabla.
+create database backup_mayorista_tiendas;
+use backup_mayorista_tiendas;
+
+create table backup_pedido
+(
+	id_pedido int not null,
+	id_tienda int(5) not null,
+	id_direccion_entrega int (5) not null,
+	fecha_pedido datetime not null,
+	primary key (id_pedido),
+	foreign key (id_direccion_entrega, id_tienda) references tienda (id_direccion_entrega, id_tienda)
+);
+
+delimiter //
+
+create trigger triggerbackup_pedidos after insert on pedido
+for each row
+begin
+	insert into backup_pedido (id_pedido, id_tienda, id_direccion_entrega, fecha_pedido) value (new.id_pedido, new.id_tienda, new.id_direccion_entrega, new.fecha_pedido);
+end //
+
+create table backup_linea_produccion
+(
+	id_articulo int not null,
+	id_pedido int not null,
+	descripcion varchar (50),
+	n_articulos int,
+	importe int,
+	primary key (id_articulo,id_pedido),
+	foreign key (id_pedido) references pedido (id_pedido)
+);
+
+delimiter //
+
+create trigger triggerbackup_pedidos after insert on pedido
+for each row
+begin
+	insert into backup_pedido (id_articulo, id_pedido, descripcion, n_articulos, importe) value (new.id_articulo, new.id_pedido, new.descripcion, new.n_articulos, new.importe);
+end //</code></pre>
+<h3>4. Posibles necesidades del negocio</h3>
+<p>Mostrar una lista de todas las tiendas que forman parte de la red de distribución de la fábrica. De cada tienda, mostrar su nombre, dirección, descripción de la categoría, nivel de descuento y límite de crédito asignado.</p>
+<pre tabindex="0"><code>select t.nombre_tienda, d.calle, c.categoria_tienda, c.nivel_descuento,t.limite_credito 
+from tienda t, direccion_entrega d, categoria c 
+where t.id_direccion_entrega = d.id_direccion_entrega and c.id_tienda = t.id_tienda;</code></pre>
+<p>Obtener los detalles de los pedidos entregados a cada tienda durante el último año. La información debe incluir el número de pedido, la fecha de entrega, la dirección de entrega y el importe total de cada pedido.</p>
+<pre tabindex="0"><code>select t.nombre_tienda, p.id_pedido, p.fecha_pedido, d.calle, d.poblacion,d.ciudad,d.telefono,d.email,sum(l.importe) as importe_total
+from pedido p, linea_produccion l, direccion_entrega d, tienda t 
+where p.id_direccion_entrega = d.id_direccion_entrega and p.id_pedido = l.id_pedido and p.id_tienda = t.id_tienda and fecha_pedido &gt;= '2022-01-01'
+group by t.nombre_tienda;</code></pre>
+<p>Identificar las entregas realizadas por cada proveedor responsable de los envíos. De cada proveedor, mostrar su nombre, su dirección completa y la lista de artículos suministrados en cada entrega.</p>
+<pre tabindex="0"><code>select p.nombre_proveedor, p.n_direccion_proveedor, p.calle,p.poblacion,p.ciudad,p.telefono,p.email, l.descripcion 
+from proveedor p, linea_produccion l, entregas e
+where e.id_articulo = l.id_articulo and e.id_proveedor = p.id_proveedor;</code></pre>
+<p>Calcular el total anual de entregas de cada proveedor, indicando el número de artículos entregados en ese periodo.</p>
+<pre tabindex="0"><code>select p.nombre_proveedor, count(l.id_articulo) as n_articulos
+from proveedor p, linea_produccion l, entregas e, pedido f
+where e.id_articulo = l.id_articulo and e.id_proveedor = p.id_proveedor and l.id_pedido=f.id_pedido and fecha_pedido &gt;= '2022-01-01'
+group by p.nombre_proveedor;
+ 
+ select descripcion, count(id_articulo) as Conteo from linea_produccion group by descripcion;
+ select * from linea_produccion;</code></pre>
+<p>Proponer los cambios necesarios en el modelo de datos y en la base de datos para clasificar a los proveedores en categorías, de forma similar a como se clasifican ahora las tiendas.</p>
+<pre tabindex="0"><code>create table categoria_proveedor
+(
+	id_proveedor int (2) not null,
+	categoria_proveedor varchar (50),
+	primary key (id_proveedor),
+	foreign key (id_proveedor) references proveedor (id_proveedor)
+);</code></pre>
+<p>Añadir nuevos atributos a la tabla de artículos para diferenciar los productos que la fábrica compra a terceros y distribuye como marca blanca.</p>
+<pre tabindex="0"><code>alter table linea_produccion add marca varchar (50);
+alter table linea_produccion add constraint marca  check (marca='Blanca' or marca='Propia');</code></pre>
+<p>Ampliar la información guardada sobre los proveedores con datos de las zonas geográficas que cubren (países y regiones). Definir los cambios necesarios, tanto a nivel físico como lógico, para admitir esta ampliación.</p>
+<pre tabindex="0"><code>alter table direccion_entrega add pais varchar (50);
+alter table direccion_entrega add region varchar (50);</code></pre>
+      </div>
+    </article>
+    <article class="project__inner" data-language="en" lang="en" hidden>
+      <span class="project__icon" aria-hidden="true">🚛</span>
+      <h1 class="project__title">Functional database system for a wholesale business model</h1>
+      <ul class="project__tags"><li>SQL</li></ul>
+      <div class="project__body">
+<h3>1. Introduction</h3>
+<h4>a) Objective</h4>
+<p>Design the database model (ER diagram and relational schema) for a <strong>fashion wholesaler</strong> distributing to stores worldwide. The system must efficiently handle customer orders, delivery addresses, discounts by volume, and relationships with suppliers.</p>
+<h4>b) Business Rules</h4>
+<ul>
+<li>Each store can have <strong>multiple delivery addresses</strong>.</li>
+<li>Each store has a <strong>credit limit of €30,000</strong>.</li>
+<li>Stores are classified into <strong>categories</strong> based on their annual purchase volume, with a <strong>maximum discount of 20%</strong>.</li>
+<li>A store can place multiple orders. Each order includes:<ul>
+<li>The <strong>store placing the order</strong></li>
+<li>The <strong>delivery address</strong></li>
+<li>The <strong>timestamp</strong></li>
+</ul>
+</li>
+<li>Each order contains multiple <strong>order lines</strong>, which include:<ul>
+<li>Article ID and description</li>
+<li>Number of units</li>
+<li>Amount</li>
+<li>Brand</li>
+</ul>
+</li>
+<li>Articles are supplied by <strong>one or more suppliers</strong>, each identified by:<ul>
+<li>ID, name, and contact address (street, city, phone, email, etc.)</li>
+</ul>
+</li>
+</ul>
+<h3>2. Relational Model &amp; SQL Script</h3>
+<h4>a) Planning schema</h4>
+<a class="project__image" href="assets/projects/mayorista/1.png" target="_blank" style="max-width:650px"><img src="assets/projects/mayorista/1.png" alt="Planning schema" width="1026" height="824" loading="lazy"></a>
+<h4>b) MySQL schema</h4>
+<a class="project__image" href="assets/projects/mayorista/2.png" target="_blank" style="max-width:650px"><img src="assets/projects/mayorista/2.png" alt="MySQL schema" width="1080" height="833" loading="lazy"></a>
+<h4>c) Script</h4>
+<pre tabindex="0"><code>create database mayorista_tiendas;
+use mayorista_tiendas;
+
+create table direccion_entrega
+(
+	id_direccion_entrega int (5) not null,
+	n_direccion_entrega int(2),
+	calle varchar (50),
+	poblacion varchar (15),
+	ciudad varchar (15),
+	telefono varchar(20),
+	email varchar (50),
+	primary key (id_direccion_entrega)
+);
+
+insert into direccion_entrega (id_direccion_entrega, n_direccion_entrega, calle, poblacion, ciudad, telefono, email) values (1, 1,'c/n1','Poblacion1','Ciudad1',957821321,'tienda1@gmail.com');
+insert into direccion_entrega (id_direccion_entrega, n_direccion_entrega, calle, poblacion, ciudad, telefono, email) values (2, 1,'c/n5','Poblacion1','Ciudad1',951524785,'tienda1@gmail.com');
+insert into direccion_entrega (id_direccion_entrega, n_direccion_entrega, calle, poblacion, ciudad, telefono, email) values (3, 2,'c/n2','Poblacion2','Ciudad2',987421475,'tienda3@gmail.com');
+insert into direccion_entrega (id_direccion_entrega, n_direccion_entrega, calle, poblacion, ciudad, telefono, email) values (4, 3,'c/n2','Poblacion3','Ciudad3',961457421,'tienda4@gmail.com');
+insert into direccion_entrega (id_direccion_entrega, n_direccion_entrega, calle, poblacion, ciudad, telefono, email) values (5, 9,'c/n5','Poblacion5','Ciudad5',961452136,'tienda5@gmail.com');
+
+create table tienda
+(
+	id_tienda int(5) not null,
+	id_direccion_entrega int (5) not null,
+	nombre_tienda varchar (50) not null,
+	limite_credito float(5),
+	primary key (id_tienda, id_direccion_entrega),
+	foreign key (id_direccion_entrega) references direccion_entrega (id_direccion_entrega),
+    constraint limite_credito check (limite_credito &lt;= 30000)
+);
+
+insert into tienda (id_tienda,id_direccion_entrega,nombre_tienda,limite_credito) values (1,1,'Tienda1', 20000);
+insert into tienda (id_tienda,id_direccion_entrega,nombre_tienda,limite_credito) values (2,2,'Tienda1', 30000);
+insert into tienda (id_tienda,id_direccion_entrega,nombre_tienda,limite_credito) values (3,3,'Tienda2', 10000);
+insert into tienda (id_tienda,id_direccion_entrega,nombre_tienda,limite_credito) values (4,4,'Tienda3', 10000);
+insert into tienda (id_tienda,id_direccion_entrega,nombre_tienda,limite_credito) values (5,5,'Tienda5', 20000);
+
+create table categoria
+(
+	id_tienda int(5) not null,
+	categoria_tienda varchar (2),
+	nivel_descuento double,
+	primary key (id_tienda),
+	foreign key (id_tienda) references tienda (id_tienda),
+	constraint nivel_descuento check (nivel_descuento &lt;= 0.20)
+);
+
+insert into categoria (id_tienda, categoria_tienda, nivel_descuento) values (1,'A', 0.15);
+insert into categoria (id_tienda, categoria_tienda, nivel_descuento) values (2,'B', 0.10);
+insert into categoria (id_tienda, categoria_tienda, nivel_descuento) values (3,'C', 0.05);
+insert into categoria (id_tienda, categoria_tienda, nivel_descuento) values (4,'A', 0.15);
+insert into categoria (id_tienda, categoria_tienda, nivel_descuento) values (5,'A', 0.15);
+
+create table pedido 
+(
+	id_pedido int not null,
+	id_tienda int(5) not null,
+	id_direccion_entrega int (5) not null,
+	fecha_pedido datetime not null,
+	primary key (id_pedido),
+	foreign key (id_direccion_entrega, id_tienda) references tienda (id_direccion_entrega, id_tienda)
+);
+
+insert into pedido (id_pedido, id_tienda, id_direccion_entrega, fecha_pedido) values (1, 1, 1, '2022-01-19 19:51:17');
+insert into pedido (id_pedido, id_tienda, id_direccion_entrega, fecha_pedido) values (2, 2, 2, '2022-05-19 19:51:17');
+insert into pedido (id_pedido, id_tienda, id_direccion_entrega, fecha_pedido) values (3, 3, 3, '2022-02-19 19:51:17');
+insert into pedido (id_pedido, id_tienda, id_direccion_entrega, fecha_pedido) values (4, 4, 4, '2022-05-19 19:51:17');
+insert into pedido (id_pedido, id_tienda, id_direccion_entrega, fecha_pedido) values (5, 5, 5, '2022-09-19 19:51:17');
+
+select * from pedido;
+
+create table linea_produccion
+(
+	id_articulo int not null,
+	id_pedido int not null,
+	descripcion varchar (50),
+	n_articulos int,
+	importe int,
+	primary key (id_articulo,id_pedido),
+	foreign key (id_pedido) references pedido (id_pedido)
+);
+
+insert into linea_produccion (id_articulo, id_pedido, descripcion, n_articulos, importe) values (1, 1, 'articulo1', 1, 21.50);
+insert into linea_produccion (id_articulo, id_pedido, descripcion, n_articulos, importe) values (2, 2, 'articulo2', 1, 26.00);
+insert into linea_produccion (id_articulo, id_pedido, descripcion, n_articulos, importe) values (3, 3, 'articulo4', 1, 16.50);
+insert into linea_produccion (id_articulo, id_pedido, descripcion, n_articulos, importe) values (4, 4, 'articulo3', 1, 25.00);
+insert into linea_produccion (id_articulo, id_pedido, descripcion, n_articulos, importe) values (5, 5, 'articulo5', 1, 61.50);
+
+create table proveedor
+(
+	id_proveedor int (2) not null,
+    nombre_proveedor varchar (50),
+	n_direccion_proveedor int(2),
+	calle varchar (50),
+	poblacion varchar (15),
+	ciudad varchar (15),
+	telefono varchar(20),
+	email varchar (50),
+	primary key (id_proveedor)
+);
+
+insert into proveedor (id_proveedor, nombre_proveedor, n_direccion_proveedor, calle, poblacion, ciudad, telefono, email) values (1,'Proveedor1',1,'c/n1','Poblacion1','Ciudad1',987474147,'proveedor1@gmail.com');
+insert into proveedor (id_proveedor,nombre_proveedor, n_direccion_proveedor, calle, poblacion, ciudad, telefono, email) values (2, 'Proveedor2',1,'c/n2','Poblacion2','Ciudad2',987474147,'proveedor2@gmail.com');
+insert into proveedor (id_proveedor,nombre_proveedor, n_direccion_proveedor, calle, poblacion, ciudad, telefono, email) values (3, 'Proveedor3',1,'c/n3','Poblacion3','Ciudad3',987474147,'proveedor3@gmail.com');
+insert into proveedor (id_proveedor,nombre_proveedor, n_direccion_proveedor, calle, poblacion, ciudad, telefono, email) values (4,'Proveedor4',1,'c/n4','Poblacion4','Ciudad4',987474147,'proveedor4@gmail.com');
+insert into proveedor (id_proveedor, nombre_proveedor, n_direccion_proveedor, calle, poblacion, ciudad, telefono, email) values (5,'Proveedor5',1,'c/n5','Poblacion5','Ciudad5',987474147,'proveedor5@gmail.com');
+
+create table entregas
+(
+	id_proveedor int (2) not null,
+    id_tienda int(5) not null,
+    id_direccion_entrega int (5) not null,
+    id_articulo int not null,
+    primary key (id_proveedor, id_tienda, id_articulo,id_direccion_entrega),
+    foreign key (id_proveedor) references proveedor (id_proveedor),
+    foreign key (id_tienda,id_direccion_entrega) references tienda (id_tienda,id_direccion_entrega),
+    foreign key (id_articulo) references linea_produccion (id_articulo)
+);
+
+insert into entregas (id_proveedor, id_tienda, id_articulo,id_direccion_entrega) values (1,1,1,1);
+insert into entregas (id_proveedor, id_tienda, id_articulo,id_direccion_entrega) values (2,2,2,2);
+insert into entregas (id_proveedor, id_tienda, id_articulo,id_direccion_entrega) values (3,3,3,3);
+insert into entregas (id_proveedor, id_tienda, id_articulo,id_direccion_entrega) values (4,4,4,4);
+insert into entregas (id_proveedor, id_tienda, id_articulo,id_direccion_entrega) values (5,5,5,5);</code></pre>
+<h3>3. Automatic Backups</h3>
+<p>The client asks us to be able to create a data backup as new orders come in. To do this, we can use a very simple approach:</p>
+<pre tabindex="0"><code>-- Para hacer el proceso de backup podríamos crear una tabla que lo recogiera y un disparador que a medida que se introduzcan los datos que nos interesen, se vayan actualizando automáticamente en la tabla.
+create database backup_mayorista_tiendas;
+use backup_mayorista_tiendas;
+
+create table backup_pedido
+(
+	id_pedido int not null,
+	id_tienda int(5) not null,
+	id_direccion_entrega int (5) not null,
+	fecha_pedido datetime not null,
+	primary key (id_pedido),
+	foreign key (id_direccion_entrega, id_tienda) references tienda (id_direccion_entrega, id_tienda)
+);
+
+delimiter //
+
+create trigger triggerbackup_pedidos after insert on pedido
+for each row
+begin
+	insert into backup_pedido (id_pedido, id_tienda, id_direccion_entrega, fecha_pedido) value (new.id_pedido, new.id_tienda, new.id_direccion_entrega, new.fecha_pedido);
+end //
+
+create table backup_linea_produccion
+(
+	id_articulo int not null,
+	id_pedido int not null,
+	descripcion varchar (50),
+	n_articulos int,
+	importe int,
+	primary key (id_articulo,id_pedido),
+	foreign key (id_pedido) references pedido (id_pedido)
+);
+
+delimiter //
+
+create trigger triggerbackup_pedidos after insert on pedido
+for each row
+begin
+	insert into backup_pedido (id_articulo, id_pedido, descripcion, n_articulos, importe) value (new.id_articulo, new.id_pedido, new.descripcion, new.n_articulos, new.importe);
+end //</code></pre>
+<h3>4. Possible business requirements</h3>
+<p>Display a list of all stores that are part of the factory’s distribution network. For each store, show its name, address, category description, discount level, and assigned credit limit.</p>
+<pre tabindex="0"><code>select t.nombre_tienda, d.calle, c.categoria_tienda, c.nivel_descuento,t.limite_credito 
+from tienda t, direccion_entrega d, categoria c 
+where t.id_direccion_entrega = d.id_direccion_entrega and c.id_tienda = t.id_tienda;</code></pre>
+<p>Retrieve details of orders delivered to each store over the past year. The information should include order number, delivery date, delivery address, and the total amount for each order.</p>
+<pre tabindex="0"><code>select t.nombre_tienda, p.id_pedido, p.fecha_pedido, d.calle, d.poblacion,d.ciudad,d.telefono,d.email,sum(l.importe) as importe_total
+from pedido p, linea_produccion l, direccion_entrega d, tienda t 
+where p.id_direccion_entrega = d.id_direccion_entrega and p.id_pedido = l.id_pedido and p.id_tienda = t.id_tienda and fecha_pedido &gt;= '2022-01-01'
+group by t.nombre_tienda;</code></pre>
+<p>Identify the deliveries made by each provider responsible for shipping. For each provider, display their name, full address, and the list of items supplied in each delivery.</p>
+<pre tabindex="0"><code>select p.nombre_proveedor, p.n_direccion_proveedor, p.calle,p.poblacion,p.ciudad,p.telefono,p.email, l.descripcion 
+from proveedor p, linea_produccion l, entregas e
+where e.id_articulo = l.id_articulo and e.id_proveedor = p.id_proveedor;</code></pre>
+<p>Calculate the total annual deliveries made by each delivery provider, indicating the number of items delivered during that period.</p>
+<pre tabindex="0"><code>select p.nombre_proveedor, count(l.id_articulo) as n_articulos
+from proveedor p, linea_produccion l, entregas e, pedido f
+where e.id_articulo = l.id_articulo and e.id_proveedor = p.id_proveedor and l.id_pedido=f.id_pedido and fecha_pedido &gt;= '2022-01-01'
+group by p.nombre_proveedor;
+ 
+ select descripcion, count(id_articulo) as Conteo from linea_produccion group by descripcion;
+ select * from linea_produccion;</code></pre>
+<p>Propose the necessary changes in the data model and database to classify delivery providers into categories, similarly to how stores are currently categorized.</p>
+<pre tabindex="0"><code>create table categoria_proveedor
+(
+	id_proveedor int (2) not null,
+	categoria_proveedor varchar (50),
+	primary key (id_proveedor),
+	foreign key (id_proveedor) references proveedor (id_proveedor)
+);</code></pre>
+<p>Add new attributes to the items table to differentiate products that the factory purchases from third parties and distributes as white-label items.</p>
+<pre tabindex="0"><code>alter table linea_produccion add marca varchar (50);
+alter table linea_produccion add constraint marca  check (marca='Blanca' or marca='Propia');</code></pre>
+<p>Expand the information stored about supply providers by including data about the geographical coverage areas (countries and regions). Define the changes required at both the physical and logical levels to support this extension.</p>
+<pre tabindex="0"><code>alter table direccion_entrega add pais varchar (50);
+alter table direccion_entrega add region varchar (50);</code></pre>
+      </div>
+    </article>
+    <div class="project__inner"><a class="project__back" href="projects.html">← <span data-i18n="card.back">Volver a proyectos</span></a></div>
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__text"><span data-i18n="footer.madeBy">Creado por</span> <strong>Mauricio Montilla</strong> · 2026</p>
+        <div class="footer__social">
+          <a href="mailto:mauriciomontillagarcia@gmail.com" class="footer__social-link" aria-label="Email">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          </a>
+          <a href="https://github.com/mauriciomontillagarcia" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/mauricio-montilla-garc%C3%ADa-2953b1206/" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script src="script.js?v=mejoras-7"></script>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+Predicción del funcionamiento de bombas de agua para optimizar el mantenimiento rural
+1. Objetivo y alcance del proyecto
+El acceso al agua potable es un problema crítico en muchas regiones. En las zonas rurales de Tanzania, garantizar que las bombas de agua funcionen es vital para el bienestar de la comunidad. El objetivo de este proyecto es construir un <strong>modelo de clasificación multiclase</strong> capaz de predecir el estado operativo de las bombas a partir de sus características físicas, geográficas y operativas.
+La finalidad es ayudar a los equipos de mantenimiento a <strong>priorizar las intervenciones</strong>, para planificar mejor los recursos y mejorar el acceso al agua. El modelo clasifica las bombas en:
+<strong>Funcional</strong>
+<strong>Funcional, pero necesita reparación</strong>
+<strong>No funcional</strong>
+El proyecto se desarrolló dentro de una competición organizada por DrivenData:
+2. Datos disponibles
+El conjunto de datos contiene más de <strong>59.000 registros</strong> de puntos de agua, con información muy completa en varias dimensiones:
+<strong>Geográfica</strong>: <code>latitude</code>, <code>longitude</code>, <code>region</code>, <code>district_code</code>
+<strong>Física</strong>: <code>extraction_type</code>, <code>construction_year</code>, <code>installer</code>, <code>funder</code>
+<strong>Operativa</strong>: <code>management</code>, <code>payment_type</code>, <code>quantity</code>, <code>water_quality</code>
+<strong>Demográfica</strong>: <code>population</code> en torno a la zona de la bomba
+La variable objetivo es <code>status_group</code>, con tres clases que representan el estado actual de la bomba.
+3. Metodología
+1) Recogida e integración de datos
+Importación de los datos desde los archivos CSV proporcionados por DrivenData.
+Unión de los conjuntos de variables y etiquetas mediante el identificador único <code>id</code>.
+Comprobación de la integridad y la coherencia de los registros.
+2) Limpieza y preprocesamiento de datos
+Los valores ausentes se rellenaron con <code>'unknown'</code> en los campos categóricos y con 0 en algunos numéricos.
+Aunque es eficaz, este enfoque podría mejorarse en futuras versiones imputando la media o la mediana, o con técnicas predictivas.
+Todas las variables categóricas se codificaron con <code>LabelEncoder</code> por sencillez, aunque puede valorarse <code>OneHotEncoding</code> para modelos lineales o para facilitar la interpretación.
+Los valores atípicos se analizaron visualmente; la variable <code>population</code> presentaba valores extremos que se recortaron para reducir la asimetría.
+Los campos relacionados con fechas, como <code>construction_year</code>, se conservaron, pero se trataron con cuidado por la gran cantidad de datos no válidos o ausentes.
+3) Análisis exploratorio de datos (EDA)
+Se detectó un <strong>fuerte desequilibrio entre clases</strong>: la mayoría de las bombas funcionan y hay muchas menos en las categorías «necesita reparación» y «no funcional».
+Principales patrones encontrados:
+Las <strong>bombas más antiguas</strong> y las instaladas por financiadores no registrados tienen más probabilidad de fallar.
+Las entidades gestoras como «otra» o «desconocida» se asocian a peores resultados.
+Los métodos de extracción por gravedad o con bomba manual presentan más fallos que los sistemas mecanizados.
+Se representaron distribuciones, correlaciones y proporciones de las variables categóricas para identificar los predictores que merecía la pena conservar.
+4) Modelado predictivo
+La tarea se definió como un <strong>problema de clasificación multiclase</strong> (<code>functional</code>, <code>non functional</code>, <code>needs repair</code>).
+Entrenamiento y comparación de los siguientes modelos:
+<strong>Random Forest</strong>: buen punto de partida, con una exactitud equilibrada.
+<strong>XGBoost</strong>: mejor rendimiento gracias a un mejor tratamiento del desequilibrio entre clases.
+<strong>CatBoost</strong>: obtuvo la mejor exactitud global y necesitó menos preprocesamiento, al admitir de forma nativa variables categóricas.
+Se aplicó <strong>GridSearchCV</strong> para ajustar los hiperparámetros y se usaron divisiones estratificadas de entrenamiento y prueba para que todas las clases estuvieran representadas en ambos conjuntos.
+5) Evaluación del modelo
+Los modelos se evaluaron mediante:
+<strong>Exactitud</strong>: rendimiento general del modelo.
+<strong>F1-score</strong> por clase: especialmente útil por el desequilibrio entre clases.
+<strong>Matriz de confusión</strong>: para visualizar los errores de clasificación en todas las categorías.
+El modelo con mejor rendimiento (CatBoost) alcanzó una exactitud cercana al <strong>82 %</strong>, con un buen equilibrio entre todas las clases.
+Se exploró la importancia de las variables con el método integrado de CatBoost y se representaron las que más contribuyen a la predicción.
+Posible solución: visualizar las variables más influyentes puede ayudar a los expertos a orientar mejor las tareas de mantenimiento.
+6) Recomendaciones y aplicación práctica
+Se generó una predicción del estado de cada bomba del conjunto de prueba.
+Se propuso inspeccionar primero las bombas cuyo estado previsto fuera <strong>«necesita reparación»</strong> o <strong>«no funcional»</strong>.
+Se sugirió integrar el modelo en un panel sencillo o en un mapa GIS para ayudar a los equipos de campo a <strong>priorizar por zonas</strong>.
+Posible solución: exportar las puntuaciones de riesgo o los estados del modelo a una plataforma interactiva que puedan usar los planificadores o los técnicos sobre el terreno.
+4. Conclusiones
+El modelo predictivo de este proyecto permite mejorar de forma significativa el mantenimiento de las infraestructuras de agua, al identificar el estado de las bombas antes de inspeccionarlas sobre el terreno.
+✅ CatBoost como modelo óptimo
+Entre los algoritmos probados, <strong>CatBoost obtuvo la mayor exactitud (~82 %)</strong>, con un rendimiento equilibrado en todas las clases. Trabajó de forma nativa con variables categóricas y apenas necesitó preprocesamiento, lo que lo hace adecuado para aplicarlo en casos reales.
+Posible solución: desplegar CatBoost en entornos de producción en los que se prefiera transformar poco los datos y hagan falta predicciones en tiempo real.
+✅ Variables clave en el estado de las bombas
+Las variables más influyentes en la predicción del estado de las bombas fueron:
+<code>construction_year</code>: las bombas más antiguas tenían mayor probabilidad de fallo.
+<code>extraction_type</code>: los métodos tradicionales, como las bombas manuales, presentaron más fallos.
+<code>population</code>: las bombas que abastecen a poblaciones muy grandes o muy pequeñas mostraron patrones propios.
+<code>funder</code> e <code>installer</code>: los nombres incoherentes y la falta de estandarización pueden afectar a la fiabilidad de las bombas.
+Posible solución: recomendar auditorías periódicas de los tipos de bomba y los financiadores con altas tasas de fallo, y promover una documentación estandarizada.
+✅ La gestión del desequilibrio mejoró la predicción de las clases minoritarias
+La distribución de clases estaba muy desequilibrada, con la mayoría de las bombas etiquetadas como «funcionales». Esto dificultaba predecir los estados «necesita reparación» y «no funcional». Las divisiones estratificadas y el ajuste de los parámetros del modelo ayudaron a mitigar el problema.
+Posible solución: vigilar de forma continua el equilibrio entre clases en futuras recogidas de datos y valorar reentrenar el modelo periódicamente con etiquetas de campo actualizadas.
+✅ Impacto operativo y aplicación sobre el terreno
+El modelo puede predecir el estado de las bombas con los datos existentes, lo que permite actuar antes de que se averíen. Esto facilita:
+<strong>Una asignación más inteligente de los equipos de reparación</strong>
+<strong>Una identificación más rápida de las zonas de alto riesgo</strong>
+<strong>Menos tiempo sin servicio para las comunidades que dependen del agua potable</strong>
+Posible solución: crear una herramienta interactiva (por ejemplo, un panel GIS) que destaque las bombas de alto riesgo por ubicación y prioridad, para que el modelo sirva tanto a técnicos como a responsables.
+✅ Recomendaciones de futuro
+Incluir <strong>datos temporales</strong>, como la frecuencia de mantenimiento o el historial de reparaciones, para mejorar la precisión de las predicciones.
+Realizar un <strong>análisis de clústeres</strong> para detectar patrones regionales o fallos similares.
+Implantar un <strong>sistema de seguimiento</strong> para reentrenar y validar el modelo a medida que haya datos nuevos.
+5. Anexos
+Todo el código fuente, los conjuntos de datos y los notebooks con las visualizaciones y el modelado están disponibles en GitHub:
+📁 Repositorio completo 👉
+El repositorio incluye:
+Scripts de limpieza y preprocesamiento.
+Análisis exploratorio de datos (EDA) con visualizaciones.
+Comparación de modelos de clasificación.
+Explicación de las métricas y conclusiones de negocio.

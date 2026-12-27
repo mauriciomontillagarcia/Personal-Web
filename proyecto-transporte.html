@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Comparación de modelos de machine learning para predecir qué medio de transporte elige cada persona." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mauricio Montilla" />
+  <meta property="og:title" content="Predicción de la elección del medio de transporte para apoyar las políticas y la planificación de la movilidad" />
+  <meta property="og:description" content="Comparación de modelos de machine learning para predecir qué medio de transporte elige cada persona." />
+  <meta property="og:url" content="https://mauriciomontillagarcia.github.io/Personal-Web/proyecto-transporte.html" />
+  <meta property="og:image" content="https://mauriciomontillagarcia.github.io/Personal-Web/assets/compartir.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="author" content="Mauricio Montilla" />
+  <title>Predicción de la elección del medio de transporte para apoyar las políticas y la planificación de la movilidad — Mauricio Montilla</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+  <!-- Site styles -->
+  <link rel="stylesheet" href="style.css?v=mejoras-7" />
+  <link rel="icon" type="image/png" href="personalweblogo.png?v=2" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner container">
+
+      <!-- Logo / Name -->
+      <a href="index.html" class="navbar__logo">
+        <img class="navbar__brand-image" src="personalweblogo.png?v=2" alt="Mauricio Montilla" width="72" height="34" />
+        <span class="navbar__name">Mauricio Montilla</span>
+      </a>
+
+      <!-- Desktop nav links -->
+      <nav class="navbar__links" aria-label="Navegación principal" data-i18n-aria="nav.main">
+        <a href="index.html"    class="navbar__link" data-i18n="nav.about">Inicio</a>
+        <a href="projects.html" class="navbar__link navbar__link--active" data-i18n="nav.projects">Proyectos de datos</a>
+        <a href="apps.html"     class="navbar__link" data-i18n="nav.apps">Apps</a>
+        <a href="blog.html"     class="navbar__link" data-i18n="nav.blog">Recursos</a>
+      </nav>
+
+      <!-- Right controls -->
+      <div class="navbar__controls">
+        <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+          <span id="langLabel">Cambiar a español</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Abrir menú" data-i18n-aria="nav.menu" aria-expanded="false">
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+      </div>
+
+    </div><!-- /.navbar__inner -->
+
+    <!-- Mobile menu overlay -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <nav class="mobile-menu__links" aria-label="Navegación móvil" data-i18n-aria="nav.mobile">
+        <a href="index.html"    class="mobile-menu__link" data-i18n="nav.about">Inicio</a>
+        <a href="projects.html" class="mobile-menu__link" data-i18n="nav.projects">Proyectos de datos</a>
+        <a href="apps.html"     class="mobile-menu__link" data-i18n="nav.apps">Apps</a>
+        <a href="blog.html"     class="mobile-menu__link" data-i18n="nav.blog">Recursos</a>
+        <button class="lang-toggle lang-toggle--mobile" id="langToggleMobile" aria-label="Toggle language">
+          <span id="langLabelMobile">Cambiar a español</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Generado con herramientas/notion_a_html.py a partir de la página de Notion -->
+  <main class="project">
+    <img class="project__cover" src="assets/projects/transport-ml.jpg" alt="" />
+    <article class="project__inner" data-language="es" lang="es">
+      <span class="project__icon" aria-hidden="true">🚌</span>
+      <h1 class="project__title">Predicción de la elección del medio de transporte para apoyar las políticas y la planificación de la movilidad</h1>
+      <ul class="project__tags"><li>machine learning</li><li>python</li><li>tableau</li></ul>
+      <div class="project__body">
+<h2>1. Objetivo y alcance del proyecto</h2>
+<p>Planificar un transporte eficiente y sostenible es una prioridad cada vez mayor para las ciudades modernas. Este proyecto explora cómo el <strong>machine learning puede ayudar a tomar decisiones</strong> prediciendo qué medio de transporte es más probable que elija cada persona, a partir de variables demográficas, del entorno y del propio trayecto.</p>
+<p>El objetivo es doble:</p>
+<ul>
+<li>Identificar el modelo de clasificación más preciso para predecir el medio de transporte</li>
+<li>Entender qué variables influyen más en cómo se desplazan las personas</li>
+</ul>
+<p>Mediante el análisis de un conjunto de datos muy completo y la comparación de varios modelos de machine learning, el proyecto aporta información basada en datos que puede orientar las <strong>políticas de movilidad urbana y la planificación de infraestructuras</strong>.</p>
+<h2>2. Datos disponibles</h2>
+<p>El conjunto de datos incluye <strong>diarios de viaje detallados recogidos en los Países Bajos entre 2010 y 2012</strong>, combinados con datos medioambientales, del entorno construido y meteorológicos. La variable objetivo de la clasificación es <code>mode_main</code>, que incluye cuatro medios de transporte:</p>
+<ul>
+<li>A pie</li>
+<li>Bicicleta</li>
+<li>Coche</li>
+<li>Transporte público (pt)</li>
+</ul>
+<h4>Variables utilizadas</h4>
+<p><strong>Del trayecto</strong>:</p>
+<ul>
+<li><code>distance</code>: distancia total del trayecto en kilómetros</li>
+<li><code>weekend</code>: si el trayecto se hizo en fin de semana</li>
+</ul>
+<p><strong>Características individuales</strong>:</p>
+<ul>
+<li><code>age</code>: edad del participante</li>
+<li><code>education</code>: nivel de estudios (bajo, medio, alto)</li>
+<li><code>ethnicity</code>: nativo, occidental u otro</li>
+<li><code>license</code>: si el participante tiene carné de conducir</li>
+<li><code>male</code>: sexo del participante</li>
+</ul>
+<p><strong>Características del hogar</strong>:</p>
+<ul>
+<li><code>bicycles</code>: número de bicicletas en el hogar</li>
+<li><code>cars</code>: número de coches en el hogar</li>
+<li><code>income</code>: tramo de ingresos netos anuales del hogar</li>
+</ul>
+<p><strong>Entorno construido y natural</strong>:</p>
+<ul>
+<li><code>density</code>: densidad de direcciones (1.000/km²)</li>
+<li><code>diversity</code>: índice de Shannon de diversidad de usos del suelo</li>
+<li><code>green</code>: porcentaje de zonas verdes en el área</li>
+</ul>
+<p><strong>Condiciones meteorológicas</strong>:</p>
+<ul>
+<li><code>precip</code>: precipitación diaria en mm</li>
+<li><code>temp</code>: temperatura máxima diaria en °C</li>
+<li><code>wind</code>: velocidad media diaria del viento en m/s</li>
+</ul>
+<h2>3. Metodología</h2>
+<h4>1) Limpieza y preprocesamiento de datos</h4>
+<ul>
+<li>Importación del conjunto de datos y exploración inicial</li>
+<li>Tratamiento de valores ausentes y estandarización de formatos</li>
+<li>Codificación numérica de las variables categóricas</li>
+<li>Normalización de las variables continuas para determinados modelos</li>
+<li>Comprobación del equilibrio entre clases y de la distribución de las variables</li>
+</ul>
+<h4>2) Entrenamiento y comparación de modelos</h4>
+<ul>
+<li>Entrenamiento y comparación de los siguientes modelos:<ul>
+<li><strong>Modelo logit multinomial (MNL)</strong> como referencia (similar a una regresión logística, sin capas ocultas)</li>
+<li><strong>Naive Bayes</strong></li>
+<li><strong>Bagging</strong> (350 árboles de decisión sin podar)</li>
+<li><strong>Random forest</strong> (450 árboles, 3 variables por división)</li>
+<li><strong>Redes neuronales artificiales</strong> (ANN, con 1 capa oculta de 48 neuronas)</li>
+</ul>
+</li>
+<li>Aplicación de <strong>validación cruzada de 10 particiones</strong> para estimar el rendimiento de forma fiable</li>
+<li>Uso de la <strong>exactitud</strong> y la <strong>sensibilidad</strong> como métricas principales de evaluación</li>
+<li>Evaluación de la significación estadística mediante:<ul>
+<li><strong>Prueba de Kruskal-Wallis</strong> (nivel de significación del 5 %)</li>
+<li><strong>Prueba de rangos con signo de Wilcoxon</strong> para comparar los clasificadores por pares</li>
+<li><strong>Procedimiento de Benjamini-Hochberg</strong> para controlar la tasa de falsos descubrimientos</li>
+</ul>
+</li>
+</ul>
+<h4>3) Análisis de la importancia de las variables</h4>
+<ul>
+<li>Extracción de la importancia de las variables en los modelos basados en árboles</li>
+<li>Variables identificadas:<ul>
+<li><code>distance</code>, la más relevante en random forest y bagging</li>
+<li><code>license</code>, clave en MNL y ANN</li>
+<li><code>green</code>, influyente en las redes neuronales</li>
+</ul>
+</li>
+<li>Visualización de los resultados con DataFrames con formato para destacar las diferencias con claridad</li>
+</ul>
+<h2>4. Conclusiones</h2>
+<p>El modelo con mejor rendimiento fue <strong>random forest</strong>, que alcanzó:</p>
+<ul>
+<li><strong>82,6 % de exactitud</strong></li>
+<li><strong>70,3 % de sensibilidad</strong></li>
+</ul>
+<blockquote>Posible solución: usar random forest para predecir la movilidad en casos reales, sobre todo cuando se quieren captar relaciones complejas y no lineales entre las variables y las decisiones de transporte.</blockquote>
+<h4>Rendimiento de los demás modelos</h4>
+<ul>
+<li><strong>Bagging</strong><ul>
+<li>Exactitud: 75,2 %</li>
+<li>Sensibilidad: 66,4 %</li>
+<li>Variable principal: <code>distance</code></li>
+</ul>
+<blockquote>Posible solución: bagging es una alternativa sólida cuando se da prioridad a la interpretabilidad y a la velocidad del entrenamiento en paralelo.</blockquote>
+</li>
+<li><strong>Modelo logit multinomial</strong><ul>
+<li>Exactitud: 65,7 %</li>
+<li>Sensibilidad: 45,6 %</li>
+<li>Variable principal: <code>license</code></li>
+</ul>
+<blockquote>Posible solución: sirve como buen punto de referencia; es adecuado en entornos con limitaciones o en los que hace falta interpretar el modelo.</blockquote>
+</li>
+<li><strong>Naive Bayes</strong><ul>
+<li>Exactitud: 55,6 %</li>
+<li>Sensibilidad: 45,9 %</li>
+</ul>
+<blockquote>Posible solución: modelo sencillo pero limitado; puede servir en contextos con pocos recursos, aunque es menos fiable para planificar políticas.</blockquote>
+</li>
+<li><strong>Redes neuronales artificiales</strong><ul>
+<li>Exactitud: 69,3 %</li>
+<li>Sensibilidad: 54,0 %</li>
+<li>Variables principales: <code>license</code>, <code>green</code></li>
+</ul>
+<blockquote>Posible solución: útiles en entornos flexibles con capacidad de cálculo disponible y en los que se esperan interacciones más profundas.</blockquote>
+</li>
+</ul>
+<h4>Ideas clave</h4>
+<ul>
+<li><code><strong>distance</strong></code> fue de forma constante la variable más importante en todos los modelos</li>
+<li><code><strong>license</strong></code> también fue un buen predictor en MNL y en las redes neuronales</li>
+<li>Las zonas verdes (<code><strong>green</strong></code>) mostraron una influencia interesante en la ANN, lo que indica que el contexto urbano es relevante<blockquote>Posible solución: incluir estas variables en futuras simulaciones y paneles sobre políticas de transporte para mejorar la precisión de las predicciones y la planificación regional.</blockquote>
+</li>
+</ul>
+<h2>5. Anexos</h2>
+<h3>Repositorio</h3>
+<p>📁 Repositorio completo 👉</p>
+<a class="project__repo" href="https://github.com/mauriciomontillagarcia/ML-Model-Comparison-Transport-Method" target="_blank" rel="noopener noreferrer"><strong>ML-Model-Comparison-Transport-Method</strong><span>mauriciomontillagarcia · GitHub</span></a>
+<p>Incluye:</p>
+<ul>
+<li>Scripts de preparación y transformación de datos</li>
+<li>Entrenamiento y evaluación de todos los clasificadores</li>
+<li>Implementación y visualización de las pruebas estadísticas</li>
+</ul>
+<h3>Panel interactivo</h3>
+<a class="project__repo" href="https://public.tableau.com/app/profile/mauricio.montilla/viz/Comparacindemodelosdemachinelearningenlaeleccindelmtododetransporte/Dashboardprincipal?publish=yes" target="_blank" rel="noopener noreferrer"><strong>Tableau Public</strong><span>public.tableau.com</span></a>
+<h3>Vídeo de presentación</h3>
+<a class="project__repo" href="https://www.youtube.com/watch?v=sVDov1-nRG4" target="_blank" rel="noopener noreferrer"><strong>Comparación de modelos de Machine Learning en la elección del método de transporte</strong><span>youtube.com</span></a>
+      </div>
+    </article>
+    <article class="project__inner" data-language="en" lang="en" hidden>
+      <span class="project__icon" aria-hidden="true">🚌</span>
+      <h1 class="project__title">Predicting transport mode choice to support mobility policy and planning</h1>
+      <ul class="project__tags"><li>machine learning</li><li>python</li><li>tableau</li></ul>
+      <div class="project__body">
+<h2>1. Project objective and scope</h2>
+<p>Efficient and sustainable transport planning is becoming a growing priority for modern cities. This project explores how <strong>machine learning can support decision-making</strong> by predicting the mode of transport individuals are most likely to choose, based on demographic, environmental, and trip-related variables.</p>
+<p>The objective is twofold:</p>
+<ul>
+<li>Identify the most accurate classification model for predicting transport mode</li>
+<li>Understand which features influence people’s travel choices the most</li>
+</ul>
+<p>By analyzing a rich dataset and comparing multiple machine learning models, the project provides data-driven insights that can inform <strong>urban mobility policy and infrastructure planning</strong>.</p>
+<h2>2. Available data</h2>
+<p>The dataset includes <strong>detailed travel diary records collected in the Netherlands between 2010 and 2012</strong>, combined with environmental, built environment, and weather data. The classification target is <code>mode_main</code>, which includes four transport modes:</p>
+<ul>
+<li>Walk</li>
+<li>Bike</li>
+<li>Car</li>
+<li>Public transport (pt)</li>
+</ul>
+<h4>Variables used</h4>
+<p><strong>Trip-related</strong>:</p>
+<ul>
+<li><code>distance</code>: total trip length in kilometers</li>
+<li><code>weekend</code>: whether the trip occurred on a weekend</li>
+</ul>
+<p><strong>Individual attributes</strong>:</p>
+<ul>
+<li><code>age</code>: participant's age</li>
+<li><code>education</code>: education level (low, medium, high)</li>
+<li><code>ethnicity</code>: native, western, or other</li>
+<li><code>license</code>: whether the participant has a driver’s license</li>
+<li><code>male</code>: gender of the participant</li>
+</ul>
+<p><strong>Household attributes</strong>:</p>
+<ul>
+<li><code>bicycles</code>: number of bicycles in the household</li>
+<li><code>cars</code>: number of cars in the household</li>
+<li><code>income</code>: household annual net income bracket</li>
+</ul>
+<p><strong>Built and natural environment</strong>:</p>
+<ul>
+<li><code>density</code>: address density (1,000/km²)</li>
+<li><code>diversity</code>: Shannon land use diversity index</li>
+<li><code>green</code>: percentage of green space in the area</li>
+</ul>
+<p><strong>Weather conditions</strong>:</p>
+<ul>
+<li><code>precip</code>: daily rainfall in mm</li>
+<li><code>temp</code>: maximum daily temperature in °C</li>
+<li><code>wind</code>: average daily wind speed in m/s</li>
+</ul>
+<h2>3. Methodology</h2>
+<h4>1) Data cleaning and preprocessing</h4>
+<ul>
+<li>Imported the dataset and performed initial exploration</li>
+<li>Addressed missing values and standardized formats</li>
+<li>Encoded categorical features numerically</li>
+<li>Normalized continuous variables for selected models</li>
+<li>Verified class balance and variable distributions</li>
+</ul>
+<h4>2) Model training and comparison</h4>
+<ul>
+<li>Trained and compared the following models:<ul>
+<li><strong>Multinomial logit model (MNL)</strong> as a baseline (logistic regression-style, no hidden layers)</li>
+<li><strong>Naive Bayes</strong></li>
+<li><strong>Bagging</strong> (350 unpruned decision trees)</li>
+<li><strong>Random forest</strong> (450 trees, 3 features per split)</li>
+<li><strong>Artificial neural networks</strong> (ANNs with 1 hidden layer of 48 neurons)</li>
+</ul>
+</li>
+<li>Applied <strong>10-fold cross-validation</strong> for reliable performance estimation</li>
+<li>Used <strong>accuracy</strong> and <strong>sensitivity</strong> as primary evaluation metrics</li>
+<li>Evaluated statistical significance using:<ul>
+<li><strong>Kruskal-Wallis test</strong> (5% significance level)</li>
+<li><strong>Wilcoxon signed-rank test</strong> for pairwise classifier comparison</li>
+<li><strong>Benjamini-Hochberg procedure</strong> to control false discovery rate</li>
+</ul>
+</li>
+</ul>
+<h4>3) Feature importance analysis</h4>
+<ul>
+<li>Extracted feature importance scores from tree-based models</li>
+<li>Identified:<ul>
+<li><code>distance</code> as most relevant in random forest and bagging</li>
+<li><code>license</code> as key in MNL and ANN</li>
+<li><code>green</code> as influential in neural networks</li>
+</ul>
+</li>
+<li>Visualized results using styled DataFrames to highlight differences clearly</li>
+</ul>
+<h2>4. Conclusions</h2>
+<p>The highest-performing model was <strong>random forest</strong>, achieving:</p>
+<ul>
+<li><strong>82.6% accuracy</strong></li>
+<li><strong>70.3% sensitivity</strong></li>
+</ul>
+<blockquote>Possible solution: Use random forest for real-world mobility prediction tasks, especially when the goal is to capture complex nonlinear relationships between features and transport decisions.</blockquote>
+<h4>Other model performances</h4>
+<ul>
+<li><strong>Bagging</strong><ul>
+<li>Accuracy: 75.2%</li>
+<li>Sensitivity: 66.4%</li>
+<li>Top feature: <code>distance</code></li>
+</ul>
+<blockquote>Possible solution: Bagging is a solid fallback model when interpretability and parallel training speed are prioritized.</blockquote>
+</li>
+<li><strong>Multinomial logit model</strong><ul>
+<li>Accuracy: 65.7%</li>
+<li>Sensitivity: 45.6%</li>
+<li>Top feature: <code>license</code></li>
+</ul>
+<blockquote>Possible solution: Serves as a good baseline; appropriate for interpretable or constrained environments.</blockquote>
+</li>
+<li><strong>Naive Bayes</strong><ul>
+<li>Accuracy: 55.6%</li>
+<li>Sensitivity: 45.9%</li>
+</ul>
+<blockquote>Possible solution: Simple but limited model; may work in resource-limited contexts, though less reliable for policy planning.</blockquote>
+</li>
+<li><strong>Artificial neural networks</strong><ul>
+<li>Accuracy: 69.3%</li>
+<li>Sensitivity: 54.0%</li>
+<li>Top features: <code>license</code>, <code>green</code></li>
+</ul>
+<blockquote>Possible solution: Useful in flexible environments with compute availability and where deeper interactions are expected.</blockquote>
+</li>
+</ul>
+<h4>Key takeaways</h4>
+<ul>
+<li><code><strong>distance</strong></code> was consistently the most important variable across models</li>
+<li><code><strong>license</strong></code> was also a strong predictor in MNL and neural networks</li>
+<li><code><strong>green</strong></code> space showed interesting influence in ANN, indicating urban context relevance<blockquote>Possible solution: These variables should be included in future transport policy simulations and dashboards to improve prediction accuracy and regional planning.</blockquote>
+</li>
+</ul>
+<h2>5. Appendices</h2>
+<h3>Repository</h3>
+<p>📁 Complete repository 👉</p>
+<a class="project__repo" href="https://github.com/mauriciomontillagarcia/ML-Model-Comparison-Transport-Method" target="_blank" rel="noopener noreferrer"><strong>ML-Model-Comparison-Transport-Method</strong><span>mauriciomontillagarcia · GitHub</span></a>
+<p>Includes:</p>
+<ul>
+<li>Data preparation and transformation scripts</li>
+<li>Training and evaluation for all classifiers</li>
+<li>Statistical test implementation and visualization</li>
+</ul>
+<h3>Interactive dashboard</h3>
+<a class="project__repo" href="https://public.tableau.com/app/profile/mauricio.montilla/viz/Comparacindemodelosdemachinelearningenlaeleccindelmtododetransporte/Dashboardprincipal?publish=yes" target="_blank" rel="noopener noreferrer"><strong>Tableau Public</strong><span>public.tableau.com</span></a>
+<h3>Presentation video</h3>
+<a class="project__repo" href="https://www.youtube.com/watch?v=sVDov1-nRG4" target="_blank" rel="noopener noreferrer"><strong>Comparación de modelos de Machine Learning en la elección del método de transporte</strong><span>youtube.com</span></a>
+      </div>
+    </article>
+    <div class="project__inner"><a class="project__back" href="projects.html">← <span data-i18n="card.back">Volver a proyectos</span></a></div>
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__text"><span data-i18n="footer.madeBy">Creado por</span> <strong>Mauricio Montilla</strong> · 2026</p>
+        <div class="footer__social">
+          <a href="mailto:mauriciomontillagarcia@gmail.com" class="footer__social-link" aria-label="Email">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          </a>
+          <a href="https://github.com/mauriciomontillagarcia" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/mauricio-montilla-garc%C3%ADa-2953b1206/" class="footer__social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script src="script.js?v=mejoras-7"></script>
+
+</body>
+</html>
