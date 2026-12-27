@@ -547,6 +547,7 @@ function renderBlog() {
   list.innerHTML = `
     <section aria-labelledby="guides-title">
       <h2 class="section__title" id="guides-title">${t('resources.guides')}</h2>
+      <div class="resource-guides">
       ${GUIDES.map(guide => `
         <article class="card resource-guide">
           <a class="resource-guide__cover" href="${guide.url}" target="_blank" rel="noopener noreferrer" aria-label="${t('resources.guide')}: ${guide.title[currentLang]}">
@@ -558,6 +559,7 @@ function renderBlog() {
             <a class="card__link" href="${guide.url}" target="_blank" rel="noopener noreferrer">${t('resources.guide')} ↗</a>
           </div>
         </article>`).join('')}
+      </div>
     </section>
     <section class="resources__templates" aria-labelledby="templates-title">
       <div class="resources__header">
