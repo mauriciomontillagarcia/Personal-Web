@@ -17,7 +17,7 @@
   - Los seis proyectos de datos traídos de Notion, en español e inglés, con sus imágenes, código, citas y enlaces (`proyecto-*.html`). Los genera `herramientas/notion_a_html.py` con las traducciones de `herramientas/traducciones/`. Las tarjetas de la web ya no enlazan a Notion.
   - Arreglos: correo directo, botón visible en City Match e Hipotecamente, vista previa al compartir (`assets/compartir.png`), imágenes ligeras y sin animaciones de entrada. Borrada `contact.html`, a la que no llevaba ningún enlace.
   - Corregidos dos datos del hotel (según los gráficos del panel) y el script del hospital, que no coincidía con su diagrama ni con las consultas.
-  - Corregidas las copias de seguridad del mayorista: ahora se copian los pedidos y también sus líneas. La consulta de pedidos del último año muestra cada pedido por separado.
+  - Corregidas las copias de seguridad del mayorista: ahora se copian los pedidos y también sus líneas. La consulta de pedidos del último año muestra cada pedido por separado. Los importes guardan los céntimos (`decimal(10,2)`).
 - 2026-12-27: biografía nueva en la portada, elegida por Mauricio: cuenta cómo trabaja en lugar de su cargo.
 - 2026-12-27: la portada enlaza solo a LinkedIn, GitHub y el correo. Por decisión de Mauricio, de momento no se incluyen sus demás redes en ningún sitio de la web.
 - 2026-12-27: Apps pasa delante de Proyectos de datos en el menú. Portada: cielo que cambia con la hora local de quien visita (amanecer, día, atardecer y noche, con las horas de sol de Jerez por meses), biografía en dos líneas y campanario retocado. Para ver cada momento: `index.html?cielo=amanecer`, `dia`, `atardecer` o `noche`.
@@ -25,7 +25,6 @@
 
 ## Pendiente
 - Mauricio: decir si quiere añadir algo de su experiencia.
-- Mayorista: la columna `importe` es de números enteros y MySQL redondea los céntimos (21,50 pasa a 22). Decidir si se corrige.
 - Con permiso de Mauricio, quitar los proyectos de Notion. Cuelgan de la página pública «Mauricio Montilla Portfolio». La lista tiene ocho páginas: los seis proyectos, una vacía llamada «C» y «Data-powered apps» (City Match y el GPT de EA FC). Esta última no se pasa a Proyectos de datos por decisión de Mauricio (2026-12-27): las dos herramientas ya están en Apps y Recursos. Se puede retirar la página entera. Ni la web ni los repos públicos enlazan a Notion; faltan por mirar LinkedIn, CV y redes.
   - Al quitarlos, `herramientas/notion_a_html.py` deja de servir: los proyectos se editan en sus HTML.
 - Decidir si los artículos `blog-5-libros.html` y `blog-ea-fc-gpt.html`, sin enlaces desde la web, se recuperan o se borran.

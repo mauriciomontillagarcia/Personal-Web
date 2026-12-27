@@ -57,6 +57,7 @@ PROYECTOS = [
                  'create trigger mayorista_tiendas.triggerbackup_pedidos after insert on mayorista_tiendas.pedido\nfor each row\nbegin\n\tinsert into backup_mayorista_tiendas.backup_pedido (id_pedido,'),
                 ('end //\n\ncreate table backup_linea_produccion', 'end //\n\ndelimiter ;\n\ncreate table backup_linea_produccion'),
                 ('new.n_articulos, new.importe);\nend //', 'new.n_articulos, new.importe);\nend //\n\ndelimiter ;'),
+                ('importe int', 'importe decimal(10,2)'),  # con int, MySQL redondea los céntimos
                 # Pedidos del último año: una fila por pedido, con la tienda de esa dirección.
                 ("p.id_tienda = t.id_tienda and fecha_pedido >= '2022-01-01'\ngroup by t.nombre_tienda;",
                  "p.id_tienda = t.id_tienda and p.id_direccion_entrega = t.id_direccion_entrega and p.fecha_pedido >= '2022-01-01'\ngroup by p.id_pedido;")],

@@ -197,7 +197,7 @@ create table linea_produccion
 	id_pedido int not null,
 	descripcion varchar (50),
 	n_articulos int,
-	importe int,
+	importe decimal(10,2),
 	primary key (id_articulo,id_pedido),
 	foreign key (id_pedido) references pedido (id_pedido)
 );
@@ -276,7 +276,7 @@ create table backup_linea_produccion
 	id_pedido int not null,
 	descripcion varchar (50),
 	n_articulos int,
-	importe int,
+	importe decimal(10,2),
 	primary key (id_articulo,id_pedido),
 	foreign key (id_pedido) references mayorista_tiendas.pedido (id_pedido)
 );
@@ -443,7 +443,7 @@ create table linea_produccion
 	id_pedido int not null,
 	descripcion varchar (50),
 	n_articulos int,
-	importe int,
+	importe decimal(10,2),
 	primary key (id_articulo,id_pedido),
 	foreign key (id_pedido) references pedido (id_pedido)
 );
@@ -522,7 +522,7 @@ create table backup_linea_produccion
 	id_pedido int not null,
 	descripcion varchar (50),
 	n_articulos int,
-	importe int,
+	importe decimal(10,2),
 	primary key (id_articulo,id_pedido),
 	foreign key (id_pedido) references mayorista_tiendas.pedido (id_pedido)
 );
