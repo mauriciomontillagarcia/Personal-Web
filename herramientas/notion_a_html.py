@@ -36,16 +36,25 @@ PROYECTOS = [
      'portada': 'assets/projects/hospital-database.jpg',
      'resumen': 'Diseño e implementación en MySQL de una base de datos para gestionar los recursos de una red de hospitales.',
      'imagenes': [('Diagrama entidad-relación inicial', 'Initial entity-relationship diagram'),
-                  ('Modelo lógico adaptado a MySQL', 'Logical model adapted to MySQL')]},
+                  ('Modelo lógico adaptado a MySQL', 'Logical model adapted to MySQL')],
+     # El script no coincidía con el diagrama ni con las consultas (apellido, num_cama).
+     'codigo': [('n_camas int', 'num_cama int'),
+                ('id_doctor int (2) not null,\nnombre', 'id_doctor int (2) not null,\napellido'),
+                ('id_inscripcion int(5) not null,\nnombre', 'id_inscripcion int(5) not null,\napellido'),
+                ('(id_inscripcion,nombre,', '(id_inscripcion,apellido,'),
+                ('id_empleado int(2) not null,\nnombre', 'id_empleado int(2) not null,\napellido'),
+                ('references doctor (id_hospital)', 'references hospital (id_hospital)'),
+                ('GROUP BY h.nombre, s.nombre;', 'GROUP BY h.nombre, s.nombre, h.num_cama;')]},
     {'id': '1474f663-79a9-45b7-994f-4779604b0cc7', 'archivo': 'proyecto-mayorista.html',
      'portada': 'assets/projects/wholesale-database.jpg',
      'resumen': 'Base de datos relacional para un mayorista de moda: pedidos, tiendas, descuentos y proveedores.',
      'imagenes': [('Esquema de planificación', 'Planning schema'), ('Esquema de MySQL', 'MySQL schema')]},
 ]
 
-# Erratas del texto original en inglés. Solo ortografía: el contenido no se toca.
+# Erratas del texto original en inglés, y dos datos del hotel corregidos según los gráficos del panel.
 ERRATAS = {'Introducction': 'Introduction', 'princial': 'principal', 'Special atention': 'Special attention',
-           'cancelations': 'cancellations', 'Finally we ad an': 'Finally we add an', '5. Anexos': '5. Appendices'}
+           'cancelations': 'cancellations', 'Finally we ad an': 'Finally we add an', '5. Anexos': '5. Appendices',
+           '63% of total reservations': '51% of total reservations', '107.40 €': '107.03 €'}
 
 
 def descargar(pagina):
@@ -126,6 +135,10 @@ def bloque(b, B, trad, p):
         return imagen(b, p, idioma)
     if t == 'code':
         codigo = ''.join(x[0] for x in prop['title'])
+        for mal, bien in p.get('codigo', []):
+            if mal in codigo:
+                codigo = codigo.replace(mal, bien)
+                p['_usados'].add(mal)
         return f'<pre tabindex="0"><code>{escape(codigo, quote=False)}</code></pre>\n'
     if t == 'bookmark':
         uri = prop['link'][0][0]
@@ -161,6 +174,7 @@ def cuerpo(padre, B, trad, p):
 def pagina(p):
     B = descargar(p['id'])
     p['_n'] = {}  # contador de imágenes por idioma
+    p['_usados'] = set()
     raiz = B[p['id']]
     titulo = texto(raiz['properties']['title'])
     # Las etiquetas son la única propiedad de la página además del título.
@@ -168,6 +182,8 @@ def pagina(p):
     trad = (RAIZ / 'herramientas/traducciones' / p['archivo']).with_suffix('.txt').read_text(encoding='utf-8').splitlines()
     titulo_es = trad.pop(0)
     cuerpos = {'es': (titulo_es, cuerpo(raiz, B, trad, p)), 'en': (titulo, cuerpo(raiz, B, None, p))}
+    if len(p['_usados']) != len(p.get('codigo', [])):
+        raise SystemExit('Alguna corrección de código ya no encaja')
     if trad:
         raise SystemExit(f'Sobran {len(trad)} líneas de traducción')
     icono = raiz['format'].get('page_icon', '')

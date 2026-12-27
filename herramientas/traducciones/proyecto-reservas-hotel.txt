@@ -47,13 +47,13 @@ El análisis del panel reveló patrones clave en el comportamiento de las reserv
 La <strong>tarifa media diaria (ADR)</strong> alcanzó sus valores más altos en <strong>julio y agosto</strong>, por encima de <strong>120 €</strong>, y bajó de <strong>90 €</strong> en los meses de temporada baja.
 Posible solución: ajustar los precios de forma dinámica según la temporada para maximizar los ingresos en los meses de más demanda y estimularla en temporada baja.
 ✅ Los huéspedes de paso generan más ingresos
-Los <strong>clientes de paso (Transient)</strong> tuvieron el ADR más alto, <strong>107,40 €</strong>, claramente por encima de otros segmentos como los contratos o los grupos.
+Los <strong>clientes de paso (Transient)</strong> tuvieron el ADR más alto, <strong>107,03 €</strong>, claramente por encima de otros segmentos como los contratos o los grupos.
 Posible solución: centrar el marketing en atraer a clientes de paso y diseñar estrategias de venta adicional pensadas para este segmento.
 ✅ Las habitaciones superiores tienen un gran potencial de ingresos
 Algunos tipos de habitación reservados superaron los <strong>170 €</strong> de ADR, mientras que otros quedaron por debajo de los <strong>100 €</strong> de media.
 Posible solución: promocionar los tipos de habitación con mayor ADR mediante ofertas dirigidas o incentivos para mejorar de categoría y aumentar así sus reservas.
 ✅ Las agencias de viajes en línea dominan las reservas
-El segmento de <strong>agencias en línea (Online TA)</strong> supuso más del <strong>63 % del total de reservas</strong>, con más de <strong>120.000 reservas</strong>.
+El segmento de <strong>agencias en línea (Online TA)</strong> supuso más del <strong>51 % del total de reservas</strong>, con más de <strong>120.000 reservas</strong>.
 Posible solución: estudiar incentivos para la reserva directa o renegociar las comisiones de las agencias en línea para mejorar la rentabilidad sin perder visibilidad.
 ✅ Estancia media constante y pocas cancelaciones
 La estancia media fue de <strong>3,43 noches</strong>, constante a lo largo de los meses. Las cancelaciones se mantuvieron bajas y estables durante todo el periodo.

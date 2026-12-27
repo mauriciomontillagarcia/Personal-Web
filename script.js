@@ -261,10 +261,10 @@ const PROJECTS = [
       es: 'Optimización de reservas hoteleras con analítica de datos',
     },
     description: {
-      en: 'Exploratory analysis and predictive modelling to optimize hotel booking rates, identifying key factors that drive cancellations and occupancy patterns.',
-      es: 'Análisis exploratorio y modelado predictivo para optimizar las reservas hoteleras, identificando los factores clave que afectan las cancelaciones y la ocupación.',
+      en: 'Relational data model, SQL queries and a Power BI dashboard to understand hotel bookings, cancellations and average daily rate.',
+      es: 'Modelo de datos relacional, consultas SQL y panel de Power BI para entender las reservas, las cancelaciones y la tarifa media diaria de un hotel.',
     },
-    tags: ['Python', 'pandas', 'SQL'],
+    tags: ['SQL', 'Power BI'],
     page: 'proyecto-reservas-hotel.html',
     links: {
       demo:   null,

@@ -26,7 +26,7 @@
 
 
   <!-- Site styles -->
-  <link rel="stylesheet" href="style.css?v=mejoras-7" />
+  <link rel="stylesheet" href="style.css?v=mejoras-8" />
   <link rel="icon" type="image/png" href="personalweblogo.png?v=2" />
 </head>
 <body>
@@ -157,7 +157,7 @@ id_hospital int (2) not null,
 nombre varchar (50),
 direccion varchar (50),
 telefono varchar (50),
-n_camas int (3),
+num_cama int (3),
 primary key (id_hospital)
 );
 
@@ -171,7 +171,7 @@ create table doctor
 (
 id_hospital int (2) not null,
 id_doctor int (2) not null,
-nombre varchar (20),
+apellido varchar (20),
 especialidad varchar (20),
 primary key (id_hospital, id_doctor),
 foreign key (id_hospital) references hospital (id_hospital)
@@ -188,9 +188,9 @@ create table sala
 id_hospital int (2) not null,
 id_sala int(2) not null,
 nombre varchar (20),
-n_camas int(3),
+num_cama int(3),
 primary key (id_hospital, id_sala),
-foreign key (id_hospital) references doctor (id_hospital)
+foreign key (id_hospital) references hospital (id_hospital)
 );
 
 insert into sala values (1, 1, 'quirofano', 10);
@@ -202,7 +202,7 @@ insert into sala values (5, 5, 'pediatria', 50);
 create table enfermo
 (
 id_inscripcion int(5) not null,
-nombre varchar (20),
+apellido varchar (20),
 direccion varchar (20),
 fecha_nac date,
 sexo varchar (20),
@@ -210,7 +210,7 @@ nss int (9),
 primary key (id_inscripcion)
 );
 
-insert into enfermo(id_inscripcion,nombre,direccion,fecha_nac,sexo,nss) values (1,'Paco', 'c/antoniano', '1999-10-10','M',123456789);
+insert into enfermo(id_inscripcion,apellido,direccion,fecha_nac,sexo,nss) values (1,'Paco', 'c/antoniano', '1999-10-10','M',123456789);
 insert into enfermo values (2,'Mario', 'c/antoniano', '1980-10-10','M',143456789);
 insert into enfermo values (3,'Jose', 'c/antoniano', '1934-10-10','M',125456789);
 insert into enfermo values (4,'Pepe', 'c/antoniano', '2000-10-10','M',122456789);
@@ -238,7 +238,7 @@ create table plantilla
 id_hospital int (2) not null,
 id_sala int(2) not null,
 id_empleado int(2) not null,
-nombre varchar (20),
+apellido varchar (20),
 funcion varchar (10),
 turno varchar (1),
 salario float,
@@ -280,7 +280,7 @@ update hospitales2 set num_cama = num_cama + (num_cama*0.1);</code></pre>
 DESCRIBE enferm;</code></pre>
 <h4>Análisis de la ocupación por sala y de las camas disponibles</h4>
 <p><em>Finalidad:</em> dar a conocer la ocupación actual de camas y la capacidad de cada sala.</p>
-<pre tabindex="0"><code>select h.nombre, s.nombre, count(o.cama), (h.num_cama - count(o.cama)) from hospital h, sala s, ocupacion o where h.id_hospital = s.id_hospital and o.id_hospital = h.id_hospital and o.id_sala = s.id_sala GROUP BY h.nombre, s.nombre;</code></pre>
+<pre tabindex="0"><code>select h.nombre, s.nombre, count(o.cama), (h.num_cama - count(o.cama)) from hospital h, sala s, ocupacion o where h.id_hospital = s.id_hospital and o.id_hospital = h.id_hospital and o.id_sala = s.id_sala GROUP BY h.nombre, s.nombre, h.num_cama;</code></pre>
       </div>
     </article>
     <article class="project__inner" data-language="en" lang="en" hidden>
@@ -358,7 +358,7 @@ id_hospital int (2) not null,
 nombre varchar (50),
 direccion varchar (50),
 telefono varchar (50),
-n_camas int (3),
+num_cama int (3),
 primary key (id_hospital)
 );
 
@@ -372,7 +372,7 @@ create table doctor
 (
 id_hospital int (2) not null,
 id_doctor int (2) not null,
-nombre varchar (20),
+apellido varchar (20),
 especialidad varchar (20),
 primary key (id_hospital, id_doctor),
 foreign key (id_hospital) references hospital (id_hospital)
@@ -389,9 +389,9 @@ create table sala
 id_hospital int (2) not null,
 id_sala int(2) not null,
 nombre varchar (20),
-n_camas int(3),
+num_cama int(3),
 primary key (id_hospital, id_sala),
-foreign key (id_hospital) references doctor (id_hospital)
+foreign key (id_hospital) references hospital (id_hospital)
 );
 
 insert into sala values (1, 1, 'quirofano', 10);
@@ -403,7 +403,7 @@ insert into sala values (5, 5, 'pediatria', 50);
 create table enfermo
 (
 id_inscripcion int(5) not null,
-nombre varchar (20),
+apellido varchar (20),
 direccion varchar (20),
 fecha_nac date,
 sexo varchar (20),
@@ -411,7 +411,7 @@ nss int (9),
 primary key (id_inscripcion)
 );
 
-insert into enfermo(id_inscripcion,nombre,direccion,fecha_nac,sexo,nss) values (1,'Paco', 'c/antoniano', '1999-10-10','M',123456789);
+insert into enfermo(id_inscripcion,apellido,direccion,fecha_nac,sexo,nss) values (1,'Paco', 'c/antoniano', '1999-10-10','M',123456789);
 insert into enfermo values (2,'Mario', 'c/antoniano', '1980-10-10','M',143456789);
 insert into enfermo values (3,'Jose', 'c/antoniano', '1934-10-10','M',125456789);
 insert into enfermo values (4,'Pepe', 'c/antoniano', '2000-10-10','M',122456789);
@@ -439,7 +439,7 @@ create table plantilla
 id_hospital int (2) not null,
 id_sala int(2) not null,
 id_empleado int(2) not null,
-nombre varchar (20),
+apellido varchar (20),
 funcion varchar (10),
 turno varchar (1),
 salario float,
@@ -481,7 +481,7 @@ update hospitales2 set num_cama = num_cama + (num_cama*0.1);</code></pre>
 DESCRIBE enferm;</code></pre>
 <h4>Hospital occupancy analysis by ward and bed availability</h4>
 <p><em>Purpose:</em> Provide insight into current bed occupancy and capacity per ward.</p>
-<pre tabindex="0"><code>select h.nombre, s.nombre, count(o.cama), (h.num_cama - count(o.cama)) from hospital h, sala s, ocupacion o where h.id_hospital = s.id_hospital and o.id_hospital = h.id_hospital and o.id_sala = s.id_sala GROUP BY h.nombre, s.nombre;</code></pre>
+<pre tabindex="0"><code>select h.nombre, s.nombre, count(o.cama), (h.num_cama - count(o.cama)) from hospital h, sala s, ocupacion o where h.id_hospital = s.id_hospital and o.id_hospital = h.id_hospital and o.id_sala = s.id_sala GROUP BY h.nombre, s.nombre, h.num_cama;</code></pre>
       </div>
     </article>
     <div class="project__inner"><a class="project__back" href="projects.html">← <span data-i18n="card.back">Volver a proyectos</span></a></div>
@@ -514,7 +514,7 @@ DESCRIBE enferm;</code></pre>
   <!-- ============================================================
        SCRIPTS
   ============================================================ -->
-  <script src="script.js?v=mejoras-7"></script>
+  <script src="script.js?v=mejoras-8"></script>
 
 </body>
 </html>
