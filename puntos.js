@@ -1,27 +1,6 @@
 /* Portada interactiva: una nube de datos que se ordena en un análisis o en el icono de una app,
    y un minijuego (colocar la línea de tendencia y compararla con la de mínimos cuadrados). */
 (() => {
-  Object.assign(TRANSLATIONS.es, {
-    'puntos.aria': 'Una nube de puntos que se ordena hasta formar un gráfico o el icono de una app',
-    'puntos.datos': 'Datos sueltos', 'puntos.analisis': 'Un análisis', 'puntos.app': 'Una app: ',
-    'juego.abrir': '¿Ves la tendencia? Juega', 'juego.salir': 'Salir del juego',
-    'juego.ronda': 'Ronda {n} de 3', 'juego.pista': 'Mueve los dos extremos y coloca la línea donde veas la tendencia.',
-    'juego.comprobar': 'Comprobar', 'juego.siguiente': 'Siguiente', 'juego.final': 'Ver resultado', 'juego.otra': 'Jugar otra vez',
-    'juego.acierto': '{p} % de acierto. En naranja, la línea del modelo.',
-    'juego.alto': 'Media: {p} %. Tienes ojo de analista.', 'juego.medio': 'Media: {p} %. Buen ojo.', 'juego.bajo': 'Media: {p} %. Para eso están los modelos.',
-    'juego.izq': 'Altura del extremo izquierdo', 'juego.der': 'Altura del extremo derecho',
-  });
-  Object.assign(TRANSLATIONS.en, {
-    'puntos.aria': 'A cloud of dots that settles into a chart or an app icon',
-    'puntos.datos': 'Raw data', 'puntos.analisis': 'An analysis', 'puntos.app': 'An app: ',
-    'juego.abrir': 'Can you spot the trend? Play', 'juego.salir': 'Leave the game',
-    'juego.ronda': 'Round {n} of 3', 'juego.pista': 'Move both ends and place the line where you see the trend.',
-    'juego.comprobar': 'Check', 'juego.siguiente': 'Next', 'juego.final': 'See result', 'juego.otra': 'Play again',
-    'juego.acierto': '{p}% match. The model’s line is in orange.',
-    'juego.alto': 'Average: {p}%. You have an analyst’s eye.', 'juego.medio': 'Average: {p}%. Good eye.', 'juego.bajo': 'Average: {p}%. That’s what models are for.',
-    'juego.izq': 'Height of the left end', 'juego.der': 'Height of the right end',
-  });
-
   const $ = id => document.getElementById(id);
   const lienzo = $('puntos'), g = lienzo.getContext('2d'), caja = lienzo.parentElement;
   const pie = $('puntosPie'), pausa = $('puntosPausa'), abrir = $('juegoAbrir'), panel = $('juego');

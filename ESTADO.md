@@ -25,8 +25,7 @@
 - 2026-12-27: borrados los artículos antiguos sin enlazar (`blog-5-libros.html` y `blog-ea-fc-gpt.html`; siguen en el historial de git) y quitado el vídeo de YouTube del proyecto de transporte.
 
 ## En curso
-- Rama local `mejoras-web`, **sin publicar**: portada nueva de prueba en `prueba.html` y `puntos.js`. A Mauricio no le convence el dibujo de Jerez ni los bocetos con personajes; pidió algo más profesional e interactivo, con un minijuego. Una nube de puntos pasa de datos sueltos a gráfico y a los iconos de las apps; el minijuego consiste en colocar la línea de tendencia y compararla con la de mínimos cuadrados (datos inventados).
-  - Si la aprueba: pasarla a `index.html` y `style.css`, los textos a `script.js`, retirar `escena.js` y el cielo, y rehacer `assets/compartir.png`. Si no: borrar los dos archivos.
+- Rama local `mejoras-web`, **sin publicar**: portada nueva (`puntos.js`), aprobada por Mauricio en la prueba y a la espera de su visto bueno para publicar. Nube de datos interactiva que forma un gráfico y los iconos de las apps, y minijuego de la línea de tendencia. Sustituye al skyline de Jerez y al cielo según la hora (`escena.js`, en el historial de git). Imagen para compartir nueva. Ver `docs/decisiones/2026-12-29-portada-interactiva.md`.
 
 ## Pendiente
 - Mauricio: decir si quiere añadir algo de su experiencia.
