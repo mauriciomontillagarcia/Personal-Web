@@ -23,11 +23,10 @@
 - 2026-12-27: Apps pasa delante de Proyectos de datos en el menú. Portada: cielo que cambia con la hora local de quien visita (amanecer, día, atardecer y noche, con las horas de sol de Jerez por meses), biografía en dos líneas y campanario retocado. Para ver cada momento: `index.html?cielo=amanecer`, `dia`, `atardecer` o `noche`.
 - 2026-12-27: guía del examen DP-600 de Microsoft Fabric añadida en Recursos, con su portada y enlace a Gumroad. Las dos guías se ven una al lado de la otra; en el móvil, una debajo de la otra.
 - 2026-12-27: borrados los artículos antiguos sin enlazar (`blog-5-libros.html` y `blog-ea-fc-gpt.html`; siguen en el historial de git) y quitado el vídeo de YouTube del proyecto de transporte.
-
-## En curso
-- Rama local `mejoras-web`, **sin publicar**: portada nueva (`puntos.js`), aprobada por Mauricio en la prueba y a la espera de su visto bueno para publicar. Nube de datos interactiva que forma un gráfico y los iconos de las apps, y minijuego de la línea de tendencia. Sustituye al skyline de Jerez y al cielo según la hora (`escena.js`, en el historial de git). Imagen para compartir nueva. Ver `docs/decisiones/2026-12-29-portada-interactiva.md`.
+- 2026-12-29: portada nueva (`puntos.js`), publicada con el visto bueno de Mauricio. Nube de datos interactiva que forma un gráfico y los iconos de las apps, y minijuego de la línea de tendencia. Sustituye al skyline de Jerez y al cielo según la hora (`escena.js`, en el historial de git). Imagen para compartir nueva. Ver `docs/decisiones/2026-12-29-portada-interactiva.md`.
 
 ## Pendiente
+- Mauricio: probar el minijuego en su teléfono (arrastrar la línea con el dedo).
 - Mauricio: decir si quiere añadir algo de su experiencia.
 - Con permiso de Mauricio, quitar los proyectos de Notion. Cuelgan de la página pública «Mauricio Montilla Portfolio». La lista tiene ocho páginas: los seis proyectos, una vacía llamada «C» y «Data-powered apps» (City Match y el GPT de EA FC). Esta última no se pasa a Proyectos de datos por decisión de Mauricio (2026-12-27): las dos herramientas ya están en Apps y Recursos. Se puede retirar la página entera. Ni la web ni los repos públicos enlazan a Notion; faltan por mirar LinkedIn, CV y redes.
   - Al quitarlos, `herramientas/notion_a_html.py` deja de servir: los proyectos se editan en sus HTML.
