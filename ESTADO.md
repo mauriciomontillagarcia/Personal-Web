@@ -24,6 +24,10 @@
 - 2026-12-27: guía del examen DP-600 de Microsoft Fabric añadida en Recursos, con su portada y enlace a Gumroad. Las dos guías se ven una al lado de la otra; en el móvil, una debajo de la otra.
 - 2026-12-27: borrados los artículos antiguos sin enlazar (`blog-5-libros.html` y `blog-ea-fc-gpt.html`; siguen en el historial de git) y quitado el vídeo de YouTube del proyecto de transporte.
 
+## En curso
+- Rama local `mejoras-web`, **sin publicar**: portada nueva de prueba en `prueba.html` y `puntos.js`. A Mauricio no le convence el dibujo de Jerez ni los bocetos con personajes; pidió algo más profesional e interactivo, con un minijuego. Una nube de puntos pasa de datos sueltos a gráfico y a los iconos de las apps; el minijuego consiste en colocar la línea de tendencia y compararla con la de mínimos cuadrados (datos inventados).
+  - Si la aprueba: pasarla a `index.html` y `style.css`, los textos a `script.js`, retirar `escena.js` y el cielo, y rehacer `assets/compartir.png`. Si no: borrar los dos archivos.
+
 ## Pendiente
 - Mauricio: decir si quiere añadir algo de su experiencia.
 - Con permiso de Mauricio, quitar los proyectos de Notion. Cuelgan de la página pública «Mauricio Montilla Portfolio». La lista tiene ocho páginas: los seis proyectos, una vacía llamada «C» y «Data-powered apps» (City Match y el GPT de EA FC). Esta última no se pasa a Proyectos de datos por decisión de Mauricio (2026-12-27): las dos herramientas ya están en Apps y Recursos. Se puede retirar la página entera. Ni la web ni los repos públicos enlazan a Notion; faltan por mirar LinkedIn, CV y redes.
